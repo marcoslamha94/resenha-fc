@@ -55,7 +55,7 @@ function quemRevelou(p){
  const dono=p.carreira.filter(r=>!(r.s&2)&&r.ini<=a.ini).sort((x,y)=>y.fim-x.fim)[0];
  return dono&&BRASILEIROS.has(a.c)&&!BRASILEIROS.has(dono.c)?a:dono
 }
-// Os clubes da carreira, cada um uma vez, na ordem em que ele chegou. O time B conta com o principal e aparece com o nome de quem teve mais jogos.
+// Os clubes da carreira em que há jogo registrado, cada um uma vez, na ordem em que ele chegou. O time B conta com o principal e aparece com o nome de quem teve mais jogos.
 function caminho(p){
  const a=quemRevelou(p),m=new Map();for(const t of [a.c,...p.teams]){const c=clubeUnico(t);if(!m.has(c)||jogosNo(p,t)>jogosNo(p,m.get(c)))m.set(c,t)}
  return [...m.values()]
@@ -65,7 +65,9 @@ const nomeSemLugar=t=>norm(clubs[t].replace(/ \(.*\)$|-[A-Z]{2}$| Futebol Clube$
 const temGemeo=p=>p.carreira.some((a,i)=>p.carreira.some((b,j)=>j>i&&clubeUnico(a.c)!==clubeUnico(b.c)&&nomeSemLugar(a.c)===nomeSemLugar(b.c)&&a.ini<=b.fim&&b.ini<=a.fim));
 // O começo tem de ser firme: estreia antes dos 22 anos (depois disso, é provável que falte o primeiro clube) e registrada em duas fontes, ou na Wikipédia.
 const comecoFirme=p=>{const r=quemRevelou(p);return !!r&&p.ano>0&&r.ini-p.ano<22&&(!!(r.s&8)||[16,32,64].filter(b=>r.s&b).length>1)};
-const routePool=isHB?players.filter(p=>p.count>=100&&sorteavel(p)&&p.teams.length>=MIN_CLUBES&&p.teams.some(t=>GRANDES12.has(t))&&comecoFirme(p)&&!temGemeo(p)&&p.teams.every(t=>/[a-z]/i.test(clubs[t]))&&caminho(p).length>=MIN_CLUBES&&caminho(p).length<=MAX_CLUBES):players.filter(p=>p.teams.length>=4&&p.count>=35);
+// Só jogador conhecido, em atividade ou aposentado (pedido do Marcos em 24/12/2026): a lista vem de zz_claude_conhecidos.js, na ordem da fama, e já foi conferida no banco. Sem o arquivo, vale a regra de antes.
+const CONHECIDOS=isHB&&typeof CAMINHO_CONHECIDOS!=='undefined'?new Map(CAMINHO_CONHECIDOS.map((id,i)=>[id,i])):null;
+const routePool=isHB?players.filter(p=>(CONHECIDOS?CONHECIDOS.has(p.id)&&!p.dup:p.count>=100&&sorteavel(p))&&p.teams.length>=MIN_CLUBES&&p.teams.some(t=>GRANDES12.has(t))&&comecoFirme(p)&&!temGemeo(p)&&p.teams.every(t=>/[a-z]/i.test(clubs[t]))&&caminho(p).length>=MIN_CLUBES&&caminho(p).length<=MAX_CLUBES):players.filter(p=>p.teams.length>=4&&p.count>=35);
 function random(seed){let v=(seed%2147483646)+1;return ()=>((v=v*16807%2147483647)/2147483647)}
 function mix(a,rand){const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function valid(p,team,role){return isHB?p.teams.includes(team)&&(!role||p.pos.includes(role)):p.history.some(h=>h[0]===team&&(!role||h[2]===role))}
@@ -102,7 +104,7 @@ function grid(seed){
 // Cada faixa só repete um jogador depois de passar por todos.
 let faixas;
 function daFaixa(seed,usados=new Set()){
- if(!faixas){const l=routePool.slice().sort((a,b)=>fama(b)-fama(a)||b.count-a.count||a.id-b.id),n=l.length/7;faixas=Array.from({length:7},(_,i)=>mix(l.slice(Math.round(i*n),Math.round((i+1)*n)),random(5003+i*977)))}
+ if(!faixas){const l=routePool.slice().sort((a,b)=>CONHECIDOS?CONHECIDOS.get(a.id)-CONHECIDOS.get(b.id):fama(b)-fama(a)||b.count-a.count||a.id-b.id),n=l.length/7;faixas=Array.from({length:7},(_,i)=>mix(l.slice(Math.round(i*n),Math.round((i+1)*n)),random(5003+i*977)))}
  const segunda=seed+3,f=faixas[segunda%7],q=Math.floor(segunda/7);
  for(let i=0;i<f.length;i++){const p=f[(q+i)%f.length];if(!usados.has(p.id))return p}
  return f[q%f.length]

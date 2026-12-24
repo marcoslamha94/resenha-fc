@@ -272,3 +272,25 @@ nav a{scroll-margin-top:60px}
 @media(max-width:1180px) and (min-width:761px),(min-width:761px) and (max-height:700px){.palavra-fim{font-size:36px;padding:9px 12px 5px}#app .fim .sinal-fim #mosaico{width:190px}}
 @media(max-width:1000px) and (min-width:761px){.sinal-fim{flex-direction:column;align-items:stretch;gap:0}.palavra-fim{font-size:25px;padding:6px 10px 2px;text-align:center}#app .fim .sinal-fim #mosaico{width:170px;height:46px}}
 @media(max-width:760px){.sinal-fim{flex-direction:column;align-items:stretch;gap:0}.palavra-fim{font-size:21px;padding:5px 6px 2px;text-align:center;box-shadow:none}#app .fim .sinal-fim #mosaico{width:118px;height:36px}}
+/* Por onde andei?, com as dicas: os anos debaixo de cada clube. A fileira dos que já passaram cresce com o texto, e o clube da vez fica com o que sobra. No cartão pequeno, 2007 a 2012 vira 2007–2012. */
+.palpite-linha .dicas{white-space:nowrap}
+.anos-dica{display:block;flex:none;max-width:100%;font:500 14px/1.12 var(--miuda);color:#4a3a10;text-align:center}.anos-dica span{white-space:nowrap}.anos-dica i{font-style:normal}
+.clues.viagem .atual .anos-dica{font:400 min(27px,9cqh)/1.1 var(--pintada);color:var(--grena)}
+.clues.viagem.com-dicas:not(.longa)>div:not(.atual) .club-badge{--crest:min(64px,15cqh,6cqw)}
+.clues.viagem.com-dicas .atual .club-badge{--crest:min(230px,40cqh,25cqw)}
+.match .clues.viagem.longa.com-dicas:not(.completa){grid-template-rows:repeat(var(--fila),auto) minmax(0,1fr)}
+.clues.viagem.longa.com-dicas>div:not(.atual) .anos-dica{font-size:13px;line-height:1.1}
+.clues.viagem.longa.com-dicas:not(.completa) .atual .club-badge{--crest:min(230px,50cqh,70cqw)}
+.match .clues.viagem.longa.com-dicas.n1:not(.completa){grid-template-rows:minmax(0,1fr)}
+.clues.viagem.longa.com-dicas.completa .club-badge{--crest:min(60px,11cqh,calc(44cqw/var(--metade)));font-size:min(17px,3.200cqh)}.match .clues.viagem.longa.com-dicas.completa>div{padding-top:11px;gap:2px}
+@media(max-width:760px){
+ .clues.viagem>div:not(.atual) .anos-dica i{font-size:0}.clues.viagem>div:not(.atual) .anos-dica i:after{content:"–";font-size:11px}
+ .match .clues.viagem.longa.com-dicas:not(.completa){grid-template-rows:repeat(var(--fila-cel),auto) minmax(0,1fr)}
+ .clues.viagem.com-dicas>div:not(.atual) .anos-dica,.clues.viagem.longa.com-dicas>div:not(.atual) .anos-dica{font-size:11px;line-height:1.05}
+ .clues.viagem.com-dicas:not(.longa):not(.completa)>div:not(.atual) .club-badge{--crest:min(30px,5cqh);font-size:11.500px}
+ .clues.viagem .atual .anos-dica{font-size:min(22px,10cqh)}
+ .clues.viagem.com-dicas:not(.completa) .atual .club-badge{--crest:min(210px,46cqh,70cqw)}
+ .clues.viagem.longa.com-dicas.completa .club-badge{--crest:min(36px,5.500cqh);font-size:min(12.500px,2.500cqh)}.match .clues.viagem.longa.com-dicas.completa>div{padding-top:9px;gap:1px}.match .clues.viagem.longa.com-dicas.completa{grid-auto-rows:minmax(min-content,1fr);max-height:520px}
+}
+@media(max-width:760px) and (max-height:620px){.clues.viagem.longa.com-dicas.completa .club-badge{--crest:min(24px,4.500cqh);font-size:10.500px}.clues.viagem.com-dicas.completa>div:not(.atual) .anos-dica,.clues.viagem.longa.com-dicas.completa>div:not(.atual) .anos-dica{font-size:10px}}
+@media(max-width:345px){.palpite-linha .light{padding-inline:8px;font-size:17px}.clues.viagem.com-dicas>div:not(.atual) .anos-dica,.clues.viagem.longa.com-dicas>div:not(.atual) .anos-dica{font-size:10px}.clues.viagem>div:not(.atual) .anos-dica i:after{font-size:10px}.clues.viagem.longa.com-dicas.completa .club-badge{font-size:11px}}
