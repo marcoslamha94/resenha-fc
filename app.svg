@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#571527"/>
+<path fill="#ffc31f" stroke="#1c1416" stroke-width="12" stroke-linejoin="round" d="M74 80h364v170q0 130-182 209Q74 380 74 250Z"/>
+<path fill="#571527" d="M96 102h320v147q0 114-160 186Q96 363 96 249Z"/>
+<path fill="#8ec9d9" d="M113 173h286v78q0 100-143 165-143-65-143-165Z"/>
+<path fill="#1f4e9e" d="M113 207h286v41H113zm15 98h256l-31 40H159z"/>
+<g stroke="#1c1416" stroke-linejoin="round">
+<circle cx="256" cy="256" r="104" fill="#fbfaf3" stroke-width="11"/>
+<path fill="#1c1416" stroke-width="5" d="M256 214l41 30-16 48h-50l-16-48zM219 160l37 22 37-22-37-7zM157 229l26-24 6 47-27 21zM355 229l-26-24-6 47 27 21zM194 336l10-31 43 19-8 32zM318 336l-10-31-43 19 8 32z"/>
+<path fill="none" stroke-width="9" d="M256 172v48m-76 25 43-1m109 1-43-1m-45 91-11-49m35 49 11-49"/>
+</g>
+<path id="estrela" fill="#ffc31f" d="m256 89 9 19 21 3-15 15 3 21-18-10-18 10 3-21-15-15 21-3Z"/>
+<use href="#estrela" transform="translate(-28 31) scale(.78)"/><use href="#estrela" transform="translate(141 31) scale(.78)"/>
+</svg>

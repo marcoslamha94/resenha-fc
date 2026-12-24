@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "lang": "pt-BR",
+  "name": "Resenha FC",
+  "short_name": "Resenha FC",
+  "description": "Jogos de futebol brasileiro, com desafios diários e treinos.",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#571527",
+  "background_color": "#8ec9d9",
+  "categories": ["games", "sports", "entertainment"],
+  "icons": [
+    {"src": "app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "app-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Estatísticas", "url": "./#estatisticas"},
+    {"name": "Acervo de jogadores", "url": "./#acervo"}
+  ]
+}

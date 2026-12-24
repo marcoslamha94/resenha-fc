@@ -1,0 +1,95 @@
+/* Microinterações da Resenha. Para desligar, retire do index.html as linhas de zz_claude_movimento.css e .js. */
+:root{--firme:cubic-bezier(.2,.9,.3,1);--mola:cubic-bezier(.2,.9,.3,1)}
+@keyframes surge{from{opacity:0}}
+@keyframes pulsa{to{opacity:.5}}
+@keyframes vira{from{opacity:0;transform:rotateX(-90deg)}}
+@keyframes rola-entra{from{transform:translateY(100%)}}
+@keyframes rola-sai{to{transform:translateY(-100%)}}
+@keyframes desenha{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* Botões: encolhem na hora e voltam em mola */
+button,a,.play{transition:background-color .15s,color .15s,border-color .15s,transform .24s var(--firme),scale .3s var(--mola)}
+button:active:not(:disabled),a:active>.caption>.play,a.light:active{scale:.97;transition-duration:.15s,.15s,.15s,.1s,.1s}
+.row:active:not(:disabled),.team-option:active:not(:disabled){scale:.995}
+:root[data-entrada=ponteiro] :is(button,a):focus-visible,:is(h1,h2):focus{outline:none}
+/* Área de toque de 44 px sem mudar o desenho */
+.text,.crumb a,.help{position:relative}
+.text:after,.crumb a:after,.help:after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
+
+/* Abas e Diário/Treino */
+nav a.active:after{transform-origin:0 50%}
+.switch button{position:relative;isolation:isolate;z-index:1}
+.switch button[aria-pressed=true]{background:none;box-shadow:none;z-index:0}
+.switch button[aria-pressed=true]:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:#fff;box-shadow:0 1px 4px #0c3b2b20;transform-origin:0 50%}
+
+/* Cartões: sobem em mola, e a arte anda em dois passos */
+.tile{transition:transform .32s var(--mola),box-shadow .2s}
+.visual canvas{transition:transform .24s steps(2,end)}
+
+/* Esqueletos */
+i[data-icon]{display:inline-block;width:20px;height:20px}
+.esqueleto{pointer-events:none}
+.esq{display:block;height:15px;border-radius:7px;background:#dfe8e1;margin-bottom:12px;animation:pulsa .8s ease-in-out infinite alternate}
+.cards .esq:first-child{height:25px;width:64%}.cards .esq:nth-child(2){margin-bottom:34px}.cards .esq:last-child{height:44px;margin:auto 0 0;border-radius:10px}
+.esqueleto .visual{background:#dfe8e1}.esqueleto .visual:before,.esqueleto .visual:after{display:none}
+.panel.esqueleto .esq{height:22px;margin-bottom:20px}.panel.esqueleto .esq:first-child{height:44px;width:48%}.panel.esqueleto .esq:last-child{height:150px;margin:0}
+.carregando{height:138px;overflow:hidden;color:transparent;animation:surge .15s .15s backwards;background:linear-gradient(#e3ebe4 0 0) 0 14px/46% 14px,linear-gradient(#eef3ef 0 0) 0 36px/30% 10px,linear-gradient(#e3ebe4 0 0) 0 62px/38% 14px,linear-gradient(#eef3ef 0 0) 0 84px/26% 10px,linear-gradient(#e3ebe4 0 0) 0 110px/50% 14px;background-repeat:no-repeat}
+
+/* Avisos */
+#toast{display:flex;align-items:center;gap:10px;transform:translate(-50%,28px);transition:transform .18s ease-in,opacity .15s,visibility 0s .2s;visibility:hidden}
+#toast.on{visibility:visible;transition:transform .36s var(--mola),opacity .12s}
+#toast[data-tipo=ok]:before,#toast[data-tipo=erro]:before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23caff65' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 6'/%3E%3C/svg%3E")}
+#toast[data-tipo=erro]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb199' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+#toast.on:before{animation:desenha .24s .12s ease-out backwards}
+@media(pointer:coarse){#toast.on{pointer-events:auto;touch-action:none}}
+
+/* Janelas: a abertura vem do JavaScript, que sabe de onde saiu o toque */
+dialog{transition:opacity .15s ease-in,transform .15s ease-in,display .15s allow-discrete,overlay .15s allow-discrete}
+dialog:not([open]){opacity:0;transform:translateY(8px);pointer-events:none}
+dialog::backdrop{transition:opacity .15s,display .15s allow-discrete,overlay .15s allow-discrete}
+dialog[open]::backdrop{animation:surge .2s}
+dialog:not([open])::backdrop{opacity:0;pointer-events:none}
+#modal summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#modal summary::-webkit-details-marker{display:none}
+#modal summary:after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .24s var(--firme)}
+#modal details[open]:not([data-fecha])>summary:after{transform:translateY(4px) rotate(225deg)}
+.termo{position:relative;display:inline-block}
+.termo button{color:var(--grass);font-weight:600;text-decoration:underline dotted;text-underline-offset:3px;padding:4px 0;white-space:nowrap}
+.balao{position:absolute;right:0;top:calc(100% + 4px);z-index:3;width:214px;padding:10px 13px;border-radius:10px;background:#102e29;box-shadow:0 6px 25px #102e2933}
+#modal .row .balao{color:#fff;font-size:14px;line-height:1.4;text-align:left}
+
+/* Partida */
+.chao:not(.draw){position:relative}.sobra{pointer-events:none;z-index:3}
+.slot,.connect,.footballer,.match .slot b{position:relative}
+.footballer{isolation:isolate;overflow:hidden}
+.flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.onda{position:absolute;z-index:-1;border-radius:50%;background:#d9f8dd}
+.rola{display:inline-block;position:relative;clip-path:inset(0)}
+.rola>span{display:inline-block;animation:rola-entra .28s var(--firme)}
+.rola:before{content:attr(data-velho);position:absolute;left:0;top:0;transform:translateY(-100%);animation:rola-sai .28s var(--firme)}
+.palavra{display:inline-block;white-space:nowrap}
+.palavra i{display:inline-block;font-style:inherit;animation:vira .3s var(--firme) backwards}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.palpite{display:inline-block}
+.grid strong{border-radius:12px;transition:background-color .15s}
+.grid strong .badge-img{transition:transform .24s var(--mola)}
+.grid strong.mira{background:#e2f3dd}.grid strong.mira .badge-img{transform:scale(1.14)}
+.champion .club-badge{position:relative}
+.pixels{position:absolute;image-rendering:pixelated}
+.confete{position:fixed;inset:0;width:100%;height:100%;z-index:98;pointer-events:none;image-rendering:pixelated}
+.voo{position:fixed;margin:0;width:max-content;transform-origin:0 0;white-space:nowrap;z-index:4}
+
+/* Listas com destaque que acompanha */
+.hoje,.team-options{position:relative;isolation:isolate}
+.realce{position:absolute;z-index:-1;inset:0 -10px auto;border-radius:10px;background:var(--soft);pointer-events:none;transition:transform .2s var(--firme),height .2s var(--firme),opacity .15s}
+.team-options .realce{inset-inline:0}
+.hoje .row:hover,.team-option:not([aria-pressed=true]):hover{background:none}
+
+/* Toque: a cor de mouse não fica presa */
+@media(hover:none){
+ .tile:hover{transform:none;box-shadow:0 3px 0 #1938250e,0 0 0 1px #102e2912}.tile:hover canvas{transform:none}
+ .tile:hover .play,.primary:hover{background:#093d33}
+ .slot:not(.good):not(.alt):hover{background:var(--soft)}.pitch .slot:not(.good):not(.alt):hover{background:#fff}
+ .light:hover,.help:hover,.club-select:hover{background:#fff}.row:hover{background:none}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after,::backdrop{animation:none!important;transition:none!important}}

@@ -1,0 +1,21 @@
+/* Emblemas de liga, bandeiras e seleções. Mesmo tamanho dos escudos (--crest) e o texto herda o lugar onde está. */
+.emblema{display:inline-flex;align-items:center;gap:.4em;max-width:100%;vertical-align:middle}
+.emblema>span{min-width:0;overflow-wrap:anywhere}
+.badge-img.marca,.badge-img.bandeira{display:inline-block;flex:none;width:var(--crest,1.7em);height:var(--crest,1.7em);object-fit:contain;vertical-align:middle}
+.badge-img.bandeira{width:calc(var(--crest,1.5em)*.96);height:calc(var(--crest,1.5em)*.72);object-fit:cover;outline:1px solid #0000004d;outline-offset:-1px}
+/* Emblema escuro ou branco que sumiria no fundo ganha uma base lisa. As cores da marca não mudam. */
+.badge-img.base-clara,.badge-img.base-escura{box-sizing:border-box;padding:2px;border-radius:3px;background:#fffdf6}
+.badge-img.base-escura{background:#2b2b2b}
+.pais .bandeira{--crest:19px;margin-right:4px}
+.ficha-do-jogo .marca{--crest:26px;margin-right:6px}
+.copa h3 .marca{--crest:min(34px,6cqh);margin-block:-10px}
+.years+.marca,summary .marca{--crest:26px;margin:0 6px 0 3px}
+.prova .marca,#modal p .marca{--crest:23px;margin-right:5px}
+.row span .marca,h3 .marca{--crest:26px}.row span>.marca{margin-right:6px}
+.credits .row .emblema{--crest:32px;display:flex;color:inherit}.credits .row .emblema,.credits .row .emblema>span{max-width:none}.credits .row .emblema>span{flex:1;font-size:inherit;color:inherit;text-align:left}.credits .row>div:first-child{flex:1;color:var(--ink)}
+.match .copa h3 .emblema{display:flex}.match .copa h3 .emblema,.match .copa h3 .emblema>span{font:inherit;color:inherit}
+.tema .club-badge .marca,.tema .club-badge .bandeira{margin:0}
+.marcas-tema{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 6px;--crest:34px}
+.marcas-tema .club-badge{--crest:34px;gap:0}.marcas-tema .club-badge>span{display:none}
+.lista-tema h3 .marcas-tema,#modal h2 .marcas-tema{display:inline-flex;margin:0 9px 0 0;vertical-align:middle;gap:6px}
+@media(max-width:760px){.ficha-do-jogo .marca{--crest:20px;margin-right:4px}.copa h3 .marca{--crest:28px}.marcas-tema,.marcas-tema .club-badge{--crest:26px}.marcas-tema{margin-bottom:3px}}

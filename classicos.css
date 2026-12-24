@@ -1,0 +1,55 @@
+.placar{background:#0a3b31;color:#fff;border-radius:14px;padding:16px 14px;text-align:center;margin-bottom:16px}
+.placar small{display:block;color:#c9e6da;font-size:14px;font-weight:600}
+.placar .times{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:9px 0}
+.placar .club-badge{--crest:44px;color:#fff;flex-direction:column;gap:6px;font-size:17px;font-weight:750}
+.placar strong{font:800 38px/1 BC;white-space:nowrap}.placar strong i{font:700 20px/1 BC;opacity:.85}
+.alvo{margin:4px 0 12px}.alvo h2{font-size:27px;display:flex;align-items:center;gap:9px}.alvo .club-badge{--crest:32px;font-weight:inherit}
+.chances{display:inline-flex;gap:5px}.chances i{width:13px;height:13px;border-radius:50%;background:#0a8053}.chances i.gasta{background:none;box-shadow:inset 0 0 0 2px #c2cfc6}
+.pitch.campo .slot{flex:1 1 0;width:auto;max-width:150px;min-height:76px}
+.pitch.campo .slot small{display:block}
+.pitch.campo .slot:disabled{opacity:1;cursor:default}
+.pitch.campo .slot:not(.good):not(.alt) b{color:var(--grass);font-size:22px}
+.pitch.campo .slot.com-dica:not(.good):not(.alt) b{font-size:15px;letter-spacing:.02em}
+.rodape-dica{margin-top:14px}#feedback:not(:empty){margin:10px 0}
+.pais{display:inline;font-size:13px;color:#5b7068;font-weight:650}
+.match .row small.pais{display:inline}
+.match .row>div:last-child small{max-width:210px;margin-left:auto}
+#modal details{margin:10px 0}#modal summary{cursor:pointer;font-weight:700;padding:8px 0}
+@media(max-width:500px){
+ .placar .club-badge{--crest:36px;font-size:14px}.placar strong{font-size:29px}.placar .times{gap:8px}
+ .alvo h2{font-size:22px}.alvo .club-badge{--crest:25px}
+ .pitch.campo .slot{min-height:64px;padding:4px 1px}.pitch.campo .slot b{font-size:13px;line-height:1.15}
+ .pitch.campo .slot.com-dica:not(.good):not(.alt) b{font-size:12px}
+ .match .row>div:last-child small{max-width:130px}
+}
+#results .row,#results .row>div:last-child{text-align:left}
+.match .row b:has(.pais),.champion{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.match .row b .club-badge{margin-top:0}
+.placar .club-badge+.pais{display:block;color:#c9e6da}
+/* Palpite no alto da tela: o campo acompanha a rolagem e a lista abre por cima do tabuleiro */
+.palpite-topo{position:sticky;top:0;z-index:6;background:#fff;margin:0 -10px 16px;padding:10px;border-radius:0 0 14px 14px;box-shadow:0 12px 14px -14px #102e2966}
+.palpite-titulo{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;min-height:32px;font:700 22px/1.15 BC;margin-bottom:8px}
+.palpite-titulo .club-badge{--crest:28px;font-weight:inherit;gap:7px}.palpite-titulo .text,.palpite-titulo .chances{margin-left:auto;font:600 14px/1.4 DM,Arial,sans-serif}
+.palpite-linha{display:flex;gap:9px}.palpite-linha input{flex:1;min-width:0;min-height:50px;font-size:17px;border-width:2px;border-color:#7fb596;padding-inline:14px}
+.palpite-linha .light{flex:none}
+.palpite-topo #feedback:not(:empty){margin:8px 2px 0}.palpite-topo #feedback{margin:0}
+.dica-vaga:not(:empty){margin-top:8px;font-size:14px;color:#53655f}.dica-vaga b{color:var(--ink);letter-spacing:.03em}
+.lista-palpite{position:absolute;left:10px;right:10px;top:calc(100% - 4px);max-height:min(48dvh,352px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #b5c7bb;border-radius:14px;box-shadow:0 18px 40px #102e2933;padding:4px 14px}
+#results.lista-palpite{max-height:min(48dvh,352px)}
+.lista-palpite .row{padding:11px 0}.lista-palpite .row:last-of-type{border-bottom:0}.lista-palpite p,.panel .lista-palpite p{margin:12px 0;font-size:15px}
+.lista-palpite .row:disabled small{color:#8a5a1c}.lista-palpite .club-badge{--crest:26px;font-size:16px}
+.match .lista-palpite .row>div:nth-child(n),.match .lista-palpite .row>div:nth-child(n) small{max-width:none;text-align:left;margin-left:0}
+.match .lista-palpite .row>div:nth-child(n){font-size:16px}.match .lista-palpite .row>div:nth-child(n) small{font-size:14px}
+.new-match .rule,.match .rule{margin:0 0 12px}.rule .text{white-space:nowrap;padding:0}
+.slot.escolhida{box-shadow:inset 0 0 0 3px #0c9d66;background:#e2f3dd}.pitch .slot.escolhida{background:#fff;box-shadow:inset 0 0 0 3px #f3b71b}
+.copa{margin-bottom:4px}.ordem{color:#5b7068;font-size:13px;font-weight:650}.clues .fechada{font-size:24px}.clues>div{justify-content:flex-start;padding-top:11px;gap:9px}.clues .fechada,.clues .club-badge{margin-block:auto}
+.tema{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 8px;font-size:17px;line-height:1.3;text-align:center}.joined .tema{margin-bottom:3px}.tema .club-badge{gap:0}.tema .club-badge>span:empty{display:none}
+.teams-hint{flex-direction:column;align-items:center;gap:7px;padding:11px;border-radius:12px;background:var(--soft)}.teams-hint .tema{font-size:15px}.teams-hint .club-badge{--crest:21px}
+.draw{position:sticky;top:0;z-index:5;box-shadow:0 12px 14px -14px #102e2966}
+@media(max-width:500px){
+ .palpite-titulo{font-size:19px}.palpite-titulo .club-badge{--crest:24px}.palpite-linha .light{padding:8px 11px;font-size:14px}.palpite-linha input{padding-inline:11px;font-size:16px}
+ .joined .tema{font-size:16px}
+}
+
+/* Escalação: os dois que a ajuda mostrou ficam em bege, para não se confundirem com os que a pessoa lembrou. */
+.match .pitch.campo .slot.good.visto{background:var(--creme)}.palpite-linha .ver-dois{white-space:nowrap}.ver-dois span+span{display:none}
+@media(max-width:760px){.ver-dois span{display:none}.ver-dois span+span{display:inline}}
