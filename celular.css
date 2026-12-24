@@ -104,3 +104,7 @@ header .nav nav{margin-left:auto}
  .jogo27:not(.fim) .bg-lado .bg-dele .badge-img{width:22px;height:22px}
  .jogo27:not(.fim) .bg-lado .bg-dele .bg-casa span{font-size:14px}
 }
+
+/* Versão nova pronta: o botão muda de cor. */
+#instalar.tem-nova{background:var(--gema);color:var(--preto)}#instalar.tem-nova svg{color:var(--grena)}
+#buscar-atualizacao{width:100%;margin:14px 0 0;min-height:48px;justify-content:center;background:var(--creme)}#buscar-atualizacao:disabled{opacity:.7}#resposta-app{min-height:1.4em;margin:8px 0 0}#versao-app{display:block;font-size:14px;color:var(--cinza)}

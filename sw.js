@@ -9,7 +9,7 @@ const index = new URL('index.html',raiz).href;
 // no cache não pode atender a uma navegação iniciada pelo ícone do app.
 const arquivos = new Set(self.PACOTE.arquivos.map(path => path==='index.html' ? raiz : new URL(path,raiz).href));
 
-// Não ativar uma versão incompleta, nem interromper uma partida para atualizar.
+// Não ativar uma versão incompleta. Completa, ela assume na hora (pedido do Marcos, 24/12/2026): quem está jogando continua na página aberta, e a próxima visita, o F5 ou o botão Atualizar já trazem a nova.
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache = await caches.open(principal);
  const fila = Array.from(arquivos);
@@ -23,6 +23,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   }
  }
  await Promise.all(Array.from({length:5},baixar));
+ await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const chaves = await caches.keys();

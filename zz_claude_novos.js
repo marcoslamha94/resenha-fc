@@ -1262,10 +1262,10 @@ const FALA={
  pensa:['Hum… deixa eu pensar.','Peraí, tô contando nos dedos.','Deixa eu puxar da memória…','Calma que o bigode ajuda.']
 };
 const comX=(t,x)=>t.replace(/X/g,x);
-const lados=()=>mode==='treino'?'<div class="lados" role="group" aria-label="Adversário">'+botao('adversario','Contra o Seu Zé','lado','aria-pressed="'+!s.dois+'"',0)+botao('adversario','Dois na mesa','lado','aria-pressed="'+!!s.dois+'"',1)+'</div>':'';
+const lados=()=>mode==='treino'&&!duelo?'<div class="lados" role="group" aria-label="Adversário">'+botao('adversario','Contra o Seu Zé','lado','aria-pressed="'+!s.dois+'"',0)+botao('adversario','Dois na mesa','lado','aria-pressed="'+!!s.dois+'"',1)+'</div>':'';
 // Trocar de adversário abre um treino novo.
 function trocarAdversario(j,d){
- if(!!d===!!s.dois||mode!=='treino')return;parar();
+ if(!!d===!!s.dois||mode!=='treino'||duelo)return;parar();
  s={v:versao(k),seed:Math.floor(Math.random()*1900000)+1,picks:{},tries:[],off:0,errors:0,comecou:1};g=j.sortear(s.seed);j.zerar(!!d);save();render()
 }
 const placarDe=(j,vez,meio,peca)=>'<div class="disputa">'+[0,1].map(q=>'<div class="'+(vez===q?'vez':'')+'"><b>'+j.gente(q)+'</b>'+peca(q)+'</div>').join('<small>'+meio+'</small>')+'</div>';
@@ -1400,7 +1400,7 @@ const duvidoAntigo={id:'duvido',nome:'Duvido!',versao:1,unidade:2,
   const r=g.rodadas[s.i],T=esc(Motores.textoTema(D,r.tema));
   if(s.done)return ['','<div class="listas">'+g.rodadas.slice(0,s.i+1).map((x,n)=>this.lista(x.tema,n)).join('')+'</div>'];
   const pl=q=>'<div class="'+(s.fase==='leilao'&&s.vez===q?'vez':'')+'"><b>'+this.gente(q)+'</b><span class="placa">'+s.placar[q]+'</span></div>',
-   rival=mode==='treino'?'<div class="lados" role="group" aria-label="Adversário">'+botao('adversario','Contra o Seu Zé','lado','aria-pressed="'+!s.dois+'"',0)+botao('adversario','Dois na mesa','lado','aria-pressed="'+!!s.dois+'"',1)+'</div>':'',
+   rival=mode==='treino'&&!duelo?'<div class="lados" role="group" aria-label="Adversário">'+botao('adversario','Contra o Seu Zé','lado','aria-pressed="'+!s.dois+'"',0)+botao('adversario','Dois na mesa','lado','aria-pressed="'+!!s.dois+'"',1)+'</div>':'',
    topo='<div class="disputa">'+pl(0)+'<small>Rodada '+(s.i+1)+' de 3</small>'+pl(1)+'</div><div class="tema">'+this.marcas(r.tema)+'<b>'+T+'</b></div>',
    fichas='<div class="ditos" id="ditos">'+this.fichas()+'</div>';
   if(s.fase==='leilao'){
@@ -1430,7 +1430,7 @@ const duvidoAntigo={id:'duvido',nome:'Duvido!',versao:1,unidade:2,
  },
  // "Dois na mesa" só existe no treino. Trocar de adversário abre um treino novo.
  adversario(d){
-  if(!!d===!!s.dois||mode!=='treino')return;parar();
+  if(!!d===!!s.dois||mode!=='treino'||duelo)return;parar();
   s={v:versao(k),seed:Math.floor(Math.random()*1900000)+1,picks:{},tries:[],off:0,errors:0,comecou:1};g=this.sortear(s.seed);Object.assign(s,{i:0,placar:[0,0],falados:0,dois:!!d});this.novaRodada();save();render()
  },
  mexer(d){s.oferta=Math.max(s.lance+1,Math.min(20,s.oferta+d));redesenhar()},

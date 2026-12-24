@@ -44,7 +44,8 @@ const temDois=id=>id==='bola-da-vez'||NOVAS.includes(id);
 const jogo=(id,o)=>Object.assign({quase:()=>false,medida:' pontos',unidade:0,toqueDoDedo:true},o,{id,versao:temDois(id)?2:1,classe:'doze dz-'+id+(o.nome.length>16?' dz-comprido':''),arquivos:id==='bola-da-vez'?[id+'-2','doze-gols','doze-jogadores','motores-doze','motor-bola-2']:NOVAS.includes(id)?[id+'-2','doze-jogadores','motores-doze','motores-doze-2','doze-dados-2','doze-brasileirao']:[id,'doze-jogadores','motores-doze'],
  sortear(n){
   const x=motor(id),nova=temDois(id),l=window.DADOS_NOVOS[nova?id+'-2':id].dias,i=n-DIA_UM;
-  if(mode!=='dia')return x.gera(M.sorte(id+'|'+n),dayNum());
+  // No 1x1, a idade é a do dia em que o duelo foi criado: os dois recebem o mesmo desafio.
+  if(mode!=='dia')return x.gera(M.sorte(id+'|'+n),typeof duelo!=='undefined'&&duelo?duelo.dia:dayNum());
   // Nas novas, a idade é a do dia do desafio: a fila não pode recomeçar, e depois do último dia o sorteio sai da data.
   return nova?l[i]||x.gera(M.sorte(id+'|2|'+n),n):l[(i%l.length+l.length)%l.length]
  },

@@ -90,7 +90,7 @@ function palpiteColega(id){
 }
 
 // ---------- tela
-const botoesNivel=()=>ESCOLHER_NIVEL?'<div class="lado-do-jogo"><div class="switch niveis" role="group" aria-label="Nível">'+niveisDaqui().map(([n,t])=>'<button aria-pressed="'+(nivel===n)+'" onclick="trocarNivel(\''+n+'\')">'+t+'</button>').join('')+'</div></div>':'';
+const botoesNivel=()=>ESCOLHER_NIVEL&&!duelo?'<div class="lado-do-jogo"><div class="switch niveis" role="group" aria-label="Nível">'+niveisDaqui().map(([n,t])=>'<button aria-pressed="'+(nivel===n)+'" onclick="trocarNivel(\''+n+'\')">'+t+'</button>').join('')+'</div></div>':'';
 function trocarNivel(n){if(n!==nivel)location.hash='#'+slugs[k]+'/'+mode+(n===NIVEL_DO_DIA?'':'/'+n)}
 function colegas(){
  const total=g.clues.length,r=s.tries.length;

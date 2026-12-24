@@ -30,3 +30,9 @@
 }
 @media(max-width:760px){#meu-boneco{margin-left:auto}#meu-boneco span{display:none}#meu-boneco svg{width:42px;height:48px}}
 @media(max-width:360px){#instalar{padding-inline:8px;font-size:16px}#ficha-boneco .placa{height:40px;font-size:25px}}
+.lado-boneco{align-self:center;min-width:0}#ficha-boneco{padding-bottom:0}
+#salvar-boneco{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px 16px}#salvar-boneco button{min-height:44px;font-size:22px}#salvar-boneco .primary:disabled{background:#d8d1c0;color:#5d5355}#salvar-boneco p{flex:1 1 100%;margin:0;min-height:1.3em;line-height:1.3;font-size:15.5px}
+/* No celular, o Salvar vira uma barra em cima do menu, só quando há o que salvar. */
+@media(max-width:900px){.pagina-boneco{padding-bottom:70px}#ficha-boneco{padding-bottom:10px}
+ #salvar-boneco{position:fixed;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:8px;padding:9px 14px;background:var(--gema-clara);box-shadow:0 -2px 0 #0002}#salvar-boneco.limpo{display:none}
+ #salvar-boneco p{order:-1;flex:1 1 auto;min-height:0;font-size:16px;line-height:1.15}#salvar-boneco button{flex:none;padding-inline:13px;font-size:20px}}

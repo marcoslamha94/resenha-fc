@@ -33,6 +33,8 @@ let mode=isHB?'dia':'treino',aba=mode,k=-1,g,s,key,selected,trainSeed=0,cache={}
 const dateKey=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 const dateTitle=(d=new Date())=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',year:'numeric'}).format(d);
 // Data da partida aberta: depois da meia-noite, ela continua sendo a do dia em que começou.
+// 1x1: {id, ordem, semente, dia, n} enquanto a partida aberta é de um duelo. O jogo roda como um treino com o número do duelo, igual para os dois.
+let duelo=null;
 const dataDaPartida=()=>new Date(key.slice(0,10)+'T12:00:00-03:00');
 const dayNum=()=>Math.floor(Date.parse(dateKey())/86400000);
 const prefixo=isHB?'resenha.h1.':isEl?'resenha.el1.':'resenha.2.',nomeBase=isHB?'Base histórica':isEl?'Elencando':'caRtola';
@@ -105,7 +107,7 @@ function home(){
    (feito?placarDoCartao(i,st):'<small'+(st&&!st.done?' class="aberto"':'')+'>'+(st&&!st.done?'Em andamento':chamadaDe(i))+'</small>')+(NOVOS.includes(i)&&!feito?'<i class="novo">Novo</i>':'')+'</a>'
  };
  const meio=SETORES.flatMap(x=>x.l).filter(i=>ver.get(i)&&!ver.get(i).done);
- app.innerHTML='<div class="inicio"><div class="topo-placar"><h1 data-dia="'+dateKey()+'">'+(dia?semana[0].toUpperCase()+semana.slice(1)+', '+d+'/'+mes:'Treino')+'</h1><div class="switch"'+(isHB?'':' hidden')+'>'+['dia','treino'].map((m,i)=>'<button onclick="setMode(\''+m+'\')" aria-pressed="'+(mode===m)+'">'+(i?'Treino':'Diário')+'</button>').join('')+'</div>'+
+ app.innerHTML='<div class="inicio"><div class="topo-placar"><h1 data-dia="'+dateKey()+'">'+(dia?semana[0].toUpperCase()+semana.slice(1)+', '+d+'/'+mes:'Treino')+'</h1><div class="switch"'+(isHB?'':' hidden')+'>'+['dia','treino'].map((m,i)=>'<button onclick="setMode(\''+m+'\')" aria-pressed="'+(mode===m)+'">'+(i?'Treino':'Diário')+'</button>').join('')+'<button onclick="location.hash=\'duelo\'" class="ir-ao-duelo" aria-label="1 contra 1: jogar contra alguém">1x1'+Duelo.aviso()+'</button></div>'+
  (dia?'<div class="progress">'+placa(feitos,'','feitos')+' de '+DO_DIA.length+(feitos===DO_DIA.length?'. Amanhã tem mais.':'<span class="longa"> jogados</span>')+'</div>':'<p class="so-treino">'+(isHB?'Jogue quantas vezes quiser. Não conta nas estatísticas.':'Esta base é só para treino. O desafio do dia usa a <a href="?base=historica">base histórica</a>.')+'</p>')+'</div>'+
  '<div class="indice" role="group" aria-label="Ir para um grupo de jogos">'+SETORES.map((x,n)=>'<button type="button" onclick="irAoSetor('+n+')"><span class="longa">'+x.nome+'</span><span class="curta">'+x.curto+'</span>'+(dia?'<b>'+conta(x).replace(' de ','/')+'</b>':'')+'</button>').join('')+'</div>'+
  (meio.length?'<div class="pela-metade"><h2>Ficou pela metade</h2><div>'+meio.map(i=>'<a href="'+rota(i)+'">'+logo(i)+'<span>'+games[i][0]+'</span></a>').join('')+'</div></div>':'')+
@@ -156,23 +158,23 @@ function profile(id){
 }
 function route(){
  clearNotice();Novos.parar();
- modal.close();let [path,m,n]=location.hash.slice(1).split('/');const veio=k;k=slugs.indexOf(path);escolherNivel(n);document.body.dataset.tela=k>=0?'jogo':path||'inicio';
+ modal.close();let [path,m,n]=location.hash.slice(1).split('/');const veio=k;k=slugs.indexOf(path);duelo=null;escolherNivel(m==='duelo'?undefined:n);document.body.dataset.tela=k>=0?'jogo':path||'inicio';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.id===path));
- if(k>=0){const roda=foraDoDia(k);mode=roda||m==='treino'||!isHB?'treino':'dia';if(k>=8&&(mode==='dia'||!Novos.niveis(k)))escolherNivel();start()}else if(path==='estatisticas')stats();else if(path==='acervo')acervo();else if(path==='boneco')Conta.pagina();else if(path==='privacidade')Conta.privacidade();else home();
+ if(k>=0&&m==='duelo'){duelo=Duelo.partida(n,k);if(!duelo){k=-1;return location.replace('#duelo/'+n)}mode='treino';start()}else if(k>=0){const roda=foraDoDia(k);mode=roda||m==='treino'||!isHB?'treino':'dia';if(k>=8&&(mode==='dia'||!Novos.niveis(k)))escolherNivel();start()}else if(path==='estatisticas')stats();else if(path==='acervo')acervo();else if(path==='boneco')Conta.pagina();else if(path==='duelo')Duelo.pagina(m);else if(path==='privacidade')Conta.privacidade();else home();
  window.scrollTo(0,0);
  // Quem volta de um jogo cai no cartão dele, e não no alto da página.
  if(k<0&&veio>=0)$('.tile[data-jogo="'+veio+'"]')?.scrollIntoView({block:'center',behavior:'instant'})
 }
 function start(fresh=false){
  if(fresh)window.scrollTo(0,0);
- key=(mode==='dia'?dateKey():'treino')+'.'+k+(temNivel()?chaveNivel():'');
+ key=(duelo?'duelo.'+duelo.id:mode==='dia'?dateKey():'treino')+'.'+k+(temNivel()?chaveNivel():'');
  nv=novoEm(k,fresh?undefined:partida(key,k));
  if(nv&&!Novos.abrir(fresh))return;
  s=fresh?null:partida(key,k);
- if(!s||mode==='treino'&&s.done)s={v:versao(k),seed:mode==='dia'?dayNum():Math.floor(Math.random()*1900000)+1,picks:{},tries:[],off:0,errors:0};
+ if(!s||mode==='treino'&&!duelo&&s.done)s={v:versao(k),seed:duelo?duelo.semente:mode==='dia'?dayNum():Math.floor(Math.random()*1900000)+1,picks:{},tries:[],off:0,errors:0};
  if(nv){g=Novos.sortear(s.seed);if(!s.comecou)Novos.iniciar()}
  else if(mode==='dia'){s.d??=(k===7?fixoColegas(diaFixo(key.slice(0,10))):diaFixo(key.slice(0,10))?.[k])||congelar(k,puzzle(k,s.seed));g=s.g||hidratar(k,s.d)}else g=s.g||null;
- g||=puzzle(k,s.seed);if(k===2)units[2]=g.teams.length;if(k===7){units[7]=pontosColegas();if(g.nova)s.g=g}selected=null;save();render()
+ g||=puzzle(k,s.seed);if(k===2)units[2]=g.teams.length;if(k===7){units[7]=pontosColegas();if(g.nova)s.g=g}selected=null;if(duelo)Duelo.abriu();save();render()
 }
 const nfilled=()=>Object.keys(s.picks).length;
 // Por onde andei?: de 6 a 15 clubes na base histórica; seis nos dias 23 e 24/12/2026, quatro nos anteriores e nas outras bases. Quem diz é o desafio.
@@ -184,7 +186,7 @@ function finish(win){
  if(s.done)return;
  s.done=true;s.win=win;s.points=nv?Novos.pontos():k>=5?placarNovo():[2,4].includes(k)?(win?units[k]-s.tries.length:0):nfilled();save();
  if(mode==='dia'&&contaNoDia()){let hist=get('hist')||{};if(!hist[key]){hist[key]={win,points:s.points,...(s.ajuda?{ajuda:1}:{})};set('hist',hist)}}
- render();verResultado();carimboDoFim();if(typeof Conta!=='undefined')Conta.fimDeJogo()
+ render();verResultado();carimboDoFim();if(duelo)Duelo.fim();else if(typeof Conta!=='undefined')Conta.fimDeJogo()
 }
 const conta=(n,um,varios)=>n+' '+(n===1?um:varios);
 function verResultado(){window.scrollTo(0,0)}
@@ -192,17 +194,17 @@ function end(){
  if(s.done)return;
  const venceu=nv&&Novos.fimAntes();
  if(venceu)return openBox('Parar aqui?','<p>'+venceu+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button><button class="primary" onclick="modal.close();s.parou=1;finish(true)">Parar</button></div>');
- openBox('Desistir desta?','<p>As respostas aparecem'+(mode==='dia'?' e o resultado de hoje fica valendo.':'. Depois você pode começar outro treino.')+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button>'+(mode==='treino'?'<button class="light so-estreita" onclick="modal.close();start(true)">Trocar de desafio</button>':'')+'<button class="primary" onclick="modal.close();s.desistiu=1;finish(false)">Desistir</button></div>')
+ openBox('Desistir desta?','<p>As respostas aparecem'+(mode==='dia'?' e o resultado de hoje fica valendo.':duelo?' e, no duelo, vale como erro.':'. Depois você pode começar outro treino.')+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button>'+(mode==='treino'&&!duelo?'<button class="light so-estreita" onclick="modal.close();start(true)">Trocar de desafio</button>':'')+'<button class="primary" onclick="modal.close();s.desistiu=1;finish(false)">Desistir</button></div>')
 }
 function render(){
  clearNotice();
  let aim=k===2||k===4,progress=nv?'':k>=5?etapaNova():aim?'Pista '+Math.min(units[k],s.tries.length+1)+' de '+units[k]:nfilled()+' de '+units[k];
  const [titulo,texto]=s.done?frases():[],novo=nv?Novos.tela():null,jogo=novo?novo[1]:[showGrid,escalacao,career,bingo,taca,infiltrado,conexoes,parceiros][k]();
  // Tudo cabe na janela: em cima, a barra com o nome do jogo e o que a pessoa faz; embaixo, o tabuleiro ocupa o que sobra.
- app.innerHTML='<div class="game '+(novo?'novos ':'')+(nv&&k<8?'trocado'+k:'jogo'+k)+(novo?Novos.classe():'')+(s.done?' fim '+veredito()[0]:novo&&s.mexeu?' jogando':'')+'"><section class="panel match"><div class="tabua"><div class="crumb"><a href="#inicio" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>Voltar</span></a>'+logo(k)+'<h1>'+games[k][0]+'</h1>'+(s.done?'':'<p class="rule">'+(novo?Novos.regra():chamadaDe(k))+'</p>')+(s.done||novo?'':'<div class="meta"><b>'+progress+'</b>'+(isHB||k===7?'':' '+scope(k))+'</div>')+
- '<div class="acoes"><button class="text" onclick="help()">Regras</button>'+(s.done?'':(mode==='treino'?'<button class="text" onclick="start(true)">Novo treino</button>':'')+'<button class="text" onclick="end()">Desistir</button>')+'</div></div>'+avisoNovoDia()+'<div class="faixa">'+
- (s.done?'<div class="summary fim-'+resultado()+'"><span class="sinal-fim"><b class="palavra-fim">'+veredito()[1]+'</b><canvas id="mosaico" aria-hidden="true"></canvas></span><div><h2>'+titulo+'</h2><p class="detalhe">'+esc(texto)+'</p></div><div class="controls">'+(mode==='treino'?'<button class="primary" onclick="start(true)">Novo treino</button><a href="#inicio">Outro jogo</a>':'<a class="primary" href="#inicio">Outro jogo</a><a href="#'+slugs[k]+'/treino'+(temNivel()?rotaNivel():'')+'">Treinar</a>')+'</div></div>':'')+
- '<div class="vez-do-palpite">'+(novo?novo[0]:'')+'</div>'+(novo&&mode==='treino'&&Novos.niveis(k)?botoesNivel():'')+'</div></div><div class="cena">'+(novo?'<div id="palco">'+jogo+'</div>':k===1||k===5||k===6?jogo:'<div class="chao-do-jogo">'+jogo+'</div>')+'</div></section></div>';
+ app.innerHTML='<div class="game '+(novo?'novos ':'')+(nv&&k<8?'trocado'+k:'jogo'+k)+(novo?Novos.classe():'')+(s.done?' fim '+veredito()[0]:novo&&s.mexeu?' jogando':'')+'"><section class="panel match"><div class="tabua"><div class="crumb"><a href="'+(duelo?'#duelo/'+duelo.id+'" aria-label="Voltar ao duelo"':'#inicio" aria-label="Voltar aos jogos"')+'><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>Voltar</span></a>'+logo(k)+'<h1>'+games[k][0]+'</h1>'+(s.done?'':'<p class="rule">'+(novo?Novos.regra():chamadaDe(k))+'</p>')+(s.done||novo?'':'<div class="meta"><b>'+progress+'</b>'+(isHB||k===7?'':' '+scope(k))+'</div>')+
+ '<div class="acoes"><button class="text" onclick="help()">Regras</button>'+(s.done?'':(duelo?'<b class="selo-duelo">1x1</b>':mode==='treino'?'<button class="text" onclick="start(true)">Novo treino</button>':'')+'<button class="text" onclick="end()">Desistir</button>')+'</div></div>'+avisoNovoDia()+'<div class="faixa">'+
+ (s.done?'<div class="summary fim-'+resultado()+'"><span class="sinal-fim"><b class="palavra-fim">'+veredito()[1]+'</b><canvas id="mosaico" aria-hidden="true"></canvas></span><div><h2>'+titulo+'</h2><p class="detalhe">'+esc(texto)+'</p></div><div class="controls">'+(duelo?Duelo.botoesDoFim():mode==='treino'?'<button class="primary" onclick="start(true)">Novo treino</button><a href="#inicio">Outro jogo</a>':'<a class="primary" href="#inicio">Outro jogo</a><a href="#'+slugs[k]+'/treino'+(temNivel()?rotaNivel():'')+'">Treinar</a>')+'</div></div>':'')+
+ '<div class="vez-do-palpite">'+(novo?novo[0]:'')+'</div>'+(novo&&mode==='treino'&&!duelo&&Novos.niveis(k)?botoesNivel():'')+'</div></div><div class="cena">'+(novo?'<div id="palco">'+jogo+'</div>':k===1||k===5||k===6?jogo:'<div class="chao-do-jogo">'+jogo+'</div>')+'</div></section></div>';
  // O palpite e o que é da pessoa ficam na barra de cima.
  const vez=$('.vez-do-palpite');document.querySelectorAll('.cena .palpite-topo,.cena .lado-do-jogo').forEach(x=>vez.append(x));
  if(k>=5||nv)app.querySelector('.match').classList.add('new-match',nv&&k<8?'trocada-'+k:'game-'+k);
