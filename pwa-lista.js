@@ -1,5 +1,5 @@
 self.PACOTE={
- "versao": "452bace524ba3ee108",
+ "versao": "3eb5b06f72f3df6b8d",
  "arquivos": [
   "app-180.png",
   "app-192.png",
@@ -37,6 +37,7 @@ self.PACOTE={
   "zz_claude_base.js",
   "zz_claude_bingo.css",
   "zz_claude_bingo.js",
+  "zz_claude_boneco.js",
   "zz_claude_campo_minado.css",
   "zz_claude_cinco.css",
   "zz_claude_cinco.js",
@@ -45,6 +46,8 @@ self.PACOTE={
   "zz_claude_companheiros_antigo.js",
   "zz_claude_conexoes.js",
   "zz_claude_conhecidos.js",
+  "zz_claude_conta.css",
+  "zz_claude_conta.js",
   "zz_claude_dias.js",
   "zz_claude_domino.css",
   "zz_claude_domino.js",
@@ -145,9 +148,10 @@ self.PACOTE={
   "zz_claude_seis.js",
   "zz_claude_signika-500.woff2",
   "zz_claude_signika-700.woff2",
+  "zz_claude_supabase.js",
   "zz_claude_taca.css",
   "zz_claude_taca.js",
   "zz_claude_temas.js"
  ],
- "bytes": 17699366
+ "bytes": 17963279
 };

@@ -158,7 +158,7 @@ function route(){
  clearNotice();Novos.parar();
  modal.close();let [path,m,n]=location.hash.slice(1).split('/');const veio=k;k=slugs.indexOf(path);escolherNivel(n);document.body.dataset.tela=k>=0?'jogo':path||'inicio';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.id===path));
- if(k>=0){const roda=foraDoDia(k);mode=roda||m==='treino'||!isHB?'treino':'dia';if(k>=8&&(mode==='dia'||!Novos.niveis(k)))escolherNivel();start()}else if(path==='estatisticas')stats();else if(path==='acervo')acervo();else home();
+ if(k>=0){const roda=foraDoDia(k);mode=roda||m==='treino'||!isHB?'treino':'dia';if(k>=8&&(mode==='dia'||!Novos.niveis(k)))escolherNivel();start()}else if(path==='estatisticas')stats();else if(path==='acervo')acervo();else if(path==='boneco')Conta.pagina();else if(path==='privacidade')Conta.privacidade();else home();
  window.scrollTo(0,0);
  // Quem volta de um jogo cai no cartão dele, e não no alto da página.
  if(k<0&&veio>=0)$('.tile[data-jogo="'+veio+'"]')?.scrollIntoView({block:'center',behavior:'instant'})
@@ -184,7 +184,7 @@ function finish(win){
  if(s.done)return;
  s.done=true;s.win=win;s.points=nv?Novos.pontos():k>=5?placarNovo():[2,4].includes(k)?(win?units[k]-s.tries.length:0):nfilled();save();
  if(mode==='dia'&&contaNoDia()){let hist=get('hist')||{};if(!hist[key]){hist[key]={win,points:s.points,...(s.ajuda?{ajuda:1}:{})};set('hist',hist)}}
- render();verResultado();carimboDoFim()
+ render();verResultado();carimboDoFim();if(typeof Conta!=='undefined')Conta.fimDeJogo()
 }
 const conta=(n,um,varios)=>n+' '+(n===1?um:varios);
 function verResultado(){window.scrollTo(0,0)}

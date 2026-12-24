@@ -1,0 +1,32 @@
+/* Boneco, pontos e conta. Só vale no botão do alto e nas páginas #boneco e #privacidade. */
+#meu-boneco{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--grena);text-decoration:none;line-height:1.05}
+#meu-boneco svg{display:block;width:50px;height:58px;flex:none}
+#meu-boneco b{display:block;font:400 21px/1 var(--pintada);white-space:nowrap}#meu-boneco small{display:block;font:500 14px/1.1 var(--miuda);color:var(--preto);white-space:nowrap}
+@media(hover:hover){#meu-boneco:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+.pagina-boneco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px 30px;align-items:start;max-width:1160px;margin:0 auto}
+.pagina-boneco h1{grid-column:1/-1;margin:14px 0 0;font:900 var(--l6)/1 var(--pintada);color:var(--grena)}
+.pagina-boneco h2{margin:0 0 8px;font:400 28px/1.05 var(--pintada);color:var(--grena)}
+.pagina-boneco section{grid-column:1;min-width:0}.pagina-boneco .editor{grid-column:2;grid-row:2/6}
+.mostra{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);background:var(--cal);box-shadow:var(--sombra)}
+#palco-boneco{display:grid;place-items:end center;padding:16px 10px 10px;background:repeating-linear-gradient(90deg,var(--grama) 0 44px,var(--grama2) 44px 88px)}#palco-boneco svg{display:block;height:min(38vh,310px);max-width:100%}
+#ficha-boneco{padding:18px 18px 14px;align-self:center;min-width:0}#ficha-boneco h2{font-size:34px;overflow-wrap:anywhere}#ficha-boneco p{margin:0 0 12px;display:flex;align-items:center;gap:12px;line-height:1.25}#ficha-boneco .falta{display:block;margin:10px 0 0}
+.barra-nivel{height:14px;background:#d8d1c0}.barra-nivel i{display:block;height:100%;background:var(--grena)}
+.cartao-conta{background:var(--cal);box-shadow:var(--sombra);padding:16px 18px}.cartao-conta p{margin:0 0 12px;max-width:60ch;overflow-wrap:anywhere}.cartao-conta .estado-conta{padding:8px 12px;background:var(--gema-clara)}
+.botoes-conta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.botoes-conta a{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700}.botoes-conta .text{min-height:44px}
+.editor fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}.editor legend{padding:0;margin-bottom:6px;font:400 22px/1.1 var(--pintada);color:var(--grena)}
+.editor fieldset>div{display:flex;flex-wrap:wrap;gap:7px}
+.editor fieldset button{min-height:44px;padding:4px 13px;background:var(--cal);box-shadow:2px 2px 0 #0000003d;font:500 17px/1.1 var(--miuda);color:var(--preto);border-radius:0}
+.editor fieldset button[aria-pressed=true]{background:var(--grena);color:#fff}
+.editor fieldset>div:has(.cor){gap:6px}
+.editor fieldset .cor{width:44px;padding:0;background:var(--cor);border:3px solid var(--cal)}.editor fieldset .cor[aria-pressed=true]{background:var(--cor);border-color:var(--preto);outline:3px solid var(--gema)}
+.editor fieldset .cor:focus-visible{outline:4px solid #0b3fbf}
+.nome-e-numero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:16px}.nome-e-numero label{display:grid;gap:4px}.nome-e-numero input{height:48px;padding:0 12px;font:500 18px var(--miuda)}.nome-e-numero label:first-child{flex:0 1 230px;min-width:120px}#nome-boneco{width:100%}#numero-boneco{width:84px}
+.lista-niveis{list-style:none;margin:0 0 22px;padding:0;background:var(--cal);box-shadow:var(--sombra)}.lista-niveis li{display:grid;grid-template-columns:minmax(0,7ch) 6ch minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 14px;border-top:1px solid #ddd8c8}.lista-niveis li:first-child{border:0}.lista-niveis b{font:400 21px/1 var(--pintada)}.lista-niveis span{text-align:right;font-weight:700}.lista-niveis small{font-size:15px;line-height:1.2}.lista-niveis .agora{background:var(--gema)}.lista-niveis li:not(.agora,.passou){color:var(--cinza)}
+.regras-pontos table{width:100%;border-collapse:collapse;background:var(--cal);box-shadow:var(--sombra)}.regras-pontos td{padding:9px 14px;border-top:1px solid #ddd8c8}.regras-pontos tr:first-child td{border:0}.regras-pontos td:last-child{text-align:right;font:400 22px/1 var(--pintada);white-space:nowrap}
+.privacidade p{max-width:68ch}.panel.privacidade p{color:var(--preto);margin:6px 0 16px}
+@media(max-width:900px){
+ .pagina-boneco{grid-template-columns:minmax(0,1fr);gap:18px}.pagina-boneco section,.pagina-boneco .editor{grid-column:1;grid-row:auto}.pagina-boneco h1{margin:4px 0 0;font-size:38px}
+ .mostra{position:sticky;top:0;z-index:3}#palco-boneco svg{height:clamp(150px,27vh,220px)}#palco-boneco{padding:10px 6px 6px}#ficha-boneco{padding:10px 14px}#ficha-boneco h2{font-size:27px;margin-bottom:6px}#ficha-boneco p{margin-bottom:8px}#ficha-boneco .falta{margin-top:7px;font-size:15.5px;line-height:1.2}
+}
+@media(max-width:760px){#meu-boneco{margin-left:auto}#meu-boneco span{display:none}#meu-boneco svg{width:42px;height:48px}}
+@media(max-width:360px){#instalar{padding-inline:8px;font-size:16px}#ficha-boneco .placa{height:40px;font-size:25px}}
