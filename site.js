@@ -314,7 +314,12 @@ function clue(x){
  if(x!==null&&s.tries.includes(x))return toast('Você já tentou essa resposta.','erro');
  s.tries.push(x);save();if(s.tries.length===units[k])return finish(false);render();if(x!==null)toast('Não foi dessa vez.','erro')
 }
-function previous(){let v=s.tries.filter(x=>x!==null).map(x=>'<span class="palpite">'+(k===2?esc(byId[x].n):campeaoComEscudo(x))+'</span>');return v.length?'<p class="past">Você já tentou '+v.join(', ')+'</p>':''}
+// Quem já foi tentado, no Por onde andei?: o último na frente, e o resto vira "e mais N", para a lista não empurrar os clubes. Repetir um palpite só avisa, não gasta.
+function previous(){
+ let v=s.tries.filter(x=>x!==null).map(x=>k===2?esc(byId[x].n):campeaoComEscudo(x));if(!v.length)return '';
+ if(k!==2)return '<p class="past">Você já tentou '+v.map(x=>'<span class="palpite">'+x+'</span>').join(', ')+'</p>';
+ const n=v.reverse().length,mais=(cabem,c)=>n>cabem?'<span class="'+c+'"> e mais '+(n-cabem)+'</span>':'';   // no celular cabem dois nomes; no computador, oito
+ return '<p class="past">Você já tentou '+v.slice(0,8).map((x,i)=>'<span class="palpite">'+(i?', ':'')+x+'</span>').join('')+mais(2,'so-cel')+mais(8,'so-pc')+'</p>'}
 function extra(){return (k===2&&!s.dicas?'<button class="light dicas" onclick="verDicas()" aria-label="Dicas: ver em que anos ele esteve em cada clube">Dicas</button>':'')+(s.tries.length<units[k]-1?'<button class="light" onclick="clue(null)">'+(k===2?'Próximo clube':'Mais uma pista')+'</button>':'')}
 const ordinal=i=>'<small class="ordem">'+(i+1)+(g.anos?'ª<span> passagem</span>':'º<span> clube</span>')+'</small>';
 // Um clube por vez: o da vez fica grande no meio, e os que já passaram viram adesivos na trilha, na ordem da carreira. O próximo só aparece quando este passa.

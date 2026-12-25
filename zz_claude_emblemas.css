@@ -6,6 +6,9 @@
 /* Emblema escuro ou branco que sumiria no fundo ganha uma base lisa. As cores da marca não mudam. */
 .badge-img.base-clara,.badge-img.base-escura{box-sizing:border-box;padding:2px;border-radius:3px;background:#fffdf6}
 .badge-img.base-escura{background:#2b2b2b}
+/* Escudo de clube não leva quadrado atrás (pedido do Marcos, 25/12/2026: o Al-Hilal aparecia com fundo branco): um contorno fino segue o desenho e o separa do fundo escuro. */
+.badge-img[src*="zz_claude_fora/"].base-clara,.badge-img[src*="zz_claude_fora/"].base-escura{padding:1px;border-radius:0;background:none;filter:drop-shadow(0 0 .8px #fffdf6) drop-shadow(0 0 .8px #fffdf6) drop-shadow(0 0 .8px #fffdf6)}
+.badge-img[src*="zz_claude_fora/"].base-escura{filter:drop-shadow(0 0 .8px #2b2b2b) drop-shadow(0 0 .8px #2b2b2b)}
 .pais .bandeira{--crest:19px;margin-right:4px}
 .ficha-do-jogo .marca{--crest:26px;margin-right:6px}
 .copa h3 .marca{--crest:min(34px,6cqh);margin-block:-10px}
