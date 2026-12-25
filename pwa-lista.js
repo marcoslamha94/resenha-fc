@@ -1,5 +1,5 @@
 self.PACOTE={
- "versao": "3f5b470eb07e977871",
+ "versao": "cef1018bff5af4f8ea",
  "arquivos": [
   "app-180.png",
   "app-192.png",
@@ -155,5 +155,5 @@ self.PACOTE={
   "zz_claude_taca.js",
   "zz_claude_temas.js"
  ],
- "bytes": 17995613
+ "bytes": 18008591
 };

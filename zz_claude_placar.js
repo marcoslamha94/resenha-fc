@@ -24,7 +24,7 @@ const placarFinal=()=>nv?Novos.letreiro():s.points+' de '+units[k];
 const resultado=()=>s.win?'ganhou':nv?(Novos.quase()?'quase':'perdeu'):[.75,.8,2,.8,2,.6,.5,2][k]<=s.points/units[k]?'quase':'perdeu';
 // O sinal de ganhou ou perdeu, igual em todos os jogos: a palavra na placa, a cor da barra e o carimbo no meio da tela. A dois ou em grupo não há quem perca pela casa: só acabou.
 const adversarios=()=>nv&&(!!s.dois||s.e?.m==='dois'||Novos.grupo(k));
-const veredito=()=>adversarios()?['encerrou','Fim de jogo']:s.win?['venceu','Ganhou!']:s.desistiu?['perdeu','Desistiu']:['perdeu','Perdeu'];
+const veredito=()=>adversarios()?['encerrou','Fim de jogo']:s.win?['venceu','Ganhou!']:s.tempo?['perdeu','Tempo!']:s.desistiu?['perdeu','Desistiu']:['perdeu','Perdeu'];
 const TACA_FIM='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h22v13q0 11-11 11T13 19Z" fill="currentColor"/><path d="M13 10H6q0 11 9 12M35 10h7q0 11-9 12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 29h6v7h7v6H14v-6h7Z" fill="currentColor"/></svg>',XIS_FIM='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 10 38 38M38 10 10 38" stroke="currentColor" stroke-width="9" stroke-linecap="square"/></svg>';
 // Fica pouco mais de um segundo e meio, não segura nenhum toque e sai no primeiro.
 function carimboDoFim(){

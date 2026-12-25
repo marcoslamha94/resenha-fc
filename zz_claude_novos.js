@@ -1690,6 +1690,8 @@ return {
  pecas:{seuZe,calmo,plural,botao,gasto,espera,parar,redesenhar,salva,terminar,virar,tremer,anima,pendurar,cadaUm,arrastavel,linkTM,arrastou:()=>arrastou,relogio:r=>(relogios.push(r),r)},
  // níveis: Normal no dia, e Normal ou Difícil no treino. grupo: jogo de roda, fora do dia, das estatísticas e da conta de jogados.
  // modos: no lugar de Normal e Difícil, os nomes que o jogo der (Seu Zé e Dois no celular). Como os níveis, só no treino.
+ // No 1x1 ao vivo, os dados chegam durante a contagem.
+ preparar:i=>Promise.all(ARQUIVOS(jogo(i).id).map(baixar)).catch(()=>{}),
  niveis:i=>!!(jogo(i)?.niveis||jogo(i)?.modos),modos:i=>jogo(i)?.modos,grupo:i=>!!jogo(i)?.grupo,
  regras:i=>{const j=daVez(i);return '<ol class="passos">'+j.passos.map(p=>'<li>'+p+'</li>').join('')+'</ol>'+(j.niveis?'<p>'+j.niveis+'</p>':'')+(j.teclado?'<p>'+j.teclado+'</p>':'')+'<p>'+(typeof j.fonte==='function'?j.fonte():j.fonte)+'</p>'},
  sortear:n=>atual().sortear(n),iniciar(){atual().inicio();s.comecou=1},tela:()=>atual().tela(),depois:()=>atual().depois?.(),
