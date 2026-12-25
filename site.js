@@ -79,17 +79,17 @@ function info(){openBox('Dados e fontes',creditosClubes()+'<h3>Base histórica, 
 function scope(i){if(i>=8)return '';if(i===7&&colegasValendo())return 'Base histórica, 1990 a '+COMPANHEIROS.gerado.slice(0,4);if(i===7)return 'caRtola, Série A de 2023 a 2025';if(i===6)return (isHB?'Base histórica':isEl?'Elencando':'caRtola, Série A de 2018 a 2025')+', Temas variados';if(i===5)return isHB?'Base histórica, '+(g?.year||'2013 a 2026'):isEl?'Elencando, Elencos de 2026':'caRtola, Série A de '+(g?.year||'2018 a 2025');if(i===1)return 'Jogos marcantes de 1990 a 2026';if(i===4)return g?.c&&k===4?COPAS[g.c]+', '+periodo(g.c):'Copa do Brasil, Libertadores e Sul-Americana, 1990 a 2026';return isHB?'Base histórica, 1990 a 2026':isEl?([0,2].includes(i)?'Elencando, Histórico de carreira':'Elencando, Elencos de 2026, Divisões de 2027'):'Brasileirão Série A, 2018 a 2025'}
 // A entrada separa os jogos pelo que a pessoa faz. O índice de cada jogo não muda nunca: ele é a chave do progresso salvo. Jogo que ninguém pôs num grupo cai no último.
 const NOVOS=games.map((_,i)=>i).filter(i=>i>=14),SETORES=[
- ['Puxe pela memória','Memória','grid escalacao carreira companheiros passa-o-bastao taca'],
+ ['Puxe pela memória','Memória','grid escalacao carreira companheiros passa-o-bastao taca duelo-lado-b vale-a-posicao duelo-dos-dez'],
  ['Ache o intruso','Intruso','infiltrado campo-minado quantos-sao agente-duplo escalacao-adulterada portaria coletiva modo-resenha'],
  ['Tabuleiro e mira','Tabuleiro','cerca-lourenco resta-um coruja bola-da-vez cera piramide'],
  ['Mesa de boteco','Boteco','bingo bingo-do-seu-ze bingo-na-esteira domino-de-boteco efeito-domino truco-do-boleiro paciencia rouba-monte par-ou-impar deixa-que-eu-deixo stop-da-resenha'],
  ['Monte e combine','Combine','grid-as-avessas conexoes tema-secreto tabelinha o-professor-quer troca-de-figurinha passarinho entrosamento vestiario'],
- ['Arrisque o palpite','Palpite','bate-onde duvido gangorra sobe-sem-cair bolao-retro faro-de-empresario camarote que-ano envelope-fechado']
+ ['Arrisque o palpite','Palpite','bate-onde duvido gangorra sobe-sem-cair bolao-retro faro-de-empresario camarote que-ano envelope-fechado termometro quente-contra-o-ze']
 ].map(([nome,curto,l])=>({nome,curto,l:l.split(' ').map(x=>slugs.indexOf(x)).filter(i=>i>=0)}));
 {const soltos=games.map((_,i)=>i).filter(i=>!SETORES.some(x=>x.l.includes(i)));if(soltos.length)SETORES.push({nome:'Mais jogos',curto:'Mais',l:soltos})}
 function setMode(m){if(!isHB)m='treino';if(m===mode)return;aba=mode=m;home();$('.switch [aria-pressed=true]')?.focus({preventScroll:true})}
 // Jogo que só tem ganhar ou perder: um nome para descobrir, um rival para bater ou um arranjo que fecha ou não fecha. No cartão, depois de jogado, sai a palavra. Os outros contam acertos ou pontos, e lá o número diz alguma coisa.
-const SO_RESULTADO=new Set('carreira companheiros gangorra domino-de-boteco duvido passa-o-bastao truco-do-boleiro agente-duplo o-professor-quer tabelinha troca-de-figurinha bingo-do-seu-ze bate-onde cerca-lourenco rouba-monte par-ou-impar deixa-que-eu-deixo passarinho que-ano envelope-fechado vestiario'.split(' ').map(x=>slugs.indexOf(x)));
+const SO_RESULTADO=new Set('carreira companheiros gangorra domino-de-boteco duvido passa-o-bastao truco-do-boleiro agente-duplo o-professor-quer tabelinha troca-de-figurinha bingo-do-seu-ze bate-onde cerca-lourenco rouba-monte par-ou-impar deixa-que-eu-deixo passarinho que-ano envelope-fechado vestiario duelo-lado-b duelo-dos-dez quente-contra-o-ze'.split(' ').map(x=>slugs.indexOf(x)));
 function placarDoCartao(i,st){
  if(SO_RESULTADO.has(i)||i===5&&novoEm(5,st))return '<span class="pontos">'+placa(st.win?'Ganhou':'Perdeu',st.win?'ganhou':'perdeu')+'</span>';
  return '<span class="pontos" role="img" aria-label="'+fmt(st.points)+deQuanto(i,st)+'">'+placa(fmt(st.points))+deQuanto(i,st)+'</span>'
@@ -194,7 +194,12 @@ function end(){
  if(s.done)return;
  const venceu=nv&&Novos.fimAntes();
  if(venceu)return openBox('Parar aqui?','<p>'+venceu+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button><button class="primary" onclick="modal.close();s.parou=1;finish(true)">Parar</button></div>');
- openBox('Desistir desta?','<p>As respostas aparecem'+(mode==='dia'?' e o resultado de hoje fica valendo.':duelo?' e, no duelo, vale como erro.':'. Depois você pode começar outro treino.')+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button>'+(mode==='treino'&&!duelo?'<button class="light so-estreita" onclick="modal.close();start(true)">Trocar de desafio</button>':'')+'<button class="primary" onclick="modal.close();s.desistiu=1;finish(false)">Desistir</button></div>')
+ openBox('Desistir desta?','<p>As respostas aparecem'+(mode==='dia'?' e o resultado de hoje fica valendo.':duelo?' e, no duelo, vale como erro.':'. Depois você pode começar outro treino.')+'</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button>'+(mode==='treino'&&!duelo?'<button class="light so-estreita" onclick="modal.close();start(true)">Novo treino</button>':'')+'<button class="primary" onclick="modal.close();s.desistiu=1;finish(false)">Desistir</button></div>')
+}
+// No celular o botão fica ao lado de Regras: com a partida andando, um toque errado não pode jogar tudo fora.
+function outroTreino(){
+ if(!(s.mexeu||nfilled()||s.tries.length)||!matchMedia('(max-width:760px)').matches)return start(true);
+ openBox('Começar outro treino?','<p>Esta partida fica para trás, sem resultado.</p><div class="between"><button class="light" onclick="modal.close()">Seguir jogando</button><button class="primary" onclick="modal.close();start(true)">Novo treino</button></div>')
 }
 function render(){
  clearNotice();
@@ -202,7 +207,7 @@ function render(){
  const [titulo,texto]=s.done?(f=>s.tempo?['O tempo acabou.',f[1]]:f)(frases()):[],novo=nv?Novos.tela():null,jogo=novo?novo[1]:[showGrid,escalacao,career,bingo,taca,infiltrado,conexoes,parceiros][k]();
  // Tudo cabe na janela: em cima, a barra com o nome do jogo e o que a pessoa faz; embaixo, o tabuleiro ocupa o que sobra.
  app.innerHTML='<div class="game '+(novo?'novos ':'')+(nv&&k<8?'trocado'+k:'jogo'+k)+(novo?Novos.classe():'')+(s.done?' fim '+veredito()[0]:novo&&s.mexeu?' jogando':'')+'"><section class="panel match"><div class="tabua"><div class="crumb"><a href="'+(duelo?'#duelo/'+duelo.id+'" aria-label="Voltar ao duelo"':'#inicio" aria-label="Voltar aos jogos"')+'><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>Voltar</span></a>'+logo(k)+'<h1>'+games[k][0]+'</h1>'+(s.done?'':'<p class="rule">'+(novo?Novos.regra():chamadaDe(k))+'</p>')+(s.done||novo?'':'<div class="meta"><b>'+progress+'</b>'+(isHB||k===7?'':' '+scope(k))+'</div>')+
- '<div class="acoes"><button class="text" onclick="help()">Regras</button>'+(s.done?'':(duelo?Duelo.selo():mode==='treino'?'<button class="text" onclick="start(true)">Novo treino</button>':'')+'<button class="text" onclick="end()">Desistir</button>')+'</div></div>'+avisoNovoDia()+'<div class="faixa">'+
+ '<div class="acoes"><button class="text" onclick="help()">Regras</button>'+(s.done?'':(duelo?Duelo.selo():mode==='treino'?'<button class="text novo-treino" onclick="outroTreino()">Novo treino</button>':'')+'<button class="text" onclick="end()">Desistir</button>')+'</div></div>'+avisoNovoDia()+'<div class="faixa">'+
  (s.done?'<div class="summary fim-'+resultado()+'"><span class="sinal-fim"><b class="palavra-fim">'+veredito()[1]+'</b><canvas id="mosaico" aria-hidden="true"></canvas></span><div><h2>'+titulo+'</h2><p class="detalhe">'+esc(texto)+'</p></div><div class="controls">'+(duelo?Duelo.botoesDoFim():mode==='treino'?'<button class="primary" onclick="start(true)">Novo treino</button><a href="#inicio">Outro jogo</a>':'<a class="primary" href="#inicio">Outro jogo</a><a href="#'+slugs[k]+'/treino'+(temNivel()?rotaNivel():'')+'">Treinar</a>')+'</div></div>':'')+
  '<div class="vez-do-palpite">'+(novo?novo[0]:'')+'</div>'+(novo&&mode==='treino'&&!duelo&&Novos.niveis(k)?botoesNivel():'')+'</div></div><div class="cena">'+(novo?'<div id="palco">'+jogo+'</div>':k===1||k===5||k===6?jogo:'<div class="chao-do-jogo">'+jogo+'</div>')+'</div></section></div>';
  // O palpite e o que é da pessoa ficam na barra de cima.

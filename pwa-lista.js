@@ -1,5 +1,5 @@
 self.PACOTE={
- "versao": "408e0ef11bc1b981aa",
+ "versao": "db5f8cc3b032d71db2",
  "arquivos": [
   "app-180.png",
   "app-192.png",
@@ -58,6 +58,8 @@ self.PACOTE={
   "zz_claude_duvido.css",
   "zz_claude_emblemas.css",
   "zz_claude_entrada.css",
+  "zz_claude_escolhidos.css",
+  "zz_claude_escolhidos.js",
   "zz_claude_escudos.js",
   "zz_claude_estadio.js",
   "zz_claude_fotos.js",
@@ -103,6 +105,9 @@ self.PACOTE={
   "zz_claude_novos/efeito-domino.js",
   "zz_claude_novos/entrosamento.js",
   "zz_claude_novos/envelope-fechado.js",
+  "zz_claude_novos/escolhidos-carreiras.js",
+  "zz_claude_novos/escolhidos-listas.js",
+  "zz_claude_novos/escolhidos-nomes.js",
   "zz_claude_novos/faro-de-empresario.js",
   "zz_claude_novos/gangorra.js",
   "zz_claude_novos/grid-as-avessas.js",
@@ -114,6 +119,7 @@ self.PACOTE={
   "zz_claude_novos/motores-cinco.js",
   "zz_claude_novos/motores-doze-2.js",
   "zz_claude_novos/motores-doze.js",
+  "zz_claude_novos/motores-escolhidos.js",
   "zz_claude_novos/motores-infiltrado.js",
   "zz_claude_novos/motores-seis.js",
   "zz_claude_novos/nomes.js",
@@ -155,5 +161,5 @@ self.PACOTE={
   "zz_claude_taca.js",
   "zz_claude_temas.js"
  ],
- "bytes": 18008831
+ "bytes": 20205211
 };

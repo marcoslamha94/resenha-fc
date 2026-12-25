@@ -29,7 +29,9 @@ const ESPERA=(()=>{
   vestiario:fim,
   // Duas das seis colunas são países: a bandeira ao lado do nome daria a dica.
   'stop-da-resenha':fim,
-  // Na casa do campo só cabe o nome.
+  // Há pedidos de nacionalidade ("é argentino"): a bandeira só aparece quando a rodada fecha.
+ 'duelo-lado-b':()=>fim()||s.fase==='mostra',
+ // Na casa do campo só cabe o nome.
   'cerca-lourenco':el=>!el.closest('.dz-cel')
  }
 })();

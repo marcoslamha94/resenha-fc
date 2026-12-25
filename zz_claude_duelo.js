@@ -70,7 +70,7 @@ function botoesDoFim(){
 
 // ---------- telas
 const linha=t=>'<p class="erro-duelo" role="alert">'+esc(t)+'</p>',jogoCurto=i=>'<span class="jogo-curto">'+logo(i)+'<b>'+games[i][0]+'</b></span>';
-const PLACAR='Cada jogo vale um gol. Se só um acerta, o gol é dele. Se os dois acertam, é do mais rápido.',COMO='<ol class="como-duelo"><li>Escolha um ou mais jogos e mande o link.</li><li>Os dois recebem o mesmo desafio. Cada um joga na sua hora, em até 24 horas depois do aceite.</li><li>'+PLACAR+'</li></ol>';
+const PLACAR='Cada jogo vale um gol. Se só um acerta, o gol é dele. Se os dois acertam, é do mais rápido.',COMO='<ol class="como-duelo"><li>Escolha um ou mais jogos e mande o link.</li><li>Os dois recebem o mesmo desafio. Dá para jogar ao vivo, com relógio, ou cada um na sua hora, em até 24 horas depois do aceite.</li><li>'+PLACAR+'</li></ol>';
 function pagina(id){
  naTela=id||'';copiado='';erro='';document.title='1 contra 1 • Resenha FC';
  if(!isHB){app.innerHTML='<section class="panel"><h1>1 contra 1</h1><p>O 1x1 usa a base histórica.</p><p><a class="primary" href="?base=historica#duelo'+(id?'/'+encodeURIComponent(id):'')+'">Abrir com a base histórica</a></p></section>';return}
@@ -84,7 +84,7 @@ async function buscar(){
  try{if(Conta.logado&&fila().length)await mandar();const d=await Conta.chamar('ver_duelo',{p_id:id});if(naTela!==id||!aqui())return;erro='';if(!d)return naoAchei();lembrar(d);verDuelo(d)}
  catch(e){if(naTela!==id||!aqui())return;erro=frase(e);if(vistos[id])verDuelo(vistos[id]);else app.innerHTML='<section class="pagina-duelo"><h1>1 contra 1</h1>'+linha(erro)+'<p><button class="primary" onclick="Duelo.pagina(\''+id+'\')">Tentar de novo</button></p></section>'}
 }
-const aqui=()=>location.hash.startsWith('#duelo');
+const aqui=()=>/^#duelo(\/|$)/.test(location.hash);
 async function listar(){
  try{const l=await Conta.chamar('meus_duelos');if(!Array.isArray(l))return;const antes=vistos;vistos={};for(const d of [...l].reverse())vistos[d.id]={...antes[d.id],...d};gravar(caixa(),vistos);erro='';
   // Partidas de duelos que já saíram da lista não ficam no navegador.
@@ -141,6 +141,8 @@ async function aceitar(id){
 const celula=(l,q)=>{const x=l?.[q];return !x?'<span class="nada">'+(q==='eu'?'':'Ainda não')+'</span>':x.ganhou==null?'<span class="nada">'+(q==='eu'?'Começou':x.feito?'Já jogou':'Jogando')+'</span>':'<span class="'+(x.ganhou?'certo':'errado')+'"><b>'+(x.ganhou?'Acertou':'Errou')+'</b>'+(x.ganhou&&x.ms?'<small>'+tempo(x.ms)+'</small>':'')+'</span>'};
 let ultimo='';
 function verDuelo(d){
+ // O link traz um jogo que este app ainda não tem: ele está desatualizado.
+ if(d.jogos.some(i=>!games[i])){app.innerHTML='<section class="pagina-duelo"><h1>1 contra 1</h1><p role="alert">Este duelo tem um jogo novo, e o seu app está desatualizado.</p><p><button class="primary" onclick="location.reload()">Atualizar</button></p></section>';return}
  const x=JSON.stringify([d,erro,Conta.dono,Math.floor(Date.now()/6e4)]);if(x===ultimo&&document.querySelector('.pagina-duelo.um'))return;ultimo=x;
  const parado=venceu(d),eu=d.lado===2?d.rival:d.criador,outro=d.lado===2?d.criador:d.rival,[ga,gb]=d.gols||[0,0],meus=d.lado===2?gb:ga,dele=d.lado===2?ga:gb,foco=document.activeElement?.id;
  let topo,corpo='';

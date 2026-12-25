@@ -460,7 +460,9 @@ function procurar(t){
  const nota=r=>r.k===q?0:r.chaves.includes(q)?1:r.k.startsWith(q)?2:r.chaves.some(x=>x.startsWith(q))?3:4;
  return prepararBusca().filter(r=>r.chaves.some(x=>x.includes(q))).map(r=>[nota(r),r]).sort((a,b)=>a[0]-b[0]||b[1].fama-a[1].fama).slice(0,20).map(x=>x[1])
 }
+// Jogo que traz a própria busca (acha) usa a dele, com esta mesma lista.
 function buscar(t){
+ if(atual().acha)return atual().acha(t);
  naLista=procurar(t);
  mostrarLista(naLista.map((r,i)=>'<button class="row" data-a="escolher" data-v="'+i+'">'+pessoa(r.eles.length>1?0:r.ps[0][0],'<b>'+esc(r.nome)+'</b><small>'+(r.eles.length>1?r.eles.length+' jogadores com esse nome'+(r.ps[0][3]?', de '+idadeDe(0,r.ps[0][3]):', sem ficha completa na base'):esc([r.ps[0][2],r.ps[0][3]&&idadeDe(r.ps[0][0],r.ps[0][3])].filter(Boolean).join(', ')))+'</small>','jogo','h')+'</button>').join('')||(Motores.norm(t).length>1?'<p>Nenhum nome assim na base. Tente outro, sem punição.</p>':''))
 }

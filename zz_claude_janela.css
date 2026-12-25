@@ -164,7 +164,7 @@ nav a{scroll-margin-top:60px}
 @media(max-width:760px){
  .panel.match{min-height:540px}.match .tabua{padding:0 10px 8px}
  .novos .longa{display:none}.novos .curta{display:inline}.jogo7 .match h1{font-size:clamp(15px,4.600vw,27px)}
- .crumb{flex-wrap:wrap;gap:0 7px;min-height:48px}.crumb a{min-width:32px;justify-content:center}.crumb a span{display:none}.crumb .logo{--logo:32px}.match h1{margin:2px 0 0;font-size:clamp(17px,5.7vw,27px)}.acoes{gap:12px}.crumb .text{font-size:18px}.acoes .text[onclick^="start"]{display:none}
+ .crumb{flex-wrap:wrap;gap:0 7px;min-height:48px}.crumb a{min-width:32px;justify-content:center}.crumb a span{display:none}.crumb .logo{--logo:32px}.match h1{margin:2px 0 0;font-size:clamp(17px,5.7vw,27px)}.acoes{gap:12px}.crumb .text{font-size:18px}#app .crumb:has(.novo-treino) .logo{display:none}#app .crumb:has(.novo-treino) h1{flex:1 1 0;min-width:0;white-space:normal;line-height:1;text-wrap:balance}#app .crumb .novo-treino{order:-1;width:min-content;min-width:44px;min-height:44px;padding:3px 4px 0;background:var(--gema);color:var(--preto);font:400 15.5px/.95 var(--pintada);text-align:center;text-decoration:none;white-space:normal;border:solid #0000;border-width:3px 1px;background-clip:padding-box}
  .match .meta{display:none}.match .rule{order:9;flex:1 1 100%;margin:-3px 0 7px;font-size:14px;line-height:1.2;text-align:center}.jogo0 .rule,.jogo1 .rule,.jogo2 .rule,.jogo4 .rule,.jogo5 .rule,.jogo7 .rule,.jogando .rule{display:none}
  .novo-dia{padding:4px 10px;margin-bottom:6px;font-size:13px;gap:8px;flex-wrap:nowrap}.novo-dia .light{font-size:17px;padding-inline:10px}
  .faixa,.vez-do-palpite{flex-direction:column;align-items:stretch;gap:8px}
