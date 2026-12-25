@@ -17,7 +17,8 @@ function MotorGrid(BRUTO,gente){
   else{const s=abre(c.sim);x.lista=s;x.simS=new Set(s);x.talS=new Set(abre(c.tal));x.provas=c.prova?new Map(s.map((id,i)=>[id,c.prova[i]])):null}
   delete x.sim;delete x.tal;delete x.prova;delete x.clubes;K[c.id]=x
  }
- const CRIT=Object.keys(K),doClube={},talvezClube={};for(const n of CL){doClube[n]=new Set;talvezClube[n]=new Set(abre(BRUTO.clubeTalvez[n]))}
+ // Fora do sorteio desde 24/12/2026, a pedido do Marcos: "12 clubes ou mais na carreira". As respostas ficam no arquivo só para terminar a grade que já estava aberta.
+ const SAIU=new Set(['rodado']),CRIT=Object.keys(K).filter(i=>!SAIU.has(i)),doClube={},talvezClube={};for(const n of CL){doClube[n]=new Set;talvezClube[n]=new Set(abre(BRUTO.clubeTalvez[n]))}
  for(const id of gente.ids)for(const n of gente.clubes(id))doClube[n]?.add(id);
  const eClube=i=>i.startsWith('c:'),nomeC=i=>i.slice(2),fam=i=>eClube(i)?'clube':K[i].fam;
  // Estado de um lado só. outro: o item que cruza com ele, para "pelo clube da casa".
