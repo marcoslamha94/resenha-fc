@@ -44,7 +44,7 @@ function set(id,obj){cache[id]=obj;try{localStorage.setItem(prefixo+id,JSON.stri
 if(isHB)try{const antes=localStorage.getItem('resenha.el1.hist');if(antes&&!localStorage.getItem(prefixo+'hist'))localStorage.setItem(prefixo+'hist',antes)}catch{}
 // Uma partida salva só é reaberta se as regras e os dados do sorteio ainda forem os mesmos.
 // O diário guarda o próprio desafio (s.d) e não depende da base: só uma mudança de regra o reinicia, e nunca depois de concluído.
-const REGRA=[3,3,2,2,3,3,3,2],versao=i=>novoEm(i)?'n'+Novos.versao(i)+(i===3&&mode!=='dia'?'|só Brasil, Boca e River':''):REGRA[i]+(mode==='dia'?'':i===6?(isHB?'|'+HB.gerado:'')+'|só com foto, '+(TEM_FOTOS?FOTOS.total:0):i===1?'|'+JOGOS_ESC.length:i===4?'|'+CAMPANHAS.length:i===7?(colegasValendo()?'|historica':''):isHB?'|'+HB.gerado+(i===2?'|a carreira inteira, de '+MIN_CLUBES+' a '+MAX_CLUBES+' clubes, só conhecidos':i===5?'|outra época':''):'');
+const REGRA=[3,3,2,2,3,3,3,2],versao=i=>novoEm(i)?'n'+Novos.versao(i)+(i===3&&mode!=='dia'?'|só Brasil, Boca e River':''):REGRA[i]+(mode==='dia'?'':i===6?(isHB?'|'+HB.gerado:'')+'|só com foto, '+(TEM_FOTOS?FOTOS.total:0):i===1?'|'+JOGOS_ESC.length:i===4?'|'+CAMPANHAS.length:i===7?(colegasValendo()?'|historica':''):isHB?'|'+HB.gerado+(i===2?'|passagem por passagem, só conhecidos':i===5?'|outra época':''):'');
 // O Grid (0), o Bingo (3), o Caminho da Taça (4) e O Infiltrado (5) do dia que começaram na regra antiga terminam na regra antiga: quem diz qual é o formato do desafio guardado.
 // O treino do Grid, o do Caminho da Taça e o do Infiltrado que ficaram abertos na regra antiga também terminam nela. Do 8 em diante, quem diz é o próprio jogo (Novos.noMeio).
 function partida(id,i){const x=get(id);if(!x)return;return !id.startsWith('treino')&&(x.done||ANTIGA[i]?.(x.d)&&String(x.v)===String(REGRA[i]))||(i===4||(i===0||i===5)&&isHB)&&!x.done&&id.startsWith('treino')&&String(x.v)===REGRA[i]+'|'+(i===4?CAMPANHAS.length:i?HB.gerado+'|outra época':HB.gerado)||i>=8&&Novos.noMeio(i,x)||String(x.v||1)===versao(i)?x:undefined}
@@ -56,9 +56,11 @@ const ANTIGA={0:d=>!!d&&!d.flat().some(x=>x.startsWith('c:')),3:d=>typeof d?.[0]
 const temPeneira=()=>k===5&&s?nv:novoEm(5);
 {const [n,t]=games[5];for(const [i,f] of [[0,()=>temPeneira()?'Peneira':n],[1,()=>temPeneira()?'Uma régua que sobe três vezes. Tire quem não passa.':t]])Object.defineProperty(games[5],i,{get:f,enumerable:true});const antes=LOGOS[5];Object.defineProperty(LOGOS,5,{get:()=>temPeneira()?LOGO_PENEIRA:antes})}
 const pistasDe=st=>st?.d?.[1]?.length||(k===2&&g?.teams?.length)||mode==='dia'&&diaFixo(dateKey())?.[2]?.[1].length||(isHB?6:4);
-const EXTENSO='Quatro Cinco Seis Sete Oito Nove Dez Onze Doze Treze Quatorze Quinze'.split(' ');
-const chamadaDe=i=>i>=8||ANTIGA[i]&&novoEm(i)?Novos.chamada(i):i===2?EXTENSO[pistasDe()-4]+' clubes, um jogador.':CHAMADA[i];
+const EXTENSO='Quatro Cinco Seis Sete Oito Nove Dez Onze Doze Treze Quatorze Quinze Dezesseis Dezessete Dezoito Dezenove Vinte'.split(' ');
+const chamadaDe=i=>i>=8||ANTIGA[i]&&novoEm(i)?Novos.chamada(i):i===2?(EXTENSO[pistasDe()-4]||pistasDe())+(porPassagem()?' passagens, um jogador.':' clubes, um jogador.'):CHAMADA[i];
 // Por onde andei?: de 25/12/2026 em diante, e no treino, a carreira inteira desde o clube que revelou o jogador. Antes, seis clubes dela.
+// De 26/12/2026 em diante, e no treino, passagem por passagem: quem saiu e voltou tem o clube de novo.
+const porPassagem=()=>isHB&&typeof PASSAGENS!=='undefined'&&(mode!=='dia'||(s?.d&&k===2?key.slice(0,10):dateKey())>='2026-12-26');
 const carreiraInteira=()=>isHB&&(mode!=='dia'||(s?.d&&k===2?key.slice(0,10):dateKey())>='2026-12-25');
 const diaFixo=dia=>isHB&&typeof DIAS_FIXOS!=='undefined'?DIAS_FIXOS.dias[dia]:undefined;
 // Partidas de mais de 45 dias saem do navegador. O histórico com os resultados fica.
@@ -71,7 +73,7 @@ function clearNotice(){const el=$('#toast');clearTimeout(tm);el.classList.remove
 function toast(t,tipo=''){const el=$('#toast');clearTimeout(tm);el.dataset.tipo=tipo;el.textContent=t;el.classList.add('on');tm=setTimeout(clearNotice,2600)}
 function openBox(title,html){modal.innerHTML='<div class="between"><h2>'+title+'</h2><button class="help" aria-label="Fechar" onclick="modal.close()">'+icon('close')+'</button></div>'+html;if(!modal.open)modal.showModal()}
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX!==0){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}})
-const regrasDe=i=>i===2&&carreiraInteira()?'Os clubes da carreira aparecem um por vez, na ordem, a partir do primeiro, o que revelou o jogador. São de '+MIN_CLUBES+' a '+MAX_CLUBES+', todos os que têm jogo dele registrado na nossa base. Errar ou passar traz o próximo clube e tira um ponto. No último, resta um palpite. Vale qualquer jogador que tenha passado por todos eles.':i===2&&pistasDe()!==4?games[2][2].replaceAll('quatro','seis'):i===7&&colegasValendo()?regrasColegas():i>=8||ANTIGA[i]&&(k===i?nv:novoEm(i))?Novos.resumo(i):games[i][2];
+const regrasDe=i=>i===2&&porPassagem()?'A carreira aparece passagem por passagem, na ordem, a partir do clube que revelou o jogador. Se ele saiu e voltou, o clube aparece de novo. São de '+MIN_CLUBES+' a '+MAX_PASSAGENS+' passagens, todas com jogo dele. Errar ou passar traz a próxima e tira um ponto. Na última, resta um palpite. Vale qualquer jogador que tenha passado por todos os clubes.':i===2&&carreiraInteira()?'Os clubes da carreira aparecem um por vez, na ordem, a partir do primeiro, o que revelou o jogador. São de '+MIN_CLUBES+' a '+MAX_CLUBES+', todos os que têm jogo dele registrado na nossa base. Errar ou passar traz o próximo clube e tira um ponto. No último, resta um palpite. Vale qualquer jogador que tenha passado por todos eles.':i===2&&pistasDe()!==4?games[2][2].replaceAll('quatro','seis'):i===7&&colegasValendo()?regrasColegas():i>=8||ANTIGA[i]&&(k===i?nv:novoEm(i))?Novos.resumo(i):games[i][2];
 const regras=i=>regrasDe(i)+(i===2?' O botão Dicas mostra, debaixo de cada clube, os anos em que ele esteve lá, e não tira ponto.':'');
 function help(){openBox(k>=0?games[k][0]:'Como jogar',k>=0&&nv?Novos.regras(k):k>=0?'<p>'+regras(k)+'</p><p>'+scope(k)+'</p>':'<p>No modo diário, todo mundo recebe os mesmos desafios. As rodadas mudam à meia-noite de Brasília. No treino, você pode jogar quantas vezes quiser, sem alterar as estatísticas.</p>'+games.map((a,i)=>'<h3>'+a[0]+'</h3><p>'+regras(i)+'</p>').join('')+'<p>O progresso fica neste navegador.</p>')}
 const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
@@ -314,7 +316,7 @@ function clue(x){
 }
 function previous(){let v=s.tries.filter(x=>x!==null).map(x=>'<span class="palpite">'+(k===2?esc(byId[x].n):campeaoComEscudo(x))+'</span>');return v.length?'<p class="past">Você já tentou '+v.join(', ')+'</p>':''}
 function extra(){return (k===2&&!s.dicas?'<button class="light dicas" onclick="verDicas()" aria-label="Dicas: ver em que anos ele esteve em cada clube">Dicas</button>':'')+(s.tries.length<units[k]-1?'<button class="light" onclick="clue(null)">'+(k===2?'Próximo clube':'Mais uma pista')+'</button>':'')}
-const ordinal=i=>'<small class="ordem">'+(i+1)+'º clube</small>';
+const ordinal=i=>'<small class="ordem">'+(i+1)+(g.anos?'ª<span> passagem</span>':'º<span> clube</span>')+'</small>';
 // Um clube por vez: o da vez fica grande no meio, e os que já passaram viram adesivos na trilha, na ordem da carreira. O próximo só aparece quando este passa.
 // Dicas (pedido do Marcos, 24/12/2026): os anos de cada passagem, debaixo do clube. Uma vez pedidas, ficam até o fim da partida. Não tiram ponto; o resultado diz que houve ajuda.
 // Idas e vindas ao mesmo clube saem separadas. Duas passagens seguidas, sem outro clube no meio, viram uma só.
@@ -323,13 +325,15 @@ function anosNo(p,t){
  for(const [,ini,fim] of todas.filter(daqui)){const a=l.at(-1);if(a&&(ini<=a[1]||ini===a[1]+1&&!todas.some(r=>!daqui(r)&&r[1]>=a[1]&&r[2]<=ini)))a[1]=Math.max(a[1],fim);else l.push([ini,fim])}
  return l.map(([a,b])=>'<span>'+(b===9999?a+'<i> até </i>hoje':a===b?a:a+'<i> a </i>'+b)+'</span>')
 }
+// Na carreira por passagem, só os anos daquela passagem.
+const anosDaPassagem=([a,b])=>'<small class="anos-dica"><span>'+(b?a===b?a:a+'<i> a </i>'+b:a+'<i> até </i>hoje')+'</span></small>';
 const anosDoClube=(p,t)=>'<small class="anos-dica">'+anosNo(p,t).join(' ').replace(/<\/span> /g,',</span> ')+'</small>';
 function verDicas(){if(s.done||s.dicas)return;s.dicas=1;s.ajuda=1;focarCampo=true;save();render()}
 function career(){
  const p=s.answer||g.player.id,n=g.teams.length,vez=s.tries.length,vistos=s.done?n:vez+1,vale=n-vez;
- const cartoes=g.teams.slice(0,vistos).map((t,i)=>'<div class="revealed'+(!s.done&&i===vez?' atual'+(vez<n-1?' passa':''):'')+'">'+ordinal(i)+clubeComEscudo(t)+(s.dicas?anosDoClube(byId[p],t):'')+'</div>').join('');
- const placar=s.done?'':'<div class="viagem-pe" role="status"><span class="paradas'+(n>8?' muitas':'')+'" role="img" aria-label="Clube '+(vez+1)+' de '+n+'">'+g.teams.map((_,i)=>'<i class="'+(i<vez?'foi':i===vez?'agora':'')+'"></i>').join('')+'</span><span class="vale-pontos">Vale <b class="placa">'+vale+'</b> '+(vale===1?'ponto':'pontos')+'</span></div>';
- return (s.done?'':campoPalpite(vez?'Quem fez este caminho?':'Quem começou por aqui?','Digite o jogador',extra()))+'<div class="clues viagem n'+vistos+(s.done?' completa':'')+(n>6?' longa':'')+(s.dicas?' com-dicas':'')+'" style="--metade:'+Math.ceil(n/2)+';--fila:'+Math.ceil(vez/7)+';--fila-cel:'+Math.ceil(vez/5)+'">'+cartoes+'</div>'+placar+previous()+(s.done?'<button class="row resposta" onclick="profile('+p+')">'+pessoa(p,'<b>'+esc(byId[p].n)+'</b>')+' Ver passagens</button>':'')
+ const cartoes=g.teams.slice(0,vistos).map((t,i)=>'<div class="revealed'+(!s.done&&i===vez?' atual'+(vez<n-1?' passa':''):'')+'">'+ordinal(i)+clubeComEscudo(t)+(s.dicas?g.anos&&p===g.player.id?anosDaPassagem(g.anos[i]):anosDoClube(byId[p],t):'')+'</div>').join('');
+ const placar=s.done?'':'<div class="viagem-pe" role="status"><span class="paradas'+(n>8?' muitas':'')+(n>12?' demais':'')+'" role="img" aria-label="'+(g.anos?'Passagem ':'Clube ')+(vez+1)+' de '+n+'">'+g.teams.map((_,i)=>'<i class="'+(i<vez?'foi':i===vez?'agora':'')+'"></i>').join('')+'</span><span class="vale-pontos">Vale <b class="placa">'+vale+'</b> '+(vale===1?'ponto':'pontos')+'</span></div>';
+ return (s.done?'':campoPalpite(vez?'Quem fez este caminho?':'Quem começou por aqui?','Digite o jogador',extra()))+'<div class="clues viagem n'+vistos+(s.done?' completa':'')+(n>6?' longa':'')+(n>12?' demais':'')+(s.dicas?' com-dicas':'')+'" style="--metade:'+Math.ceil(n/(n>15?3:2))+';--fila:'+Math.ceil(vez/7)+';--fila-cel:'+Math.ceil(vez/5)+'">'+cartoes+'</div>'+placar+previous()+(s.done?'<button class="row resposta" onclick="profile('+p+')">'+pessoa(p,'<b>'+esc(byId[p].n)+'</b>')+' Ver passagens</button>':'')
 }
 // O cartão da vez também passa arrastado para o lado, como quem vira a página.
 document.addEventListener('pointerdown',e=>{

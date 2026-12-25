@@ -43,7 +43,7 @@ function frases(){
  switch(k){
   case 0:return f==='ganhou'?['Quadro completo.','Nove de nove, sem erro.']:falta('Você fechou '+conta(n,'casa','casas')+' de 9, '+erros(s.errors)+'. As placas cinza mostram uma saída possível.');
   case 1:return f==='ganhou'?['Time completo.',s.vistos?'Você lembrou '+n+' e a ajuda mostrou 2, '+erros(s.gastas||0)+'.':'Os 11 d'+artigo(g.t)+' '+g.t+', '+erros(s.gastas||0)+'.']:falta('Você lembrou '+n+' dos 11'+(s.vistos?', e a ajuda mostrou 2':'')+'. As placas cinza são os que faltaram.');
-  case 2:return f==='ganhou'?[pistas?'Achou no '+(pistas+1)+'º clube.':'Matou no primeiro clube.',nome(s.answer)+'. '+conta(n,'ponto','pontos')+' de '+units[2]+(s.dicas?', com as dicas':'')+'.']:falta('Era '+nome(g.player.id)+'.');
+  case 2:return f==='ganhou'?[pistas?'Achou n'+(g.anos?'a '+(pistas+1)+'ª passagem.':'o '+(pistas+1)+'º clube.'):'Matou no primeiro clube.',nome(s.answer)+'. '+conta(n,'ponto','pontos')+' de '+units[2]+(s.dicas?', com as dicas':'')+'.']:falta('Era '+nome(g.player.id)+'.');
   case 3:return f==='ganhou'?['Cartela cheia.',conta(s.errors,'erro','erros')+' e '+conta(s.pulos||0,'pulo','pulos')+'.']:falta('Você marcou '+conta(n,'casa','casas')+' de 12, com '+conta(s.errors,'erro','erros')+' e '+conta(s.pulos||0,'pulo','pulos')+'.');
   case 4:return f==='ganhou'?['Essa você conhecia.',g.winner+', '+g.year+'. '+conta(n,'ponto','pontos')+' de 4.']:falta('A campanha era d'+artigo(g.winner)+' '+g.winner+' de '+g.year+'.');
   case 5:return f==='ganhou'?['Ninguém te engana.','Três infiltrados, três cartões.']:f==='quase'?['Um passou batido.','Você pegou 2 dos 3 infiltrados.']:['Hoje não deu.',n?'Você pegou 1 dos 3 infiltrados.':'Os três passaram pela sua porta.'];

@@ -41,7 +41,7 @@ const GRADE_SUL=isHB?PRINCIPAIS_SUL.map(n=>siglaDe(Object.keys(NOME_SUL).find(x=
 const pairs={},naGrade=new Set(historical),cruzam=new Set([...historical,...GRADE_BR,...GRADE_SUL]);
 for(const p of players){const ts=isHB?p.teams.filter(t=>cruzam.has(t)):p.teams;for(const a of ts)for(const b of ts)if(a!==b)(pairs[a+b]??=[]).push(p.id)}
 const cross=(a,b)=>pairs[a+b]||[];
-// Por onde andei?: na base histórica, a carreira inteira, na ordem, de 6 a 15 clubes, a partir de quem revelou o jogador (pedido do Marcos em 24/12/2026; antes, eram seis clubes tirados dela). Nas outras bases, quatro clubes.
+// Por onde andei?: na base histórica, a carreira inteira, passagem por passagem, na ordem, a partir de quem revelou o jogador. Quem saiu e voltou tem o clube de novo (pedido do Marcos em 25/12/2026; no dia 25, cada clube saía uma vez só, e antes eram seis clubes). São no mínimo seis clubes diferentes. Nas outras bases, quatro clubes.
 // Time B, sub-23 e reservas contam junto com o principal, e o clube que a base tem com dois nomes conta uma vez só.
 // Um dos clubes está sempre entre os 12 grandes do Brasil.
 const GRANDES12=new Set(PRINCIPAIS_BR.slice(0,12).map(siglaDe));
@@ -56,10 +56,14 @@ function quemRevelou(p){
  return dono&&BRASILEIROS.has(a.c)&&!BRASILEIROS.has(dono.c)?a:dono
 }
 // Os clubes da carreira em que há jogo registrado, cada um uma vez, na ordem em que ele chegou. O time B conta com o principal e aparece com o nome de quem teve mais jogos.
-function caminho(p){
+function clubesDaCarreira(p){
  const a=quemRevelou(p),m=new Map();for(const t of [a.c,...p.teams]){const c=clubeUnico(t);if(!m.has(c)||jogosNo(p,t)>jogosNo(p,m.get(c)))m.set(c,t)}
  return [...m.values()]
 }
+// As passagens, uma a uma: [clube, ano em que chegou, ano em que saiu]. Vêm prontas de zz_claude_passagens.js, com as datas do banco. Sem o arquivo, vale cada clube uma vez.
+const passagensDe=p=>isHB&&typeof PASSAGENS!=='undefined'&&PASSAGENS[p.id]||null;
+const caminho=p=>passagensDe(p)?.map(x=>x[0])||clubesDaCarreira(p);
+const MAX_PASSAGENS=isHB&&typeof PASSAGENS!=='undefined'?Math.max(...Object.values(PASSAGENS).map(l=>l.length)):15;
 // Dois clubes de mesmo nome na mesma época (Guarani e Guarani-RS, Botafogo e Botafogo-SP) costumam ser um só, trocado em uma das fontes.
 const nomeSemLugar=t=>norm(clubs[t].replace(/ \(.*\)$|-[A-Z]{2}$| Futebol Clube$/g,''));
 const temGemeo=p=>p.carreira.some((a,i)=>p.carreira.some((b,j)=>j>i&&clubeUnico(a.c)!==clubeUnico(b.c)&&nomeSemLugar(a.c)===nomeSemLugar(b.c)&&a.ini<=b.fim&&b.ini<=a.fim));
@@ -67,7 +71,7 @@ const temGemeo=p=>p.carreira.some((a,i)=>p.carreira.some((b,j)=>j>i&&clubeUnico(
 const comecoFirme=p=>{const r=quemRevelou(p);return !!r&&p.ano>0&&r.ini-p.ano<22&&(!!(r.s&8)||[16,32,64].filter(b=>r.s&b).length>1)};
 // Só jogador conhecido, em atividade ou aposentado (pedido do Marcos em 24/12/2026): a lista vem de zz_claude_conhecidos.js, na ordem da fama, e já foi conferida no banco. Sem o arquivo, vale a regra de antes.
 const CONHECIDOS=isHB&&typeof CAMINHO_CONHECIDOS!=='undefined'?new Map(CAMINHO_CONHECIDOS.map((id,i)=>[id,i])):null;
-const routePool=isHB?players.filter(p=>(CONHECIDOS?CONHECIDOS.has(p.id)&&!p.dup:p.count>=100&&sorteavel(p))&&p.teams.length>=MIN_CLUBES&&p.teams.some(t=>GRANDES12.has(t))&&comecoFirme(p)&&!temGemeo(p)&&p.teams.every(t=>/[a-z]/i.test(clubs[t]))&&caminho(p).length>=MIN_CLUBES&&caminho(p).length<=MAX_CLUBES):players.filter(p=>p.teams.length>=4&&p.count>=35);
+const routePool=isHB?players.filter(p=>(CONHECIDOS?CONHECIDOS.has(p.id)&&!p.dup:p.count>=100&&sorteavel(p))&&p.teams.length>=MIN_CLUBES&&p.teams.some(t=>GRANDES12.has(t))&&comecoFirme(p)&&!temGemeo(p)&&p.teams.every(t=>/[a-z]/i.test(clubs[t]))&&clubesDaCarreira(p).length>=MIN_CLUBES&&clubesDaCarreira(p).length<=MAX_CLUBES):players.filter(p=>p.teams.length>=4&&p.count>=35);
 function random(seed){let v=(seed%2147483646)+1;return ()=>((v=v*16807%2147483647)/2147483647)}
 function mix(a,rand){const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function valid(p,team,role){return isHB?p.teams.includes(team)&&(!role||p.pos.includes(role)):p.history.some(h=>h[0]===team&&(!role||h[2]===role))}
@@ -116,7 +120,7 @@ function puzzle(k,seed,usados){
  if(k===0)return grid(seed*7919%2147483646);
  if(k===2){
   const player=daFaixa(seed,usados);
-  if(isHB){const teams=caminho(player);return {player,teams,correct:players.filter(p=>teams.every(t=>p.teams.includes(t))).map(p=>p.id)}}
+  if(isHB){const teams=caminho(player),anos=passagensDe(player)?.map(x=>[x[1],x[2]]);return {player,teams,...(anos?{anos}:{}),correct:[...new Set([player.id,...players.filter(p=>teams.every(t=>p.teams.includes(t))).map(p=>p.id)])]}}
   // Nas outras bases, quatro clubes da carreira, na ordem em que ele jogou neles.
   const quando=t=>isEl?Number(player.paths[t]?.[0])||9999:Math.min(...player.history.filter(h=>h[0]===t).map(h=>h[1]));
   const teams=mix(player.teams,rand).slice(0,4).sort((a,b)=>quando(a)-quando(b));

@@ -255,7 +255,7 @@ function palpiteParceiro(id){
 // Desafio do dia num formato curto, para o arquivo zz_claude_dias.js e para a partida salva. Guarda só códigos e IDs permanentes.
 const chaveJogo=e=>[e.c,e.d,e.f,e.t].join('|');
 function congelar(k,g){
- return [()=>[g.rows,g.cols],()=>chaveJogo(g),()=>[g.player.id,g.teams],()=>[g.teams,g.deck],()=>g.c+'|'+g.year,()=>[g.year,g.rounds.map(r=>[r.team,r.other,r.odd,r.ids])],()=>[g.groups.map(x=>[x.t,x.c,x.d,x.tipo,x.ids]),g.ids],()=>g.nova?congelarColegas(g):[g.target,g.clues.map(c=>c[0])]][k]()
+ return [()=>[g.rows,g.cols],()=>chaveJogo(g),()=>[g.player.id,g.teams,...(g.anos?[g.anos]:[])],()=>[g.teams,g.deck],()=>g.c+'|'+g.year,()=>[g.year,g.rounds.map(r=>[r.team,r.other,r.odd,r.ids])],()=>[g.groups.map(x=>[x.t,x.c,x.d,x.tipo,x.ids]),g.ids],()=>g.nova?congelarColegas(g):[g.target,g.clues.map(c=>c[0])]][k]()
 }
 // Devolve null se a base não tiver mais algum item. Ficha unida a outra segue pelo ID novo.
 function hidratar(k,d){
@@ -264,7 +264,7 @@ function hidratar(k,d){
   const id=x=>{const v=UNIDOS[x]||x;if(!byId[v]||RETIRADOS[v])throw 0;return v},cl=c=>{if(!clubs[c])throw 0;return c};
   if(k===0){const [rows,cols]=d.map(l=>l.map(cl)),lists=rows.flatMap(y=>cols.map(x=>cross(x,y)));return {rows,cols,lists}}
   if(k===1)return ESCALACOES.find(e=>chaveJogo(e)===d)||null;
-  if(k===2){const player=byId[id(d[0])],teams=d[1].map(cl);return {player,teams,correct:[...new Set([player.id,...players.filter(p=>teams.every(t=>p.teams.includes(t))).map(p=>p.id)])]}}
+  if(k===2){const player=byId[id(d[0])],teams=d[1].map(cl);return {player,teams,...(d[2]?{anos:d[2]}:{}),correct:[...new Set([player.id,...players.filter(p=>teams.every(t=>p.teams.includes(t))).map(p=>p.id)])]}}
   if(k===3)return {teams:d[0].map(cl),deck:d[1].map(x=>UNIDOS[x]||x).filter(x=>byId[x]&&!RETIRADOS[x])};
   if(k===4)return CAMPANHAS.find(x=>x.c+'|'+x.year===d)||null;
   if(k===5)return {year:d[0],rounds:d[1].map(([team,other,odd,ids])=>({team:cl(team),other:cl(other),odd:id(odd),ids:ids.map(id)}))};
