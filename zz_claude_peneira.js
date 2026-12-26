@@ -55,7 +55,7 @@ const SEM_RECORTE=new Set([5251,2545,5821,6061,8412]);let comRecorte=null;
 const FONTE='Números de gols, jogos e valores vêm do Transfermarkt, conferidos com a Wikipédia. Bolas de Prata e Copas, das listas já conferidas do Grid Brasil. Valores em euros da época. Número perto do limite da régua não entra.';
 const jg=j=>dados().jog[j],nome=j=>esc(jg(j)[0]),POS={gol:'goleiro',zag:'zagueiro',lat:'lateral',mei:'meio-campo',ata:'atacante'},ficha=j=>[POS[jg(j)[2]],idadeDe(j,jg(j)[1])].filter(Boolean).join(', ');
 // Durante a partida, só o rosto recortado, em cor: a camisa e o fundo entregariam o clube. Sem recorte, o rosto da foto; sem foto em cor, a silhueta.
-const rosto=j=>!numeroFoto(j,'h')?'<i class="retrato"></i>':(comRecorte??=new Set(dados().rosto)).has(j)&&!SEM_RECORTE.has(j)?'<i class="retrato tem recorte"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+j+'.webp" onerror="semFoto(this)"></i>':foto(j,'jogo','h').replace(/ data-j="\d+"/,'');
+const rosto=j=>!numeroFoto(j,'h')?'<i class="retrato"></i>':(comRecorte??=new Set(dados().rosto)).has(j)&&!SEM_RECORTE.has(j)?'<i class="retrato tem recorte"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+(typeof ROSTO_NOVO!=='undefined'&&ROSTO_NOVO[j]||j)+'.webp" onerror="semFoto(this)"></i>':foto(j,'jogo','h').replace(/ data-j="\d+"/,'');
 const aberta=j=>foto(j,'aberta','h');
 const LINKS=[t=>'https://www.transfermarkt.com.br/-/transfers/spieler/'+t,t=>'https://www.transfermarkt.com.br/-/leistungsdatendetails/spieler/'+t,t=>'https://www.transfermarkt.com.br/-/profil/spieler/'+t];
 const url=(j,u)=>typeof u==='string'?u:jg(j)[3]?LINKS[u](jg(j)[3]):'';

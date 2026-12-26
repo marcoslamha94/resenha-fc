@@ -917,7 +917,7 @@ return {PA,norm,sorte,mistura,N,MINIMO,doDia,jogou,clubes,vira,porId,peso,vetera
 // Nestas fotos a camisa ou o fundo vermelho entregaria o clube. Durante o jogo fica o rosto recortado, sem fundo, ou um recorte mais fechado, que deixa a camisa de fora. Ninguém que tem foto fica com a silhueta (pedido do Marcos, 23/12/2026).
 const RECORTADO=new Set([2381,2395,5398,2383,808,645,540,508,631,853,702,858,534,600]);
 // número: [recorte do índice quando este foi escolhido, recorte fechado]. Se a foto mudar, o fechado não vale mais e fica o do índice.
-const FECHADO={2412:['344,14,428',[372,20,355]],2545:['420,144,277',[436,150,236]],5491:['492,43,343',[500,82,232]]},fechado=id=>FECHADO[id]&&TEM_FOTOS&&FOTOS.h[id]?.slice(5).join()===FECHADO[id][0]?FECHADO[id][1]:undefined,rostoD=(id,tam='')=>RECORTADO.has(id)?'<i class="retrato tem so-rosto recorte '+tam+'" data-j="'+id+'"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+id+'.webp" onerror="semFoto(this)"></i>':foto(id,'jogo','h',tam,fechado(id));
+const FECHADO={2412:['344,14,428',[372,20,355]],2545:['420,144,277',[436,150,236]],5491:['492,43,343',[500,82,232]]},fechado=id=>FECHADO[id]&&TEM_FOTOS&&FOTOS.h[id]?.slice(5).join()===FECHADO[id][0]?FECHADO[id][1]:undefined,rostoD=(id,tam='')=>RECORTADO.has(id)?'<i class="retrato tem so-rosto recorte '+tam+'" data-j="'+id+'"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+(typeof ROSTO_NOVO!=='undefined'&&ROSTO_NOVO[id]||id)+'.webp" onerror="semFoto(this)"></i>':foto(id,'jogo','h',tam,fechado(id));
 // ---------- peças do Dominó de Boteco e do Efeito Dominó
 const MDO=MotorDomino,pessoaD=id=>MDO.porId(D).get(id),nomeD=id=>pessoaD(id)[1],noD=c=>'no '+time(c);
 const DIA1=20809; // 22/12/2026

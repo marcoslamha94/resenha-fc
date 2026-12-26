@@ -12,7 +12,7 @@ const nv=()=>nivel==='dificil'?1:0,P=id=>M.P[id],nome=id=>esc(P(id).n),ficha=id=
 // Durante a partida: só o rosto, em cor, sempre no mesmo fundo. A camisa e o cenário entregariam o clube. Quem não tem foto em cor fica com a silhueta.
 // Estes recortes são quase sem cor.
 const PALIDOS=new Set([2545,5821,6061]);
-const rosto=id=>P(id)?.ft&&numeroFoto(id,'h')&&!PALIDOS.has(id)?'<i class="retrato tem recorte"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+id+'.webp" onerror="semFoto(this)"></i>':'<i class="retrato"></i>';
+const rosto=id=>P(id)?.ft&&numeroFoto(id,'h')&&!PALIDOS.has(id)?'<i class="retrato tem recorte"><img alt="" decoding="async" draggable="false" src="zz_claude_rostos/'+(typeof ROSTO_NOVO!=='undefined'&&ROSTO_NOVO[id]||id)+'.webp" onerror="semFoto(this)"></i>':'<i class="retrato"></i>';
 const aberta=id=>foto(id,'aberta','h'),cara=(id,abre)=>abre?aberta(id):rosto(id);
 // Escudo pelo clube certo, nunca por um xará: ou o nome está na lista já conferida, ou vale o código do clube na base.
 const escudoDe=n=>window.DADOS_NOVOS.infiltrados.comEscudo.includes(n)?'<span class="so-escudo" role="img" aria-label="'+esc(n)+'">'+clubeComEscudo(n,'')+'</span>':'';
