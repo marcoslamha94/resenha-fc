@@ -57,7 +57,7 @@ const temPeneira=()=>k===5&&s?nv:novoEm(5);
 {const [n,t]=games[5];for(const [i,f] of [[0,()=>temPeneira()?'Peneira':n],[1,()=>temPeneira()?'Uma régua que sobe três vezes. Tire quem não passa.':t]])Object.defineProperty(games[5],i,{get:f,enumerable:true});const antes=LOGOS[5];Object.defineProperty(LOGOS,5,{get:()=>temPeneira()?LOGO_PENEIRA:antes})}
 const pistasDe=st=>st?.d?.[1]?.length||(k===2&&g?.teams?.length)||mode==='dia'&&diaFixo(dateKey())?.[2]?.[1].length||(isHB?6:4);
 const EXTENSO='Quatro Cinco Seis Sete Oito Nove Dez Onze Doze Treze Quatorze Quinze Dezesseis Dezessete Dezoito Dezenove Vinte'.split(' ');
-const chamadaDe=i=>i>=8||ANTIGA[i]&&novoEm(i)?Novos.chamada(i):i===2?(EXTENSO[pistasDe()-4]||pistasDe())+(porPassagem()?' passagens, um jogador.':' clubes, um jogador.'):CHAMADA[i];
+const chamadaDe=i=>i>=8||ANTIGA[i]&&novoEm(i)?Novos.chamada(i):i===1&&(k===1&&s?.vagas?s.vagas===12:tecnicoValendo())?'Quem jogou e quem era o técnico?':i===2?(EXTENSO[pistasDe()-4]||pistasDe())+(porPassagem()?' passagens, um jogador.':' clubes, um jogador.'):CHAMADA[i];
 // Por onde andei?: de 25/12/2026 em diante, e no treino, a carreira inteira desde o clube que revelou o jogador. Antes, seis clubes dela.
 // De 26/12/2026 em diante, e no treino, passagem por passagem: quem saiu e voltou tem o clube de novo.
 const porPassagem=()=>isHB&&typeof PASSAGENS!=='undefined'&&(mode!=='dia'||(s?.d&&k===2?key.slice(0,10):dateKey())>='2026-12-26');
@@ -73,7 +73,7 @@ function clearNotice(){const el=$('#toast');clearTimeout(tm);el.classList.remove
 function toast(t,tipo=''){const el=$('#toast');clearTimeout(tm);el.dataset.tipo=tipo;el.textContent=t;el.classList.add('on');tm=setTimeout(clearNotice,2600)}
 function openBox(title,html){modal.innerHTML='<div class="between"><h2>'+title+'</h2><button class="help" aria-label="Fechar" onclick="modal.close()">'+icon('close')+'</button></div>'+html;if(!modal.open)modal.showModal()}
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX!==0){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}})
-const regrasDe=i=>i===2&&porPassagem()?'A carreira aparece passagem por passagem, na ordem, a partir do clube que revelou o jogador. Se ele saiu e voltou, o clube aparece de novo. São de '+MIN_CLUBES+' a '+MAX_PASSAGENS+' passagens, todas com jogo dele. Errar ou passar traz a próxima e tira um ponto. Na última, resta um palpite. Vale qualquer jogador que tenha passado por todos os clubes.':i===2&&carreiraInteira()?'Os clubes da carreira aparecem um por vez, na ordem, a partir do primeiro, o que revelou o jogador. São de '+MIN_CLUBES+' a '+MAX_CLUBES+', todos os que têm jogo dele registrado na nossa base. Errar ou passar traz o próximo clube e tira um ponto. No último, resta um palpite. Vale qualquer jogador que tenha passado por todos eles.':i===2&&pistasDe()!==4?games[2][2].replaceAll('quatro','seis'):i===7&&colegasValendo()?regrasColegas():i>=8||ANTIGA[i]&&(k===i?nv:novoEm(i))?Novos.resumo(i):games[i][2];
+const regrasDe=i=>i===1&&(k===1&&s?.vagas?s.vagas===12:tecnicoValendo())?'Digite quem começou jogando e quem era o técnico. Acertou, o nome entra no lugar certo do campinho; o técnico fica na área técnica, ao lado do goleiro. São 12 nomes. Com '+CHANCES+' erros, acaba. Tocar numa vaga mostra a inicial do nome e conta como erro. Uma vez por partida, dá para ver dois jogadores que começaram jogando: eles não contam como erro nem valem ponto.':i===2&&porPassagem()?'A carreira aparece passagem por passagem, na ordem, a partir do clube que revelou o jogador. Se ele saiu e voltou, o clube aparece de novo. São de '+MIN_CLUBES+' a '+MAX_PASSAGENS+' passagens, todas com jogo dele. Errar ou passar traz a próxima e tira um ponto. Na última, resta um palpite. Vale qualquer jogador que tenha passado por todos os clubes.':i===2&&carreiraInteira()?'Os clubes da carreira aparecem um por vez, na ordem, a partir do primeiro, o que revelou o jogador. São de '+MIN_CLUBES+' a '+MAX_CLUBES+', todos os que têm jogo dele registrado na nossa base. Errar ou passar traz o próximo clube e tira um ponto. No último, resta um palpite. Vale qualquer jogador que tenha passado por todos eles.':i===2&&pistasDe()!==4?games[2][2].replaceAll('quatro','seis'):i===7&&colegasValendo()?regrasColegas():i>=8||ANTIGA[i]&&(k===i?nv:novoEm(i))?Novos.resumo(i):games[i][2];
 const regras=i=>regrasDe(i)+(i===2?' O botão Dicas mostra, debaixo de cada clube, os anos em que ele esteve lá, e não tira ponto.':'');
 function help(){openBox(k>=0?games[k][0]:'Como jogar',k>=0&&nv?Novos.regras(k):k>=0?'<p>'+regras(k)+'</p><p>'+scope(k)+'</p>':'<p>No modo diário, todo mundo recebe os mesmos desafios. As rodadas mudam à meia-noite de Brasília. No treino, você pode jogar quantas vezes quiser, sem alterar as estatísticas.</p>'+games.map((a,i)=>'<h3>'+a[0]+'</h3><p>'+regras(i)+'</p>').join('')+'<p>O progresso fica neste navegador.</p>')}
 const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
@@ -176,11 +176,18 @@ function start(fresh=false){
  if(!s||mode==='treino'&&!duelo&&s.done)s={v:versao(k),seed:duelo?duelo.semente:mode==='dia'?dayNum():Math.floor(Math.random()*1900000)+1,picks:{},tries:[],off:0,errors:0};
  if(nv){g=Novos.sortear(s.seed);if(!s.comecou)Novos.iniciar()}
  else if(mode==='dia'){s.d??=(k===7?fixoColegas(diaFixo(key.slice(0,10))):diaFixo(key.slice(0,10))?.[k])||congelar(k,puzzle(k,s.seed));g=s.g||hidratar(k,s.d)}else g=s.g||null;
- g||=puzzle(k,s.seed);if(k===2)units[2]=g.teams.length;if(k===7){units[7]=pontosColegas();if(g.nova)s.g=g}selected=null;if(duelo)Duelo.abriu();save();render()
+ g||=puzzle(k,s.seed);if(k===1)porTecnico();if(k===2)units[2]=g.teams.length;if(k===7){units[7]=pontosColegas();if(g.nova)s.g=g}selected=null;if(duelo)Duelo.abriu();save();render()
 }
 const nfilled=()=>Object.keys(s.picks).length;
+// Escalação: quem diz se a partida tem técnico é a própria partida. A que já tinha começado, ou é de dia anterior a 27/12/2026, continua com 11 vagas.
+// No 1x1 vale o dia em que o duelo nasceu (número de dias desde 1970), para os dois receberem o mesmo desafio.
+const tecnicoValendo=()=>TEM_TEC&&(duelo?duelo.dia>=Date.parse(TEC_DESDE)/864e5:(mode==='dia'?(s?.d&&k===1?key.slice(0,10):dateKey()):'9')>=TEC_DESDE);
+function porTecnico(){
+ const mexida=s.done||nfilled()||s.gastas||s.tries.length||s.vistos,com=comTecnico(g);
+ s.vagas??=!mexida&&tecnicoValendo()?com.x.length:11;if(s.vagas===12)g=com;units[1]=g.x.length
+}
 // Por onde andei?: de 6 a 15 clubes na base histórica; seis nos dias 23 e 24/12/2026, quatro nos anteriores e nas outras bases. Quem diz é o desafio.
-const units=[9,11,isHB?6:4,12,4,3,4,5,...Novos.unidades],deQuanto=(i,st)=>i===5&&st&&novoEm(5,st)?st.points===1?' vida':' vidas':units[i]?' de '+(st&&novoEm(i,st)?Novos.unidadeDe(i,st):i===2?pistasDe(st):units[i]):Novos.medida(i,st);
+const units=[9,11,isHB?6:4,12,4,3,4,5,...Novos.unidades],deQuanto=(i,st)=>i===1&&st?' de '+(st.vagas||11):i===5&&st&&novoEm(5,st)?st.points===1?' vida':' vidas':units[i]?' de '+(st&&novoEm(i,st)?Novos.unidadeDe(i,st):i===2?pistasDe(st):units[i]):Novos.medida(i,st);
 const temNivel=()=>k===7||k>=8&&Novos.niveis(k);
 const viradaDoDia=()=>k>=0&&mode==='dia'&&!key.startsWith(dateKey());
 const avisoNovoDia=()=>viradaDoDia()?'<div class="novo-dia" role="status"><span><b>Saiu o desafio novo.</b> '+(s.done?'Este resultado vale':'Pode terminar este: ele vale')+' para '+dateTitle(dataDaPartida()).replace(/ de \d+$/,'')+'.</span><button class="light" onclick="route()">Jogar o de hoje</button></div>':'';
@@ -221,7 +228,7 @@ function render(){
 // Nome comprido, como Washington Coração Valente, diminui até caber no cartão. Só nomes de 16 letras ou mais, para não medir os outros à toa.
 function caberNomes(){
  for(const b of app.querySelectorAll('.cena button b')){
-  if(b.textContent.length<16)continue;b.style.fontSize='';const c=b.closest('button'),topo=[...c.children].find(e=>getComputedStyle(e).position!=='absolute')||b,sobra=()=>{const x=b.getBoundingClientRect(),y=c.getBoundingClientRect(),f=topo.getBoundingClientRect();return x.width&&(x.bottom>y.bottom+1||x.top<y.top-1||x.right>y.right+1||x.left<y.left-1||f.height&&f.top<y.top-1)};
+  if(b.textContent.length<(b.closest('.area-tecnica')?12:16))continue;b.style.fontSize='';const c=b.closest('button'),topo=[...c.children].find(e=>getComputedStyle(e).position!=='absolute')||b,sobra=()=>{const x=b.getBoundingClientRect(),y=c.getBoundingClientRect(),f=topo.getBoundingClientRect();return x.width&&(x.bottom>y.bottom+1||x.top<y.top-1||x.right>y.right+1||x.left<y.left-1||f.height&&f.top<y.top-1)};
   // Primeiro a bandeira desce de linha; só depois a letra diminui.
   if(sobra())b.querySelector('.nome-band')?.classList.add('solta');
   for(let t=parseFloat(getComputedStyle(b).fontSize);t>10.5&&sobra();t-=.5)b.style.fontSize=t-.5+'px';

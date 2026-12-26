@@ -42,7 +42,10 @@ function frases(){
  const nome=id=>k===7?atletaBR[id].n:byId[id].n,pistas=s.tries.length;
  switch(k){
   case 0:return f==='ganhou'?['Quadro completo.','Nove de nove, sem erro.']:falta('Você fechou '+conta(n,'casa','casas')+' de 9, '+erros(s.errors)+'. As placas cinza mostram uma saída possível.');
-  case 1:return f==='ganhou'?['Time completo.',s.vistos?'Você lembrou '+n+' e a ajuda mostrou 2, '+erros(s.gastas||0)+'.':'Os 11 d'+artigo(g.t)+' '+g.t+', '+erros(s.gastas||0)+'.']:falta('Você lembrou '+n+' dos 11'+(s.vistos?', e a ajuda mostrou 2':'')+'. As placas cinza são os que faltaram.');
+  case 1:if(s.vagas===12){
+   const tec=!!s.picks[11],j=n-(tec?1:0),aj=s.vistos?', e a ajuda mostrou 2':'';
+   return f==='ganhou'?['Time completo, com o técnico.',s.vistos?'Você lembrou '+j+' e o técnico'+aj+', '+erros(s.gastas||0)+'.':'Os 11 e o técnico d'+artigo(g.t)+' '+g.t+', '+erros(s.gastas||0)+'.']:falta('Você lembrou '+j+' dos 11'+(tec?' e o técnico':'')+aj+'. '+(tec?'':'O técnico era '+nomeVaga(g.x[11])+'. ')+'As placas cinza são os que faltaram.')
+  }return f==='ganhou'?['Time completo.',s.vistos?'Você lembrou '+n+' e a ajuda mostrou 2, '+erros(s.gastas||0)+'.':'Os 11 d'+artigo(g.t)+' '+g.t+', '+erros(s.gastas||0)+'.']:falta('Você lembrou '+n+' dos 11'+(s.vistos?', e a ajuda mostrou 2':'')+'. As placas cinza são os que faltaram.');
   case 2:return f==='ganhou'?[pistas?'Achou n'+(g.anos?'a '+(pistas+1)+'ª passagem.':'o '+(pistas+1)+'º clube.'):'Matou no primeiro clube.',nome(s.answer)+'. '+conta(n,'ponto','pontos')+' de '+units[2]+(s.dicas?', com as dicas':'')+'.']:falta('Era '+nome(g.player.id)+'.');
   case 3:return f==='ganhou'?['Cartela cheia.',conta(s.errors,'erro','erros')+' e '+conta(s.pulos||0,'pulo','pulos')+'.']:falta('Você marcou '+conta(n,'casa','casas')+' de 12, com '+conta(s.errors,'erro','erros')+' e '+conta(s.pulos||0,'pulo','pulos')+'.');
   case 4:return f==='ganhou'?['Essa você conhecia.',g.winner+', '+g.year+'. '+conta(n,'ponto','pontos')+' de 4.']:falta('A campanha era d'+artigo(g.winner)+' '+g.winner+' de '+g.year+'.');
