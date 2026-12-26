@@ -207,7 +207,7 @@ function tique(){
   modal.close();
   // Quem já tinha vencido e seguia jogando fica com a vitória.
   if(nv&&Novos.fimAntes()){s.parou=1;return finish(true)}
-  s.tempo=1;s.desistiu=1;finish(false)
+  s.estourou=1;s.desistiu=1;finish(false)
  }else if(s.done&&seguinte&&document.getElementById('conta-vivo'))document.getElementById('conta-vivo').textContent=Math.max(0,Math.ceil((seguinte.hora-Date.now())/1000))
  if(s.done&&seguinte&&Date.now()>=seguinte.hora)pronto(seguinte.id,seguinte.r)
 }

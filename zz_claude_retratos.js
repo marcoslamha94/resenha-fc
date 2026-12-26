@@ -6,8 +6,8 @@ const TEM_FOTOS=typeof FOTOS!=='undefined',CREDITOS_FOTOS={},EXT_FOTO=['webp','j
 const SEM_COR=new Set(TEM_FOTOS&&FOTOS.pb||[2583,2630,2686,2704,2730,2817,2820,3174,3374,3407,3420,3442,3569,3679,4100,4192,4707,4763,5251,5552,6170,7129,7931,7994,8394,8867,9013,9515,10106,10159,10290,10370,10699]);
 const numeroFoto=(id,base=BASE_FOTO)=>{if(base==='h')id=UNIDOS[id]||id;const h=!TEM_FOTOS?0:base==='h'?(FOTOS.h[id]?id:0):FOTOS[base][id]||0;return SEM_COR.has(h&&+(FOTOS.n[h]||h))?0:h};
 const arquivoFoto=h=>'fotos/'+(FOTOS.n[h]||h)+'.'+EXT_FOTO[FOTOS.h[h][0]];
-// Rosto recortado de novo ganha outro nome de arquivo: o app guarda a imagem antiga pelo nome. 2382 (Léo Moura): o anterior vinha de uma foto de 140 px e cortava o cabelo.
-const ROSTO_NOVO={2382:'2382-2'};
+// Rostos sem fundo, recortados da foto atual pelo zz_claude_recortar_rostos.py. Ficam em outra pasta porque o app guarda a imagem antiga pelo endereço. A lista vem do índice (r2).
+const ROSTO_NOVO=Object.fromEntries((TEM_FOTOS&&FOTOS.r2||[]).map(i=>[i,'v2/'+i]));
 function semFoto(img){const el=img.parentElement;el.classList.remove('tem');img.remove()}
 // modo "aberta": busto em cores, para quem já foi revelado. Modo "jogo": só o rosto, sem a camisa. Sempre em cores.
 // Fotos em que a camisa tem cor, mas a pele quase não tem: só com o rosto, pareceriam em preto e branco. Durante a partida vale a silhueta. Hoje nenhuma: a do 2810 foi trocada por uma em cor (Lote 18).
