@@ -1,6 +1,6 @@
-/* Brasil | Meu Time: o seletor da entrada, no site e na página de cada time.
+/* Brasil | Europeu | Meu Time: o seletor da entrada, no site e na página de cada time.
    Não mexe no site.js: espera a entrada ser desenhada e põe a barra em cima dela. Os dados do time só baixam na página dele (zz_claude_times/<id>/).
-   Time novo: publique a pasta dele e troque pronto:0 por pronto:1. O modo Europeu, quando existir, entra aqui como mais um item da barra. */
+   Time novo: publique a pasta dele e troque pronto:0 por pronto:1. O modo Europeu mora em zz_claude_europa/ e também só baixa os dados na página dele. */
 (()=>{
 'use strict';
 const TIMES=[
@@ -8,7 +8,7 @@ const TIMES=[
  ['corinthians','Corinthians','zz_claude_leve_199.png',0],['palmeiras','Palmeiras','1023.png',0],['sao-paulo','São Paulo','585.png',0],['santos','Santos','221.png',0],
  ['gremio','Grêmio','210.svg',0],['internacional','Internacional','6600.svg',0],['cruzeiro','Cruzeiro','609.svg',0],['atletico-mg','Atlético-MG','330.svg',0]
 ].map(([id,nome,escudo,pronto])=>({id,nome,escudo,pronto}));
-const AQUI=window.MEU_TIME_SITE||'',RAIZ=AQUI?'../../':'',CH='resenha.meutime';
+const AQUI=window.MEU_TIME_SITE||'',EU=!!window.MODO_EUROPEU,RAIZ=AQUI?'../../':EU?'../':'',CH='resenha.meutime';
 const ler=()=>{try{return localStorage.getItem(CH)||''}catch{return ''}},guardar=v=>{try{localStorage.setItem(CH,v)}catch{}};
 const img=t=>'<img src="'+RAIZ+'escudos/'+t.escudo+'" alt="" width="28" height="28" loading="lazy">',vai=t=>RAIZ+'zz_claude_times/'+t.id+'/index.html#inicio';
 if(AQUI)guardar(AQUI);
@@ -17,9 +17,9 @@ function escolher(){
 }
 function barra(){
  const topo=document.querySelector('#app .inicio .topo-placar');if(!topo||document.querySelector('#app .modos'))return;
- if(!AQUI&&typeof isHB!=='undefined'&&!isHB)return;
+ if(!RAIZ&&typeof isHB!=='undefined'&&!isHB)return;
  const t=TIMES.find(x=>x.pronto&&x.id===(AQUI||ler()));
- topo.insertAdjacentHTML('beforebegin','<nav class="modos" aria-label="Modo de jogo"><a href="'+(AQUI?RAIZ+'index.html':'')+'#inicio"'+(AQUI?'':' aria-current="page"')+'>Brasil</a>'+
+ topo.insertAdjacentHTML('beforebegin','<nav class="modos" aria-label="Modo de jogo"><a href="'+(RAIZ?RAIZ+'index.html':'')+'#inicio"'+(RAIZ?'':' aria-current="page"')+'>Brasil</a><a href="'+(EU?'':RAIZ+'zz_claude_europa/index.html')+'#inicio"'+(EU?' aria-current="page"':'')+'>Europeu</a>'+
   (AQUI?'<a href="#inicio" aria-current="page">'+img(t)+t.nome+'</a><button type="button" class="troca">Trocar time</button>':t?'<a href="'+vai(t)+'">'+img(t)+t.nome+'</a><button type="button" class="troca">Trocar time</button>':'<button type="button">Meu Time</button>')+'</nav>');
  document.querySelector('#app .modos button').onclick=escolher
 }

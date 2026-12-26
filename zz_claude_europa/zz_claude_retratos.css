@@ -1,0 +1,53 @@
+/* Fotos dos jogadores: tamanho reservado antes de carregar, recorte no rosto e silhueta para quem não tem foto. */
+.retrato{--lado:48px;position:relative;display:inline-block;flex:none;width:var(--lado);height:var(--lado);border-radius:50%;overflow:hidden;vertical-align:middle;background:#dbe6de url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%2391a99c'%3E%3Ccircle cx='24' cy='19' r='9'/%3E%3Cpath d='M6 48c0-11 8-17 18-17s18 6 18 17z'/%3E%3C/svg%3E") center/100% no-repeat}
+.retrato.tem{background:#dbe6de}
+.retrato img{position:absolute;display:block;max-width:none;pointer-events:none}
+.pessoa{display:flex;align-items:center;gap:13px;min-width:0;text-align:left}.pessoa>div{min-width:0;overflow-wrap:anywhere}
+.match .lista-palpite .pessoa .retrato{--lado:40px}
+.match .lista-palpite .row{padding:8px 0}
+.match .lista-palpite .row>.pessoa,.row>.pessoa:only-child{flex:1 1 0;min-width:0}
+
+/* Nome de clube e de jogador nunca encosta à direita da própria linha */
+.row .club-badge>span,.row>.pessoa,.row>.pessoa *{text-align:left}
+
+/* Ficha */
+.ficha-topo{display:flex;align-items:center;gap:18px;margin:4px 0 20px}.ficha-topo>div{min-width:0}
+.ficha-topo .retrato{--lado:112px;border-radius:20px}
+.retrato-inteiro{flex:0 1 auto;max-width:46%}.retrato-inteiro img{display:block;width:auto;max-width:100%;max-height:200px;border-radius:14px;background:#dbe6de}
+.panel .ficha-topo p,dialog .ficha-topo p{margin:0 0 8px}
+.credito-foto{display:block;font-size:13px;line-height:1.45;color:#5b7068;overflow-wrap:anywhere}
+
+/* Tabuleiros: a casa já nasce com espaço para a foto, então nada pula quando ela entra */
+.slot .retrato{--lado:42px}
+.grid .slot{min-height:116px}
+.board .slot{min-height:126px}
+.board .slot:has(.retrato) small .club-badge{--crest:20px;flex-direction:row;gap:5px;font-size:14px}
+.pitch.campo .slot{min-height:84px}.pitch.campo .slot:has(.retrato) small{display:none}
+.draw .retrato{--lado:68px}.draw .pessoa h2{overflow-wrap:anywhere}
+.footballer .figura{display:grid;place-items:center;height:64px}.footballer .retrato{--lado:64px}
+.footballer .figura svg{width:46px;height:44px}
+.partner .retrato{--lado:44px}.partner>.pessoa{flex:0 1 auto}
+.new-match .target .pessoa .retrato{--lado:84px}.new-match .target .pessoa{gap:18px}.game-7 .target{text-align:left}
+.resposta .retrato{--lado:64px}.resposta b{font-size:18px}
+.integrantes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.integrantes button{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:650;line-height:1.25;overflow-wrap:break-word;hyphens:auto;min-width:0}
+.integrantes .retrato{--lado:54px}.integrantes button>span{max-width:100%}
+
+/* Conexões: só o rosto, para a camisa não entregar o grupo */
+.connect{min-height:122px;justify-content:flex-start;padding:11px 6px 9px;gap:7px}.connect .retrato{--lado:58px;transition:box-shadow .15s}
+.connect>span{display:grid;place-items:center;flex:1;max-width:100%;line-height:1.18}
+.connect[aria-pressed=true] .retrato{box-shadow:0 0 0 3px #caff65}
+
+@media(max-width:730px){
+ .connect{min-height:100px;padding:8px 1px 6px;gap:5px;font-size:13px;letter-spacing:-.02em}.connect .retrato{--lado:46px}
+ .slot .retrato{--lado:36px}.grid .slot{min-height:92px;padding:6px 3px}.board .slot{min-height:116px}
+ .board .slot:has(.retrato) small .club-badge{--crest:17px;font-size:12px;gap:4px}
+ .pitch.campo .slot{min-height:72px}.pitch.campo .slot .retrato{--lado:32px}
+ .row .pessoa{gap:10px}#db .retrato{--lado:44px}
+ .draw .retrato{--lado:58px}.draw .pessoa{gap:11px}
+ .ficha-topo{gap:14px}.ficha-topo .retrato{--lado:96px;border-radius:17px}
+ .integrantes{gap:3px}.integrantes button{font-size:13px;letter-spacing:-.025em}.integrantes .retrato{--lado:46px}
+ .footballer .figura{height:58px}.footballer .retrato{--lado:58px}
+ .partner>.pessoa{flex:1 1 0}
+}
+@media print{.retrato{print-color-adjust:exact}}

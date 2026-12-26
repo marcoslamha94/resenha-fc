@@ -15,3 +15,5 @@
 .indice[hidden]{display:none}.topo-placar .periodo{order:9;margin-top:4px}
 .escolha-time b{overflow-wrap:anywhere}
 @media(min-width:561px){.escolha-time{grid-template-columns:repeat(3,minmax(0,1fr))}.escolha-time>*{grid-template-columns:34px 1fr;gap:0 8px;padding:10px 8px}.escolha-time img{width:34px;height:34px}.escolha-time b{font-size:18px}}
+/* Três modos lado a lado no celular */
+@media(max-width:560px){.modos a,.modos button{padding-inline:8px;font-size:19px;gap:5px}.modos{gap:0 6px}.modos :is(a,button){margin-inline:0}.modos .troca{font-size:13px;padding-inline:2px;margin-left:auto}.modos img{width:22px;height:22px}}

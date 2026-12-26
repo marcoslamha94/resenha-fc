@@ -1,0 +1,206 @@
+/* Dominó de Boteco (dv-b) e Efeito Dominó (dv-c). Soma-se ao zz_claude_novos.css. Vem do zz_claude_domino.css de zz_claude_melhorias\domino. */
+.dv-c #palco{background:repeating-linear-gradient(#8a5330 0 58px,#7d4a2a 58px 61px)}
+.fantasma{position:fixed;z-index:50;pointer-events:none}
+.fantasma .na-mao{width:100%;height:100%;min-height:0;background:var(--verm)!important;color:#fff!important}
+.novos .na-mao.riscada{background:var(--creme);color:#7a6f70}
+.novos .na-mao.riscada b{text-decoration:line-through;text-decoration-color:var(--verm);text-decoration-thickness:2px}
+.novos .na-mao:disabled{opacity:1;cursor:default}
+.hoje-na-mesa{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font:400 16px/1 var(--pintada)}
+.hoje-na-mesa .club-badge{--crest:24px}
+
+.dv-b .mesa-ze{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:min(14px,2cqh);width:100%;max-width:1180px;margin:0 auto;padding:min(16px,2.4cqh) 22px}
+.dv-b .ze{gap:22px}
+.dv-b .ze canvas{width:min(112px,19cqh);height:min(112px,19cqh)}
+.canto-ze{flex:1;min-width:0;display:grid;gap:10px;justify-items:start}
+.dv-b .balao-ze{font-size:22px;padding:10px 15px 7px;min-height:42px}
+.dv-b .balao-ze:before{top:14px!important}
+.mao-dele{display:flex;flex-wrap:wrap;gap:7px}
+.ficha-ze{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;background:var(--creme);color:var(--preto);box-shadow:2px 3px 0 #0005;text-align:left}
+.ficha-ze .retrato{--lado:28px}
+.ficha-ze i{font:400 17px/1 var(--pintada);padding-top:3px}
+.ficha-ze small{font:500 12px/1 var(--miuda)}
+.tampo{min-height:0;display:grid;grid-template-columns:132px minmax(0,1fr) 132px;grid-template-rows:minmax(0,1fr) auto;gap:8px 14px;padding:10px 12px;background:#1d5a3a;box-shadow:inset 0 0 0 5px #5e3519}
+.tampo .hoje-na-mesa{grid-column:1/-1}
+.ponta{align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:min(132px,24cqh);padding:8px 5px 6px;background:var(--cal);color:var(--preto);box-shadow:var(--sombra);font-size:20px}
+.ponta b{font:400 21px/1 var(--pintada)}
+.ponta .club-badge{--crest:min(64px,11cqh)}
+.ponta:disabled{opacity:1;background:var(--creme)}
+.lado0{border-left:9px solid var(--gema)}
+.lado1{border-right:9px solid #6fb6ec}
+.ponta.chama{background:var(--gema-clara);box-shadow:inset 0 0 0 4px var(--verm),var(--sombra)}
+.ponta.sobre{background:var(--gema)}
+.corrente{position:relative;min-width:0;min-height:0}
+.pd{position:absolute;display:block;transition:left .3s,top .3s;color:#fff;--h:58px}
+.corrente .pd{height:auto}
+.metades{display:flex;height:var(--h);background:var(--cal);box-shadow:2px 3px 0 #0005}
+.pd.volta .metades{flex-direction:row-reverse}
+.metades .so-escudo{flex:1 1 50%;min-width:0}
+.metades .so-escudo+.so-escudo{border-left:2px dashed #b9b09c}
+.pd.volta .metades .so-escudo+.so-escudo{border-left:0;border-right:2px dashed #b9b09c}
+.metades .club-badge{--crest:calc(var(--h)*.72)}
+.corrente .pd small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font:400 14px/15px var(--pintada);color:#fff}
+.sem-nome .pd small{display:none}
+.pd.dele .metades{background:#ffdcd6}
+.pd.minha .metades{background:#fff1c4}
+.pd.ini.ult .metades,.pd.ini:not(.volta) .metades{border-left:4px solid var(--gema)}
+.pd.ult:not(.volta) .metades{border-right:4px solid #6fb6ec}
+.pd.ult.volta .metades{border-left:4px solid #6fb6ec}
+.corrente .pd{--h:inherit}
+.dv-b .mao,.dv-c .mao{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dv-b .na-mao,.dv-c .na-mao{flex:0 1 132px;height:min(116px,20cqh)}
+.dv-b .na-mao .retrato,.dv-c .na-mao .retrato{--lado:min(56px,10cqh)}
+.dv-b .m8 .na-mao,.dv-b .m9 .na-mao,.dv-b .m10 .na-mao,.dv-b .m11 .na-mao,.dv-b .m12 .na-mao{flex-basis:88px}
+.dv-b .m9 .na-mao b,.dv-b .m10 .na-mao b,.dv-b .m11 .na-mao b,.dv-b .m12 .na-mao b{font-size:16px}
+.dv-b.fim .vez-do-palpite .legenda{flex:0 1 260px}
+.dv-c .efeito{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:min(12px,2cqh);width:100%;max-width:1120px;margin:0 auto;padding:min(18px,2.6cqh) 22px}
+.fila-c{flex:0 1 190px;min-height:86px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr)) minmax(56px,1.7fr);align-items:end;gap:0;border-bottom:12px solid #4b2912;padding:0 0 0 6px}
+.dm{position:relative;justify-self:center;display:grid;place-items:center;width:min(44px,82%);height:min(118px,100%);aspect-ratio:auto;transform-origin:100% 100%;background:var(--cal);box-shadow:3px 0 0 #b9b09c}
+.dm .club-badge{--crest:clamp(17px,2.7vw,34px)}
+.dm i{width:60%;aspect-ratio:1;border-radius:50%;background:var(--preto);scale:.42}
+.dm.vaga{background:none;box-shadow:none;border:2px dashed #ffffff70;height:min(110px,94%)}
+.dm.caiu{transform:rotate(66deg);filter:brightness(.72)}
+.dm.prox{background:#ffd9d2}
+.dm.frente{background:var(--gema)}
+.balcao-c{align-self:stretch;display:grid;place-items:center;background:var(--grena);color:var(--gema);font:400 20px/1 var(--pintada)}
+.balcao-c b{font-weight:400}
+.ponta-c{align-self:center;display:flex;align-items:center;justify-content:center;gap:18px;min-width:min(520px,100%);padding:10px 22px 8px;background:var(--cal);color:var(--preto);box-shadow:var(--sombra)}
+.ponta-c>b{font:400 30px/1.05 var(--pintada)}
+.ponta-c .club-badge{--crest:min(78px,13cqh)}
+.ponta-c.sobre{background:var(--gema)}
+.dv-c .na-mao.verso{background:repeating-linear-gradient(45deg,var(--verm) 0 7px,var(--grena) 7px 14px);border:5px solid var(--cal)}
+.dv-c .na-mao.servia{background:#bfe3a0}
+.dv-c .na-mao{flex-basis:150px;height:min(132px,23cqh)}
+.dv-c .tempo{flex:0 1 420px;height:40px}
+.dv-c .tempo span{top:9px}
+.postas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.postas button{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;min-height:44px;padding:3px 6px;background:var(--cal);color:var(--preto);box-shadow:var(--sombra)}
+.postas .club-badge{--crest:24px}
+.postas b{font:400 16px/1 var(--pintada)}
+.dv-c #palco h3{margin:0;color:#fff;text-align:center;font-size:22px}
+
+
+
+@media(max-width:760px){
+.fantasma .na-mao{font-size:15px}
+.dv-b .mesa-ze{padding:7px 7px 9px;gap:7px}
+.dv-b .ze{gap:12px;align-items:flex-start}
+.dv-b .ze canvas{width:52px;height:52px}
+.canto-ze{gap:5px}
+.dv-b .balao-ze{font-size:16.500px;line-height:1.08;padding:7px 9px 4px;min-height:44px;display:flex;align-items:center}
+.mao-dele{gap:4px}
+.ficha-ze{padding:2px 6px 1px}
+.ficha-ze .retrato{display:none}
+.ficha-ze i{font-size:15px;padding-top:2px}
+.ficha-ze small{font-size:11px}
+.tampo{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto;gap:6px 8px;padding:9px}
+.corrente{grid-column:1/-1;grid-row:1}
+.ponta{grid-row:2;flex-direction:row;min-height:48px;padding:4px 6px}
+.ponta b{font-size:18px}
+.ponta .club-badge{--crest:32px}
+.lado0{border-left-width:6px}
+.lado1{border-right-width:6px}
+.tampo .hoje-na-mesa{grid-row:3}
+.hoje-na-mesa{gap:6px;font-size:14px}
+.hoje-na-mesa .club-badge{--crest:19px}
+.corrente .pd small{font-size:12px}
+.novos.dv-b .mao,.novos.dv-c .mao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);height:auto;gap:6px}
+.novos.dv-b .mao:is(.m7,.m8,.m9,.m10,.m11,.m12){grid-template-columns:repeat(4,minmax(0,1fr))}
+.dv-b .na-mao{height:min(50px,10.500cqh);min-height:44px}
+.dv-b .na-mao b{font-size:15px;gap:5px}
+.dv-b .na-mao .retrato{--lado:32px}
+.dv-b .mao:is(.m7,.m8,.m9,.m10,.m11,.m12) .retrato{display:none}
+.dv-b .mao:is(.m7,.m8,.m9,.m10,.m11,.m12) .na-mao b{justify-content:center;text-align:center}
+.dv-b .na-mao[aria-pressed=true]{translate:0 -4px;box-shadow:3px 7px 0 #0005}
+.novos.dv-b .vez-do-palpite{gap:5px 10px;justify-content:space-between}
+.dv-b .disputa{flex:0 1 auto!important;display:flex;gap:8px!important}
+.dv-b .disputa small{display:none}
+.novos.dv-b .vez-do-palpite>.light{padding-inline:12px;font-size:19px;min-height:44px}
+.dv-b .disputa .placa{height:34px;font-size:22px;min-width:28px}
+.dv-b .disputa b{font-size:17px}
+.dv-b .fala{order:9;min-height:22px!important;font-size:18px!important}
+.dv-b .rule{display:none}
+.dv-c .efeito{padding:8px;gap:8px}
+.fila-c{flex:0 1 128px;min-height:78px;grid-template-columns:repeat(15,minmax(0,1fr)) 22px;border-bottom-width:9px;padding:0}
+.dm{width:92%;height:72px}
+.dm.vaga{height:68px;border-width:1.500px}
+.dm .club-badge{--crest:18px}
+.balcao-c{font-size:15px}
+.balcao-c b{writing-mode:vertical-rl;rotate:180deg}
+.ponta-c{padding:7px 10px 5px;gap:11px;min-height:74px}
+.ponta-c>b{font-size:23px}
+.ponta-c .club-badge{--crest:56px}
+.novos.dv-c .mao{grid-template-columns:repeat(2,minmax(0,1fr))}
+.novos.dv-c .mao:is(.m7,.m8,.m9,.m10){grid-template-columns:repeat(3,minmax(0,1fr))}
+.dv-c .na-mao{height:min(64px,11.500cqh);min-height:46px}
+.dv-c .na-mao b{font-size:18px}
+.dv-c .na-mao .retrato{--lado:min(46px,9cqh)}
+.dv-c .mao:is(.m7,.m8,.m9,.m10) .retrato{--lado:30px}
+.dv-c .mao:is(.m7,.m8,.m9,.m10) b{font-size:15px}
+.dv-c .tempo{flex:1 1 100%!important;height:28px}
+.dv-c .tempo span{top:4px}
+.postas{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.postas button{min-height:36px;padding:1px 4px}
+.dv-c #palco h3{font-size:18px}
+.dv-c.fim .fila-c{display:none}
+
+}
+.dv-b .na-mao:has(small) .retrato,.dv-c .na-mao:has(small) .retrato{--lado:min(50px,7.4cqh)}
+.dv-b .na-mao b,.dv-c .na-mao b{gap:min(6px,1cqh)}
+
+@media(min-width:761px) and (max-height:660px){
+.dv-b .na-mao,.dv-c .na-mao{padding:4px 4px 2px}
+.dv-b .na-mao b,.dv-c .na-mao b{font-size:17px}
+.dv-b .na-mao .retrato,.dv-c .na-mao .retrato{--lado:min(44px,8cqh)}
+.dv-b .na-mao:has(small) .retrato,.dv-c .na-mao:has(small) .retrato{--lado:min(38px,5.6cqh)}
+.dv-b .m7 .na-mao,.dv-b .m8 .na-mao{flex-basis:112px}
+.dv-b .mao:is(.m9,.m10,.m11,.m12) .na-mao .retrato{display:none}
+}
+
+@media(max-width:760px){
+.dv-b .na-mao:has(small) .retrato{--lado:32px}
+.dv-c .na-mao:has(small) .retrato{--lado:min(46px,9cqh)}
+.dv-c .mao:is(.m7,.m8,.m9,.m10) .na-mao .retrato{--lado:30px}
+}
+
+
+@media(min-width:761px) and (max-height:660px){
+.dv-c .na-mao{height:min(132px,27cqh)}
+}
+/* Notebook com zoom: com sete cartas ou mais, a segunda fileira passava do fim da janela. Ficam todas na mesma fileira, mais estreitas. */
+@media(min-width:761px) and (max-height:660px){
+.dv-c .mao:is(.m7,.m8,.m9,.m10){flex-wrap:nowrap}.dv-c .mao:is(.m7,.m8,.m9,.m10) .na-mao{flex:0 1 150px;min-width:0}
+.dv-c .mao:is(.m9,.m10) .na-mao b{font-size:15px}
+}
+.dv-b .m7 .na-mao b,.dv-b .m8 .na-mao b{font-size:17px}
+
+@media(max-width:760px){
+.novos.dv-b .m7 .na-mao b,.novos.dv-b .m8 .na-mao b{font-size:15px}
+}
+
+/* Celular de 320 px: Alecsandro, Dagoberto e Ricardinho não cabiam ao lado da foto. */
+@media(max-width:345px){
+.novos.dv-b .na-mao b,.novos.dv-c .na-mao b{font-size:13.5px;gap:3px}
+.novos.dv-b .na-mao .retrato,.novos.dv-b .na-mao:has(small) .retrato{--lado:25px}
+.novos.dv-c .mao:is(.m7,.m8,.m9,.m10) .na-mao .retrato{--lado:24px}
+}
+
+/* Efeito Dominó: o rosto é o maior possível. A foto ocupa a altura que sobra acima do nome. A mão tem até oito pedras: uma fileira no computador, duas no celular. */
+.dv-c .na-mao{container-type:size}
+.dv-c .na-mao b,.de-c .na-mao b{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;width:100%;height:100%;gap:min(5px,1cqh);text-align:center}
+.dv-c .na-mao .retrato.retrato.retrato,.de-c .na-mao .retrato.retrato.retrato{--lado:calc(100cqw - 8px);width:auto;height:100%;max-height:var(--lado);aspect-ratio:1}
+.de-c .na-mao{container-type:size;padding:4px 4px 3px}
+@media(min-width:761px){
+.dv-c .mao{flex-wrap:nowrap}
+.dv-c .mao .na-mao.na-mao{flex:0 1 178px;min-width:0;height:min(208px,31cqh);padding:4px 4px 3px}
+}
+@media(max-width:760px){
+.novos.dv-c .mao.mao{grid-template-columns:repeat(3,minmax(0,1fr))}
+.novos.dv-c .mao.mao:is(.m7,.m8){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.novos.dv-c .mao .na-mao{height:min(122px,calc((100cqh - 224px)/2));padding:3px 2px 2px}
+.novos.dv-c .mao .na-mao b,.de-c .na-mao b{font-size:16px}
+.novos.dv-c .mao:is(.m7,.m8) .na-mao b{font-size:14px}
+}
+@media(max-width:345px){.novos.dv-c .mao:is(.m7,.m8) .na-mao b{font-size:13px}.novos.dv-c .mao.mao .na-mao .retrato.retrato{--lado:calc(100cqw - 6px)}}
+/* Efeito Dominó: o tempo total, em segundos */
+.dv-c .total-c{flex:none;display:flex;align-items:center;gap:9px;color:#fff;font:400 22px/1 var(--pintada)}.dv-c .total-c .placa{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}.dv-c .total-c .placa.acaba{background:var(--verm);color:#fff}
+@media(max-width:760px){.dv-c .total-c{font-size:18px;gap:6px}.dv-c .total-c .placa{min-width:42px}}

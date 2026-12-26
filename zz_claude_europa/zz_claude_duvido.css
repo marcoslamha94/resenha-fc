@@ -1,0 +1,51 @@
+/* Duvido!, versão C: o quadro de doze nomes. Vem do versoes.css de zz_claude_melhorias\duvido, com .jogo16 trocado por .jogo11.
+   Tudo começa por .jogo11 ou por uma classe que só existe aqui: nenhum outro jogo muda. */
+.jogo11 #palco{max-width:1120px;padding:min(20px,2.6cqh) 24px;gap:min(16px,2cqh);justify-content:flex-start}
+.jogo11.fim #palco{max-width:1180px}
+.jogo11 #palco>.lados{position:static;z-index:auto;translate:none;flex:none;width:min(420px,100%);margin:0 auto 14px}
+.jogo11 .ano{font:500 .72em/1 var(--miuda)!important;color:inherit!important;opacity:.8;white-space:nowrap}
+.novos.jogo11 .retrato{border-radius:0}
+.jogo11 .tabua .veredito .ep,dialog .ep{white-space:nowrap}
+.jogo11.fim .cena:has(.provas){overflow-y:auto;overscroll-behavior:contain}
+.jogo11 .listas:has(.provas){grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.provas{display:grid;margin:10px 0 0}.linha-prova{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:11px;min-height:56px;padding:6px 0;border-top:2px solid var(--creme);text-align:left;color:var(--preto)}.linha-prova .retrato{--lado:44px}.linha-prova b{font:400 20px/1 var(--pintada)}.linha-prova small:not(.ano){display:block;margin-top:3px;font-size:14px;line-height:1.25;color:var(--cinza)}
+.linha-prova em{display:inline-block;margin-left:5px;padding:3px 7px 1px;font:400 15px/1 var(--pintada)}.linha-prova.sim em{background:#bfe3a0}.linha-prova.nao em{background:var(--verm);color:#fff}
+@media(hover:hover){.linha-prova:hover{background:var(--gema-clara)}}
+.veredito-ficha{display:inline-block;padding:7px 11px 4px;font:400 21px/1 var(--pintada)}dialog .veredito-ficha.sim{background:#bfe3a0;color:var(--preto)}dialog .veredito-ficha.nao{background:var(--verm);color:#fff}
+.gesto{display:block;margin-bottom:5px;font:500 15px/1.1 var(--miuda);color:var(--verm)}.jogo11 .balao-ze small{display:block;margin-top:5px;font:500 14px/1.2 var(--miuda);color:var(--cinza)}
+/* o quadro */
+.boca-c{flex:none;min-height:min(112px,18cqh);display:flex;align-items:center;justify-content:center}.jogo11 #palco .boca-c .ze{justify-content:flex-start}.novos .boca-c .ze canvas{width:min(112px,18cqh);height:min(112px,18cqh)}.novos .boca-c .balao-ze{font-size:25px;max-width:620px}
+.quadro-c{flex:1;min-height:0;max-height:480px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:min(12px,1.8cqh)}
+.nome-c{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;min-height:0;padding:4px 10px;background:var(--cal);color:var(--preto);box-shadow:var(--sombra)}.nome-c b{font:400 min(23px,4.6cqh)/1.03 var(--pintada);text-wrap:balance}.nome-c .retrato{--lado:min(76px,14cqh)}.nome-c:disabled{opacity:1}
+/* Fora do rosto, cor neutra: a gola e o fundo nos cantos da foto também entregam o clube. */
+.nome-c .so-rosto:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 39.4% 51.4% at 50% 45.7%,transparent 91%,#dbe6de 106%)}
+.vale .nome-c:not(:disabled){box-shadow:inset 0 0 0 3px var(--gema),var(--sombra)}@media(hover:hover){.vale .nome-c:not(:disabled):hover{background:var(--gema-clara)}}
+.nome-c.certo{background:#a9dc84}.nome-c.errado{background:var(--verm);color:#fff}.nome-c.era{background:#dff0cf}.nome-c.nao{background:var(--ferro);color:#fff}.nome-c.foi:after{content:"apontado";position:absolute;right:0;top:0;padding:3px 6px 0;background:var(--preto);color:#fff;font:400 13px/1.1 var(--pintada)}
+.conta-c{gap:10px}.conta-c .risco{margin-left:8px;color:var(--gema);font-size:21px}
+@media(max-width:1010px){.nome-c{flex-direction:column;gap:4px}}
+@media(max-width:760px){
+ .jogo11 #palco{padding:min(10px,1.8cqh) 10px}.jogo11 #palco>.lados{margin-bottom:0}.jogo11 #palco>.lados .lado{min-height:44px}
+ .novos.jogo11 .tema{padding:8px 10px 5px}.novos.jogo11 .tema b{font-size:21px}
+ .linha-prova b{font-size:19px}
+ .novos .boca-c .ze canvas{width:min(76px,16cqh);height:min(76px,16cqh)}.novos .boca-c .balao-ze{font-size:18px;padding:9px 12px 6px}
+ .gesto{margin-bottom:2px;font-size:13px}.jogo11 .balao-ze small{font-size:12.5px;margin-top:2px}
+ .boca-c{min-height:min(76px,16cqh);justify-content:flex-start}
+ .quadro-c{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px;max-height:430px}.nome-c{flex-direction:column;gap:3px;padding:3px 2px}.nome-c b{font-size:min(16px,4.2vw);line-height:.95}.nome-c .retrato{--lado:min(46px,6.8cqh)}.nome-c.foi:after{font-size:11px;padding:2px 4px 0}
+ .lados~.quadro-c .nome-c{gap:1px;padding:1px 2px}.lados~.quadro-c .retrato{--lado:min(32px,6.4cqh)}
+ .jogo11:has(.lados) .rule{display:none}
+ .conta-c{flex:1 1 100%;justify-content:center}.conta-c .risco{font-size:18px}
+ .jogo11 .vez-do-palpite .fala{min-height:30px;font-size:18px}
+}
+@media(max-width:360px){.jogo11 .rule{display:none}.nome-c b{font-size:14px;letter-spacing:-.02em}.nome-c .ano{font-size:10px!important}.nome-c .retrato{--lado:min(36px,7cqh)}}
+/* Tela baixa: o rosto vai para o lado do nome; mais baixa ainda, fica só o nome */
+@container cena (max-width:760px) and (max-height:400px){.nome-c,.lados~.quadro-c .nome-c{flex-direction:row;gap:5px;padding:2px 4px}.nome-c .retrato,.lados~.quadro-c .retrato{--lado:28px}.nome-c b{font-size:min(15px,3.9vw);line-height:.95;letter-spacing:-.01em}.nome-c .ano{font-size:10.5px!important}.nome-c.foi:after{content:"";width:9px;height:9px;padding:0;border-radius:50%;right:3px;top:3px}}
+@container cena (max-width:760px) and (max-height:300px){.nome-c .retrato,.lados~.quadro-c .retrato{display:none}.quadro-c{gap:5px}.novos .boca-c .balao-ze{font-size:16px;padding:6px 10px 4px}.boca-c{min-height:0}.novos .boca-c .ze canvas{width:50px;height:50px}}
+/* O relógio de cada resposta */
+.relogio-d{flex:none;display:flex;align-items:center;gap:9px}.relogio-d b{min-width:52px;padding:8px 7px 3px;background:var(--cal);color:var(--preto);font:900 32px/1 var(--pintada);text-align:center;font-variant-numeric:tabular-nums}.relogio-d b.acaba{background:var(--verm);color:#fff}.relogio-d span{width:90px;height:12px;background:var(--grena-escuro);overflow:hidden}.relogio-d i{display:block;height:100%;background:var(--gema);transform-origin:0 50%}
+@media(max-width:1500px){.relogio-d span{display:none}}
+@media(max-width:760px){.relogio-d b{min-width:38px;padding:5px 5px 2px;font-size:23px}}
+.novos.jogo11 .alto-c{flex:none;display:flex;align-items:center;justify-content:center;gap:8px 34px;width:100%}
+.novos.jogo11 .alto-c .tema.com-marcas{flex:0 1 auto!important;width:auto;max-width:none;min-width:0;display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;gap:4px 16px;margin:0;padding:11px 26px 6px;background:var(--grena);color:var(--gema);border-bottom:6px solid var(--gema);box-shadow:var(--sombra)}.novos.jogo11 .alto-c .tema b{min-width:0;font:900 min(36px,7cqh)/.98 var(--pintada);color:var(--gema);text-wrap:balance}
+.tema.com-marcas .marcas-tema{display:flex;align-items:center;gap:8px;flex:none;margin:0}.tema.com-marcas .marcas-tema .club-badge{--crest:min(48px,9cqh);margin:0}.tema.com-marcas .marcas-tema .bandeira{width:min(54px,10cqh);height:min(37px,7cqh);object-fit:cover;box-shadow:0 0 0 1px #0004}
+@media(max-width:760px){.novos.jogo11 .alto-c{flex-direction:column}.novos.jogo11 .alto-c .tema.com-marcas{width:100%;padding:7px 10px 3px;border-bottom-width:4px}.novos.jogo11 .alto-c .tema b{font-size:20px}.tema.com-marcas .marcas-tema .club-badge{--crest:27px}.tema.com-marcas .marcas-tema .bandeira{width:31px;height:21px}}
+.tema.com-marcas .inteiro{white-space:nowrap}

@@ -1,0 +1,27 @@
+/* Bandeira do país do jogador: logo depois do nome, um pouco mais baixa que a letra, com borda fina. Não se separa da última palavra. */
+.fila-f i[data-j]{font-style:normal}
+.nome-band{white-space:nowrap}.nome-band.solta{white-space:normal}
+span.bandeiras.bandeiras{display:inline-flex;flex:none;gap:.16em;width:auto;margin:0 0 0 .3em;padding:0;border:0;background:none;font-size:1em;line-height:1;vertical-align:baseline;white-space:nowrap;position:static;transform:none;opacity:1}
+
+/* Celular de 320 px: no fim do Quem Jogou Comigo? a linha é baixa, e as bandeiras ficam menores para não descer. */
+@media(max-width:345px){.tempo .nome-band span.bandeiras.bandeiras{font-size:.8em;margin-left:.2em;gap:.1em}}
+/* Dominó: a linha do nome embaixo da pedra não cresce com a bandeira, senão a corrente passa da mesa. */
+.corrente .pd small{height:15px}
+/* Faro de Empresário no celular: com cinco valores ou mais, a terceira fileira passava 7 px da linha, com ou sem bandeira. */
+@media(max-width:760px){.pilulas:has(i:nth-child(5)){gap:1px 2px}.pilulas:has(i:nth-child(5)) i{padding:1px 2px 0;font-size:10.5px}}
+/* Sobe Sem Cair no celular: com ano de nascimento e bandeira, a foto cede 5 px (Bruno Guimarães). */
+@media(max-width:760px){.novos .cartao-seis:has(.nasc):has(.nome-band) .retrato.retrato{--lado:min(46px,7cqh)}}
+/* Troca de Figurinha no celular: Arrascaeta e D'Alessandro passavam 3 px do cartão, com ou sem bandeira. */
+@media(max-width:760px){.cromo.minha b{font-size:min(15px,4cqh)}}
+/* Quem Jogou Comigo?, no fim: a coluna do nome ganha espaço, tirado do texto da prova. */
+@media(min-width:1181px){.tempo .partner,.tempo .partner.open{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,2.25fr)}}
+.bandeiras .badge-img.bandeira,.club-badge .bandeiras .badge-img.bandeira{width:.98em;height:.7em;max-width:none;margin:0;object-fit:cover;outline:1px solid #00000055;outline-offset:-1px;border-radius:0;box-shadow:none;vertical-align:baseline}
+/* Bingo na Esteira em celular baixo: nome comprido com bandeira ia a três linhas e a foto quase sumia. */
+@media(max-width:760px) and (max-height:620px){.bg-peca:has(.nome-band) b{font-size:14px}}
+/* O Infiltrado no celular: com a bandeira, nomes compridos iam a duas linhas e a cabeça do boneco saía 5 px do estádio. */
+@media(max-width:400px){.jogo5 .estadio .footballer b:has(.nome-band){font-size:16.5px;padding:4px 5px 2px}}
+@media(max-width:345px){.jogo5 .estadio .footballer b:has(.nome-band){font-size:15.5px;padding:5px 5px 2px}}
+/* Celular baixo: com a bandeira, o nome ia a mais uma linha e passava até 6 px do cartão. No Faro a letra diminui; na Tabelinha a foto cede. */
+@media(max-width:760px) and (max-height:620px){.vaga-f b:has(.nome-band){font-size:min(13.5px,3.5cqh);line-height:.92}.vaga-f b{line-height:.94}.vaga-f small{line-height:1}.jog:has(.nome-band) .retrato.retrato{--lado:min(34px,7.4cqh)}}
+/* Faro de Empresário, no fim, em janela estreita no computador: nome de três palavras (Antônio Carlos Zago) descia 7 px da linha, com ou sem bandeira. */
+@media(min-width:761px) and (max-width:1100px){.linha-e .quem-e b{font-size:min(16px,3.4cqh);line-height:.95}.linha-e .quem-e small{line-height:1.05}}

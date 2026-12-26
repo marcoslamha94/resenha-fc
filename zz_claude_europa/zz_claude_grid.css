@@ -1,0 +1,29 @@
+/* Grid Brasil, versão "misturado". Vem do zz_claude_versoes_grid.css de zz_claude_melhorias\grid-brasil, só com o que a versão A usa. Nada aqui vale fora deste jogo (.gb). */
+.gb-provas,.gb-provas *{box-sizing:border-box}
+/* Cabeças da grade: time, país, taça e prêmio têm a mesma placa bege. O amarelo é só da linha e da coluna da casa escolhida. */
+.gb .grid strong.gb-cab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 4px;text-align:center;min-width:0;color:var(--preto);background:var(--creme);box-shadow:var(--sombra)}
+.gb .grid strong.gb-cab.gb-mira{background:var(--gema-clara)}.gb .grid strong.gb-cab .badge-img{transform:none}
+.gb-cab b{font:400 20px/1 var(--pintada);text-wrap:balance}.gb-cab small{font:500 13px/1.1 var(--miuda);color:#243c44;text-wrap:balance}
+.gb-simb{display:grid;place-items:center;height:40px}.gb-simb svg{width:40px;height:40px}.gb-simb .badge-img{width:auto;height:38px;max-width:54px;object-fit:contain;margin:0}.gb-simb .bandeira{height:30px}
+/* O escudo fica dentro da altura dele e não encosta no nome. */
+.gb .grid strong.gb-cab .club-badge{--crest:37px;display:grid;place-items:center;flex:none;height:40px;margin:0;padding:0;gap:0}.gb-cab .club-badge>span{display:none}.gb-cab .badge-img.base-clara{background:none;padding:0;border-radius:0}
+.gb .grid strong.gb-cab .club-badge .badge-img,.gb .grid strong.gb-cab .club-badge img{width:auto;height:36px;max-width:48px;object-fit:contain}.gb-cab .club-badge+b{margin-top:3px}
+.gb .match .grid{grid-template-columns:minmax(104px,.66fr) repeat(3,minmax(0,1fr))}
+.gb .palpite-topo{grid-template-columns:minmax(0,1fr) minmax(320px,480px)!important;flex:0 1 1060px!important}.gb .palpite-titulo{display:block;font-size:25px;line-height:1.08;text-wrap:balance}.gb .palpite-titulo .chances{display:block;margin-top:3px}
+.gb .grid .slot.good b{color:var(--preto);font:400 19px/1.05 var(--pintada)}
+/* Fim: a grade e a prova de cada casa. */
+.gb.fim .panel.match{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}.gb.fim .cena{container-type:inline-size;overflow:visible}.gb.fim #palco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:0 10px;max-width:1320px;margin:0 auto}
+.gb.fim .chao-do-jogo{position:sticky;top:0;justify-content:flex-start}.gb.fim .grid{flex:none;grid-template-rows:auto repeat(3,122px)}.gb.fim .slot .retrato{--lado:58px}
+.gb-provas{padding:18px 22px 24px 6px}.gb-provas h2{margin:0 0 10px;font:400 28px/1 var(--pintada)}
+.gb-prova{margin:0 0 9px;padding:8px 12px 9px;background:var(--cal);box-shadow:var(--sombra);border-left:8px solid var(--ferro)}.gb-prova.minha{border-color:var(--gema)}
+.gb-prova button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}.gb-prova button .retrato{--lado:42px;flex:none}.gb-prova button span{min-width:0}.gb-prova em{display:block;font:500 13px/1.2 var(--miuda);color:var(--cinza)}.gb-prova b{font:400 21px/1.05 var(--pintada)}
+.match .cena .gb-prova p{margin:5px 0 2px;font-size:15px;line-height:1.3}.gb-prova small{display:block;font-size:13.5px;line-height:1.3;color:var(--cinza)}
+.gb-regras p{margin:6px 0;font-size:14px}
+@media(max-width:1180px){.gb.fim #palco{grid-template-columns:minmax(0,1fr)}.gb.fim .chao-do-jogo{position:static}.gb-provas{padding:6px 22px 24px}}
+@media(max-width:760px){
+ .gb .match .grid{grid-template-columns:78px repeat(3,minmax(0,1fr));gap:6px}.gb .grid strong.gb-cab{padding:3px 1px;gap:2px}.gb-cab b{font-size:15px;overflow-wrap:break-word;max-width:100%}.gb-cab small{font-size:10.5px;line-height:1.02;letter-spacing:-.01em}
+ .gb .grid strong.gb-cab .club-badge{--crest:26px;height:28px}.gb-simb{height:28px}.gb-simb svg{width:28px;height:28px}.gb-simb .badge-img{height:26px;max-width:36px}.gb-simb .bandeira{height:21px}
+ .gb .grid strong.gb-cab .club-badge .badge-img,.gb .grid strong.gb-cab .club-badge img{height:25px;max-width:34px}.gb-cab .club-badge+b{margin-top:1px}
+ .gb .palpite-topo{grid-template-columns:minmax(0,1fr)!important}.gb .palpite-titulo{font-size:18px;min-height:39px}.gb .palpite-titulo .chances{display:inline;margin:0 0 0 8px;font-size:13px}
+ .gb .match .grid .slot.good b{font-size:15px;line-height:1}.gb.fim .grid{grid-template-rows:auto repeat(3,92px)}.gb.fim .slot .retrato{--lado:44px}.gb-provas{padding:4px 10px 20px}
+}

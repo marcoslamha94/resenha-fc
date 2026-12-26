@@ -1,0 +1,135 @@
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards .tile:nth-child(n){grid-column:span 1;display:flex}
+.cards .tile .visual{height:clamp(130px,11.5vw,158px)}
+.cards .tile canvas{height:94%;width:auto}
+.t5{--bgc:#ffaf7c}.t6{--bgc:#91d9f8}.t7{--bgc:#aea4fa}
+.newgame{position:absolute;top:10px;left:10px;border-radius:5px;font-size:12px;background:#102e29;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;z-index:1}
+.track i{width:21px}
+.new-match .meta{margin:12px 0;padding-bottom:12px}
+.new-match .rule{margin:0 0 14px}
+.new-match .target{padding:12px 18px;margin-bottom:14px;background:#e4f7e8;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:750;color:#195f45}
+.target .club-badge{--crest:42px;font:700 26px/1.1 BC;gap:12px}
+.outsiders,.connect-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.footballer,.connect{min-width:0;min-height:106px;border:1px solid #cbded5;box-shadow:0 2px 0 #cbded5;background:#f1f7f3;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;gap:6px;line-height:1.2;text-align:center;overflow-wrap:anywhere;font-weight:700}
+.footballer svg{color:#177857}
+.footballer b,.connect{font-size:17px}
+.footballer small,.joined small{font-size:13px}
+.footballer.right,.verdict.hit{background:#d9f8dd;color:#065337;border-color:#68c282}
+.footballer.miss{background:#ffebe3;border-color:#da8266;color:#852e1c}
+.footballer.miss svg{color:#ae4325}
+.round+.round{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.verdict{margin-top:15px;padding:12px 14px;background:#fff1da;border-radius:10px;line-height:1.8}
+.verdict .club-badge{--crest:22px;gap:4px}
+.lives{font-size:15px;margin:3px 0 10px}
+.teams-hint{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 14px;font-size:14px}
+.connect-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.connect{min-height:73px;font-size:16px;hyphens:auto}
+@media(hover:hover){.footballer:hover,.connect:hover{border-color:var(--grass);transform:translateY(-2px)}}
+.connect[aria-pressed=true]{color:white;background:#09523f;border-color:#043f31;box-shadow:0 2px 0 #032c23,inset 0 0 0 2px #8debb3}
+.joined{padding:10px 8px;border-radius:12px;text-align:center;margin-bottom:9px;font-size:15px;line-height:1.5}
+.joined .club-badge{--crest:27px;font-size:17px;font-weight:800}
+.joined button:hover{text-decoration:underline}
+.color0{background:#daefcf}.color1{background:#ffebaa}.color2{background:#e7ddff}.color3{background:#d9f2ff}
+.group-actions{margin-top:20px}.group-actions .text{margin-left:auto}
+.partner{background:#f4f7f4;display:flex;gap:13px;align-items:center;border:1px dashed #c1d2ca;color:#577169;border-radius:12px;padding:12px 15px;margin:9px 0}
+.partner.open{background:#edf9ed;border:1px solid #abdbbb;color:#102e29}
+.num{width:31px;height:31px;flex-shrink:0;border-radius:50%;font-weight:800;display:grid;place-items:center;background:#dbe7de;font-size:15px}
+.open .num{background:#076748;color:#fff}
+.proof{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:14px;flex-wrap:wrap}
+.proof .club-badge{--crest:23px}
+.game-7 .target{text-align:center}.game-7 .target small{font-size:14px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .tile .visual{height:144px}.track i{width:17px}}
+@media(max-width:730px){
+ .track i{width:14px}.cards .tile .visual{height:118px}.newgame{font-size:11px;left:6px;top:6px;padding:2px 5px}
+ .new-match .meta{font-size:13px;gap:6px}.connect-grid{gap:6px}.connect{min-height:64px;font-size:14px;padding:6px 2px;border-radius:9px}
+ .group-actions{gap:8px}.group-actions button{font-size:14px;padding-inline:9px}.group-actions .text{padding-inline:0}
+ .partner{flex-wrap:wrap;gap:9px;padding:10px}.proof{width:100%;margin-left:40px;gap:7px 14px}
+ .new-match .target{padding:10px;gap:10px}.target .club-badge{font-size:22px;--crest:35px}
+ .footballer b{font-size:16px}.new-match .footgame{gap:6px}.game-7 h1{font-size:clamp(26px,7.6vw,36px)}
+}
+@media(max-width:500px){.cards .tile .visual{height:112px}.cards .tile canvas{height:84%;margin-top:8px}.cards .caption h3{font-size:23px}.track{gap:3px}.track i{width:12px}}
+@media(max-width:365px){
+ .cards{grid-template-columns:1fr}.cards .tile:nth-child(n){display:grid;grid-template-columns:35% 65%}.cards .tile .visual{height:100%}.cards .tile canvas{height:auto;width:100%}
+ .connect-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.track i{width:10px}
+}
+/* Nomes longos quebram com hífen, nunca no meio da sílaba. */
+.slot b,.footballer b{hyphens:auto;overflow-wrap:break-word;max-width:100%}
+@media(max-width:500px){.grid .slot b,.pitch .slot b{font-size:13px;letter-spacing:-.01em}}
+/* Quem Jogou Comigo?: um companheiro por rodada, em figurinhas sobre o campo */
+.tabelinha{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:14px 18px 26px;color:#fff;background:repeating-linear-gradient(90deg,#208058 0 62px,#1c7450 62px 124px)}
+.tabelinha:before,.tabelinha:after{content:"";position:absolute;z-index:-1;left:50%;border:0 solid #ffffff4d}
+.tabelinha:before{top:0;bottom:0;border-left-width:2px;margin-left:-1px}
+.tabelinha:after{top:calc(50% + 18px);width:152px;height:152px;border-width:2px;border-radius:50%;transform:translate(-50%,-50%)}
+.tabelinha-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:750;line-height:1.2}
+.marcas{display:flex;gap:6px}
+.marcas i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #ffffff80;font:750 13px/1 DM,Arial,sans-serif;background:#135c40}
+.marcas .agora{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px #caff6540}
+.marcas .errou{background:#fff;border-color:#fff;color:#b03a1c}.marcas .errou:before{content:"✕"}
+.marcas .passou{background:#ffffffb3;border-color:transparent;color:#135c40}.marcas .passou:before{content:"–"}
+.dupla{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;justify-items:center;margin-top:20px}
+.figurinha{width:min(100%,204px);padding:9px 9px 13px;border-radius:14px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 3px 0 #0b3f2c,0 14px 26px #06281d59;rotate:-2deg}
+.figurinha.misterio{rotate:2deg;background:#0a3b31;color:#fff}
+.figurinha .retrato,.vulto{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px}
+.vulto{display:grid;place-items:center;font:italic 800 clamp(76px,15vw,122px)/1 BC;color:var(--lime);text-shadow:0 4px 0 #04211a;background:#0f5241 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23072e26'%3E%3Ccircle cx='24' cy='19' r='10.5'/%3E%3Cpath d='M4 48c0-12 9-17 20-17s20 5 20 17z'/%3E%3C/svg%3E") center/100% no-repeat}
+.figurinha small{display:block;margin-top:9px;font-size:13px;font-weight:600;color:#53675e}.misterio small{color:#b9dccd}
+.figurinha b{display:block;font:700 25px/1.08 BC;letter-spacing:-.2px;overflow-wrap:break-word;hyphens:auto}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.palpite-topo #feedback:has(>.so-leitor){margin:0}
+.bola{position:relative;z-index:1;width:38px;height:38px;filter:drop-shadow(0 5px 4px #06281d66)}
+.com-quem{margin:22px 0 4px}.panel .com-quem{font-size:17px}
+.passadas{list-style:none;margin:0;padding:0}
+.passadas li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.passadas .retrato{--lado:44px}.passadas small{display:block;font-size:13px;color:#5b7068}
+.chute{flex:none;max-width:48%;text-align:right;font-size:14px;line-height:1.35;color:#5b7068}.chute b{color:#a5381b}
+.revelado{display:grid;grid-template-columns:minmax(0,204px) minmax(0,1fr);align-items:center;gap:30px;padding:24px 26px 28px}
+.revelado:before{left:auto;right:0;top:50%;bottom:auto;width:74px;height:170px;border-width:2px 0 2px 2px;margin:0;transform:translateY(-50%)}
+.revelado:after{left:auto;right:-60px;top:50%;width:200px;height:260px;border-radius:0;transform:translateY(-50%)}.revelado:before,.revelado:after{border-color:#ffffff24}
+.quem small{font-size:14px;font-weight:650;color:#d3f0e2}.quem h2{font-size:clamp(33px,6vw,46px);line-height:1.04;margin:2px 0 8px}
+.panel .quem p,.panel .quem p:last-child{margin:0 0 6px;color:#e6f6ee}
+.craque{position:relative;overflow:hidden}
+.ganhou .craque{box-shadow:0 0 0 4px var(--lime),0 14px 26px #06281d59}
+.ganhou .craque:after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffffd9 50%,transparent 58%);transform:translateX(70%);animation:brilho .56s .3s ease-in-out backwards}
+@keyframes brilho{from{transform:translateX(-70%)}}
+.revelado~.partner>.pessoa{flex:0 1 auto}
+@media(max-width:730px){
+ .tabelinha{padding:12px 11px 20px;border-radius:15px}.tabelinha-topo{font-size:14px}
+ .dupla{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);margin-top:15px}.bola{width:32px;height:32px}
+ .tabelinha:after{width:112px;height:112px}.figurinha{padding:7px 7px 10px}.figurinha b{font-size:21px}.figurinha small{margin-top:7px;font-size:12px}
+ .revelado{grid-template-columns:minmax(0,138px) minmax(0,1fr);gap:16px;padding:17px 14px 20px}.revelado:before,.revelado:after{display:none}
+ .quem h2{font-size:31px}.panel .quem p{font-size:14px}
+}
+/* O Infiltrado: foto do time no estádio, com a torcida nas cores do clube */
+.estadio{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(#2b9155 0 28px,#268550 28px 56px)}
+.telao{position:relative;z-index:1;display:flex;align-items:center;gap:13px;padding:11px 16px;background:#10243a;color:#fff;border-bottom:4px solid #caff65}
+.telao .club-badge{--crest:44px;flex:none}.telao h2{flex:1;min-width:0;font:italic 800 28px/1.05 BC;letter-spacing:0;text-wrap:balance}.telao em{color:var(--lime);font-style:inherit}.telao h2 span{color:#b8cbd8}
+.marcas .acertou{background:var(--lime);border-color:var(--lime);color:#10243a}.marcas .acertou:before{content:"✓"}.telao .marcas i{background:#203a55}.telao .marcas .errou{background:#fff}.telao .marcas .agora,.telao .marcas .acertou{background:var(--lime)}
+.torcida{position:absolute;z-index:-1;left:0;right:0;top:66px;height:176px;background-size:760px 224px;background-position:50% 0;image-rendering:pixelated;border-bottom:12px solid #f7f7f2;box-shadow:0 4px 0 #10243a,0 12px 14px #0b3f2c66}
+.estadio .outsiders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px;padding:26px 10px 20px}
+.estadio .footballer{min-height:0;justify-content:flex-start;gap:0;padding:6px 2px;border:0;border-radius:10px;box-shadow:none;background:none;overflow:visible;color:#fff}
+.boneco{--p:3px;position:relative;display:block;width:calc(36*var(--p));height:calc(74*var(--p))}
+.boneco:after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-3px;height:12px;border-radius:50%;background:#0b3f2c80}
+.corpo{position:absolute;left:0;right:0;bottom:0;height:calc(40*var(--p));background-size:200% 100%;background-position:0 0;image-rendering:pixelated}
+.corpo .club-badge{position:absolute;left:58%;top:16%;--crest:calc(7*var(--p));display:block}.corpo .badge-img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.cabeca{position:absolute;left:50%;top:0;width:calc(29*var(--p));height:calc(36*var(--p));margin-left:calc(-14.5*var(--p));overflow:hidden;border:3px solid #fff;border-radius:50%/47% 47% 53% 53%;background:#dbe6de;box-shadow:0 3px 0 #10243a59;transform-origin:50% 92%}
+.estadio .cabeca .retrato{--lado:calc(36*var(--p));position:absolute;top:-3px;left:50%;margin-left:calc(var(--lado)/-2);border-radius:0}
+.estadio .cabeca .retrato:not(.tem){--lado:calc(31*var(--p));top:4px}
+.estadio .footballer b{position:relative;z-index:1;margin-top:7px;padding:4px 10px 5px;background:#10243a;color:#fff;font:italic 800 20px/1.05 BC;letter-spacing:.01em;border-radius:3px;text-wrap:balance;hyphens:manual}
+.estadio .footballer small{margin-top:5px;font-size:13px;font-weight:700;color:#fff}
+.estadio .footballer.right b{background:#d5202b}.estadio .footballer.miss b{background:#fff;color:#10243a}
+.cartao{position:absolute;right:-2px;top:26%;width:calc(9*var(--p));height:calc(13*var(--p));background:#e3202c;border:3px solid #10243a;box-shadow:inset 3px 3px 0 #ff6a63;rotate:12deg}
+@media(hover:hover){.estadio .footballer:hover{transform:none;border:0}.estadio .footballer:not(.right):not(.miss):hover .boneco{transform:translateY(-7px)}.estadio .footballer:hover b{background:#08774e}.estadio .footballer.right:hover b{background:#b51822}.estadio .footballer.miss:hover b{background:#fff}}
+.boneco{transition:transform .22s var(--mola,ease-out)}
+.round .verdict{margin-top:12px}
+@media(max-width:730px){
+ .telao{gap:10px;padding:10px 12px}.telao .club-badge{--crest:36px}.telao h2{font-size:22px}.telao .marcas{gap:4px}.telao .marcas i{width:19px;height:19px;font-size:11px}
+ .estadio .outsiders{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 4px;padding:20px 8px 16px}
+ .boneco{--p:2px;height:calc(77*var(--p))}.cabeca{width:calc(33*var(--p));height:calc(41*var(--p));margin-left:calc(-16.5*var(--p))}.estadio .cabeca .retrato{--lado:calc(41*var(--p))}.estadio .cabeca .retrato:not(.tem){--lado:calc(36*var(--p))}
+ .torcida{top:58px;height:122px;background-size:570px 168px}.estadio .footballer b{font-size:18px;margin-top:5px}.estadio .footballer small{font-size:12px;margin-top:3px}
+}
+/* Virada do dia e falha ao carregar */
+.novo-dia{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#10243a;color:#fff;font-size:15px}
+.novo-dia b{color:var(--lime)}.novo-dia span{flex:1 1 220px}
+.falha .primary{padding-inline:22px}
+.conta{margin:0 0 10px;font-size:14px;color:#53655f}.summary .detalhe{margin:-8px 0 12px;color:#195f45}
+.palpite-titulo .chances{display:inline;font:650 14px/1.4 DM,Arial,sans-serif;color:#53655f}
+.so-treino{margin:0;font-size:15px;color:#53655f}.progress[hidden],.switch[hidden]{display:none}
+.draw{flex-wrap:nowrap}.draw .light{flex:none}
