@@ -1,0 +1,2 @@
+/* Cor do time em detalhe: uma faixa fina embaixo do cabeçalho. */
+header{background-image:linear-gradient(90deg,#7a1f3a 0.00% 33.33%,#ffffff 33.33% 66.67%,#0b7a4b 66.67% 100.00%);background-size:100% 6px;background-repeat:no-repeat;background-position:0 100%}

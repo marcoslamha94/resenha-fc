@@ -1,0 +1,82 @@
+/* A cara do site: cores, letras e placas. O tamanho das telas fica em zz_claude_janela.css.
+   Cores, letras e tamanhos saem todos da lista abaixo. */
+@font-face{font-family:Londrina;font-weight:400;font-display:swap;src:url(zz_claude_londrina-400.woff2) format("woff2")}
+@font-face{font-family:Londrina;font-weight:900;font-display:swap;src:url(zz_claude_londrina-900.woff2) format("woff2")}
+@font-face{font-family:Signika;font-weight:500;font-display:swap;src:url(zz_claude_signika-500.woff2) format("woff2")}
+@font-face{font-family:Signika;font-weight:600 900;font-display:swap;src:url(zz_claude_signika-700.woff2) format("woff2")}
+:root{
+ --parede:#8ec9d9;--grena:#571527;--grena-escuro:#430e1d;--rosado:#f2d3da;--gema:#ffc31f;--gema-clara:#ffe08a;--cal:#fbfaf3;--creme:#ece7da;--preto:#1c1416;--cinza:#5d5355;--verm:#c92a17;--azul:#1f4e9e;--ferro:#66635c;--concreto:#c3beb1;--concreto2:#a9a397;--grama:#347c40;--grama2:#2d6f38;
+ --setor0:#ffc31f;--setor1:#6fb6ec;--setor2:#ff944d;--setor3:#93d06f;
+ --pintada:Londrina,"Arial Narrow",Arial,sans-serif;--miuda:Signika,Arial,sans-serif;
+ --l1:15px;--l2:17px;--l3:20px;--l4:25px;--l5:32px;--l6:46px;--l7:66px;
+ --sombra:3px 4px 0 #0005;--pregos:radial-gradient(circle at 4px 3px,#6d6a62 0 2.6px,transparent 3.1px),radial-gradient(circle at calc(100% - 4px) 3px,#6d6a62 0 2.6px,transparent 3.1px);
+ --ink:var(--preto);--grass:var(--azul);--soft:#f1ecdf;--line:#d5cebd;--bg:var(--parede);--lime:var(--gema)
+}
+body{background:var(--parede);color:var(--preto);font:500 var(--l2)/1.42 var(--miuda)}
+a{color:var(--azul)}h1,h2,h3{letter-spacing:0;font-style:normal}
+h1,.panel h1{font:900 var(--l7)/.86 var(--pintada)}h2,#modal .between h2{font:900 var(--l5)/1 var(--pintada)}h3,.panel h3,dialog h3{font:400 var(--l4)/1.05 var(--pintada)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #0b3fbf;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+/* placa: chapa pendurada em dois pregos */
+.placa{position:relative;display:inline-grid;place-items:center;min-width:38px;height:46px;padding:6px 8px 0;background:var(--cal);color:var(--preto);box-shadow:var(--sombra);font:900 30px/1 var(--pintada);transform-origin:50% 4px}
+.placa:before{content:"";position:absolute;top:2px;left:2px;right:2px;height:7px;background:var(--pregos)}
+.placa.gema{background:var(--gema)}.placa.vazia{background:none;box-shadow:none;border:2px dashed #d99aa9}.placa.vazia:before{filter:brightness(2.1)}
+/* muro */
+header{background:none;border:0}.nav{height:auto;gap:26px;align-items:flex-end;padding:18px 0 14px;max-width:1160px}
+.brand{font:900 54px/.86 var(--pintada);letter-spacing:0;text-transform:none;color:var(--gema);-webkit-text-stroke:6px var(--grena);paint-order:stroke fill;text-shadow:3px 4px 0 var(--grena);min-height:48px;display:inline-flex;align-items:center}
+nav{align-self:auto;gap:24px}nav a,nav a.active,nav a:hover{height:auto;min-height:44px;color:var(--grena);font:400 var(--l4)/1 var(--pintada)}nav a:hover,nav a.active{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}nav a.active:after{display:none}
+main{min-height:0;padding:0 0 26px}footer{border:0;max-width:1160px;padding:14px 0 26px;font-size:var(--l1);color:var(--preto);display:flex;justify-content:flex-end;gap:22px}
+.text,footer .text{color:var(--azul);font-weight:700}footer .text{color:var(--grena);min-height:44px}.help{width:44px;height:44px;flex:none}
+.primary,.light,.play{border-radius:0;min-height:48px;font:900 var(--l4)/1 var(--pintada);padding:6px 18px 2px;box-shadow:var(--sombra)}
+.primary,.primary:hover{background:var(--gema);color:var(--preto)}.primary:hover{background:#ffd85e}.primary:disabled{background:#8a5963;color:#fff;opacity:1;box-shadow:none}
+.light,.light:hover{background:var(--cal);border:0;color:var(--preto)}.light:hover{background:var(--gema-clara)}.light:disabled{opacity:.55}
+button.primary:active:not(:disabled),button.light:active:not(:disabled){scale:1;transform:translate(2px,3px);box-shadow:1px 1px 0 #0005}
+input,select,textarea,.club-select{border:0;border-radius:0;background-color:var(--cal);box-shadow:inset 0 0 0 2px #b9b09c;color:var(--preto)}
+.help{border:0;border-radius:0;background:none}
+/* Partida */
+[data-tela=jogo] header,[data-tela=jogo] footer{display:none}[data-tela=jogo] main{width:100%;padding:0}
+.palpite-titulo .club-badge{color:#fff}.palpite-titulo i{font-style:normal}
+.palpite-linha input::placeholder{color:#6a6062}
+.match .lista-palpite p{color:var(--preto);font-size:var(--l1);margin:12px 0}
+.riscados li{text-decoration:line-through;text-decoration-color:var(--gema);text-decoration-thickness:2px}
+/* fim de jogo */
+.summary{background:none;padding:0;margin:14px 0 0;border:0;border-radius:0;color:#fff}
+/* peças comuns: casa vira placa */
+.slot,.board .slot,.grid .slot,.clues>div{position:relative;background:var(--cal);border:0;border-radius:0;box-shadow:var(--sombra);transform-origin:50% 4px;padding-top:14px;color:var(--preto)}
+.slot:before,.clues>div:before{content:"";position:absolute;top:3px;left:3px;right:3px;height:7px;background:var(--pregos)}
+.slot:hover,.slot:not(.good):not(.alt):hover{background:#fff1c4}.slot.good,.clues .revealed{background:var(--gema);color:var(--preto);border:0}.slot.alt{background:var(--ferro);color:#fff}.slot.alt small,.slot.alt .club-badge,.slot.alt small .club-badge{color:#fff}
+.slot b,.board .slot b,.grid .slot b,.pitch .slot b{font:400 19px/1.05 var(--pintada);letter-spacing:0;text-wrap:balance;hyphens:manual;overflow-wrap:normal}.slot small,.board .slot small,.row small,.draw small{color:var(--cinza)}.slot.good small{color:#4a3a10}
+.grid .slot:not(.good):not(.alt) b,.board .slot:not(.good) b{color:var(--azul);font:900 30px/1 var(--pintada)}
+.slot.escolhida,.pitch .slot.escolhida{background:#fff;box-shadow:inset 0 0 0 4px var(--verm),var(--sombra)}
+.retrato{border-radius:0}
+.grid{gap:12px}.board{gap:14px}.grid strong{border-radius:0;font:400 19px/1.05 var(--pintada)}.grid strong .club-badge{font:inherit;color:var(--preto)}.grid strong.mira{background:var(--gema-clara)}.board .club-badge{font:400 19px/1.05 var(--pintada)}
+.match .cena p{color:var(--preto)}.match .cena .quem p,.match .cena .quem small{color:#fff}.estadio{background:repeating-linear-gradient(var(--grama) 0 28px,var(--grama2) 28px 56px)}
+.clues>div{justify-content:center}.ordem{font-size:var(--l1);color:var(--cinza);font-weight:500}.clues .revealed .ordem{color:#4a3a10}
+.past{font-size:var(--l1)}.cena .row{color:var(--preto);border-color:#0002}
+.partner,.partner.open{background:var(--cal);border:0;border-radius:0;box-shadow:var(--sombra);color:var(--preto)}.num,.open .num{border-radius:0;background:var(--gema);color:var(--preto);font:900 21px/1 var(--pintada)}
+.figurinha,.figurinha .retrato,.vulto{border-radius:0}.figurinha b,.quem h2{font-family:var(--pintada);font-weight:400;font-style:normal}.figurinha{box-shadow:var(--sombra)}.figurinha.misterio{background:var(--grena)}.vulto{background-color:var(--grena-escuro);font-family:var(--pintada);font-style:normal;text-shadow:none}.marcas .agora{box-shadow:none}.passadas .chute b{color:var(--verm)}.passadas li{border-color:#0002}
+.estadio,.telao,.estadio .footballer,.estadio .footballer b{border-radius:0}.telao{background:var(--grena);border-color:var(--gema)}.telao h2,.estadio .footballer b{font-family:var(--pintada);font-style:normal;font-weight:400}.telao h2 span{color:var(--rosado)}.telao .marcas i{background:var(--grena-escuro)}.estadio .footballer b{background:var(--grena)}.estadio .footballer:not(.right):not(.miss):hover b{background:var(--azul)}.verdict,.verdict.hit{border-radius:0;background:var(--cal);color:var(--preto);border:0;box-shadow:var(--sombra)}
+/* Escalação: o campo, com uma placa por vaga */
+.pitch.campo{flex:1;display:flex;flex-direction:row-reverse;padding:26px 34px;border-radius:0;min-height:0;gap:4px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 520' preserveAspectRatio='none' fill='none' stroke='%23fff' stroke-opacity='.82' stroke-width='3.4'%3E%3Cpath d='M3 5 896 2 898 517 2 515ZM450 4 452 516M3 120 138 122 137 398 2 400M897 121 763 120 764 399 898 397M3 196 52 197 51 325 3 324M897 196 848 195 849 326 897 324'/%3E%3Cellipse cx='451' cy='260' rx='78' ry='80'/%3E%3C/svg%3E") center/calc(100% - 44px) calc(100% - 36px) no-repeat,repeating-linear-gradient(90deg,var(--grama) 0 90px,var(--grama2) 90px 180px)}
+.pitch.campo:before,.pitch.campo:after{display:none}
+.pitch.campo .slot:not(.good):not(.alt) b:not(:empty){font:700 14px/1.25 var(--miuda);color:var(--preto)}.pitch.campo .slot:not(.com-dica):not(.good):not(.alt) b{display:none}
+/* Conexões */
+.connect>span{flex:0 1 auto}.connect:hover{transform:none;background:#fff1c4}.connect[aria-pressed=true]{background:var(--grena);color:#fff;translate:0 -10px;box-shadow:3px 14px 0 #0004}.connect[aria-pressed=true] .retrato{box-shadow:none}
+.color0{background:var(--setor0)}.color1{background:var(--setor1)}.color2{background:var(--setor2)}.color3{background:var(--setor3)}
+.teams-hint{background:var(--grena-escuro);border-radius:0;align-items:flex-start;color:#fff;margin:12px 0 0}.teams-hint .tema{font-size:var(--l1);text-align:left;justify-content:flex-start}.teams-hint .club-badge{color:#fff}
+/* Resto do site */
+.panel:not(.match){max-width:1000px;border:0;border-radius:0;background:var(--cal);box-shadow:0 6px 0 #0003;padding:0 34px 30px}.panel:not(.match)>h1{margin:0 -34px 20px;padding:18px 34px 14px;background:var(--grena);color:var(--gema);font-size:52px}
+.panel p,dialog p{color:var(--cinza)}.stats>div{background:var(--creme);border:0;border-radius:0}.stats strong{font:900 50px/1 var(--pintada);color:var(--grena)}
+.row span,.text{color:var(--azul)}.hoje .row span{font:400 20px/1 var(--pintada)}
+dialog{border:0;border-radius:0;background:var(--cal);padding:0 26px 24px;box-shadow:0 12px 0 #0004}dialog::backdrop{background:#2a0a14c9}#modal>.between:first-child{margin:0 -26px 16px;padding:12px 18px 10px 26px;background:var(--grena);color:var(--gema)}#modal>.between:first-child .help{color:#fff}#modal .between h2{line-height:1.05}#modal h2 .club-badge{color:inherit}
+.ficha-topo .retrato,.retrato-inteiro img{border-radius:0}.team-option[aria-pressed=true]{background:var(--gema-clara);color:var(--preto)}.realce{border-radius:0}
+#toast{border-radius:0;background:var(--grena);box-shadow:var(--sombra)}.balao{border-radius:0;background:var(--grena)}
+.panel.falha{padding-top:26px}.esq{border-radius:0;background:#0002}
+@media(max-width:760px){
+ body{font-size:16px}.nav{display:flex;flex-wrap:nowrap;justify-content:space-between;padding:12px 0 10px;align-items:center;gap:10px}.brand{font-size:34px;-webkit-text-stroke-width:4px;text-shadow:2px 3px 0 var(--grena);min-height:44px}nav{gap:15px;width:auto}nav a,nav a.active,nav a:hover{font-size:19px;height:auto}
+ .slot b,.board .slot b,.grid .slot b,.pitch .slot b{font-size:16px}.grid,.board{gap:8px 7px}.grid strong,.grid strong .club-badge,.board .club-badge{font-size:15px}
+ .pitch.campo .slot:not(.good):not(.alt) b:not(:empty){font-size:12px}
+ .connect[aria-pressed=true]{translate:0 -6px;box-shadow:3px 9px 0 #0004}
+ .panel:not(.match){padding:0 16px 22px}.panel:not(.match)>h1{margin:0 -16px 16px;padding:14px 16px 10px;font-size:40px}dialog{padding:0 16px 18px}#modal>.between:first-child{margin:0 -16px 12px;padding:10px 10px 8px 16px}
+}
+@media(max-width:365px){.brand{font-size:29px}nav{gap:11px}nav a,nav a.active,nav a:hover{font-size:17px}}

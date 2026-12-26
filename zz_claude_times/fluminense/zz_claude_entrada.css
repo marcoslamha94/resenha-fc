@@ -1,0 +1,68 @@
+/* A entrada: cartões grandes, em grupos, e a página rola. Cores e letras saem da lista do zz_claude_placar.css. */
+body[data-tela=inicio]{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+[data-tela=inicio] main{flex:1;display:flex;flex-direction:column;width:min(1440px,92%);padding:0}
+[data-tela=inicio] .nav{width:min(1440px,92%);max-width:none}[data-tela=inicio] footer{width:min(1440px,92%);max-width:none;padding:0 0 22px}
+.inicio{flex:1;display:flex;flex-direction:column;width:100%}
+.topo-placar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 26px;margin:6px 0 18px}
+.topo-placar h1{font:400 var(--l5)/1 var(--pintada);color:var(--grena)}
+.topo-placar .switch{background:none;padding:0;gap:0;box-shadow:var(--sombra)}.topo-placar .switch[hidden]{display:none}.switch button[aria-pressed=true]:before{display:none}
+.topo-placar .switch button,.topo-placar .switch button[aria-pressed=true]{min-height:44px;padding:3px 18px 0;border-radius:0;box-shadow:none;background:var(--cal);color:var(--grena);font:400 21px/1 var(--pintada)}
+.topo-placar .switch button[aria-pressed=true]{background:var(--grena);color:#fff}
+.topo-placar .progress{margin:0;gap:9px;color:var(--preto);font:400 23px/1 var(--pintada)}.topo-placar .progress .placa{height:40px;font-size:27px}
+.topo-placar .so-treino{margin:0;color:var(--preto);font-size:var(--l1)}
+.inicio .base{justify-content:flex-start;margin:0 0 14px;color:var(--preto);font-weight:500;font-size:var(--l1)}.inicio .base select{font-size:var(--l1);background-color:var(--cal);min-height:44px}
+
+/* Índice dos grupos, com quantos já foram hoje */
+.indice{display:flex;flex-wrap:wrap;gap:0;margin:0 0 30px;background:var(--grena);box-shadow:var(--sombra)}
+.indice button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:4px 14px 0;color:#fff;font:400 22px/1 var(--pintada);white-space:nowrap}.indice button b{font-weight:400;color:var(--gema)}.indice .curta{display:none}
+.indice button:focus-visible{outline-offset:-4px;outline-color:var(--gema)}
+@media(hover:hover){.indice button:hover{background:var(--grena-escuro)}}
+
+/* Partidas abertas */
+.pela-metade{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 30px}.pela-metade h2{font:400 24px/1 var(--pintada);color:var(--preto)}.pela-metade>div{display:flex;flex-wrap:wrap;gap:10px}
+.pela-metade a{--logo:38px;display:flex;align-items:center;gap:10px;min-height:50px;padding:4px 16px 4px 8px;background:var(--azul);color:#fff;font:400 21px/1 var(--pintada);text-decoration:none;box-shadow:var(--sombra)}.pela-metade a span{padding-top:3px}
+@media(hover:hover){.pela-metade a:hover{background:var(--grena)}}
+
+.cards.jogos{display:block}
+.setor{margin:0 0 40px}
+.setor-topo{display:flex;align-items:baseline;gap:16px;margin:0 0 14px}.setor-topo h2{font:400 38px/1 var(--pintada);color:var(--grena);outline-offset:6px;scroll-margin-top:14px}.setor-topo h2:focus:not(:focus-visible){outline:0}.setor-topo span{font:400 23px/1 var(--pintada);color:var(--preto)}
+.fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* Logo à esquerda; nome e chamada à direita, do tamanho de uma placa que se lê de longe. */
+.fila .tile:nth-child(n){--logo:104px;position:relative;display:grid;grid-template-columns:var(--logo) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-column:auto;column-gap:20px;align-items:center;justify-content:start;gap:0 20px;min-width:0;height:auto;min-height:142px;padding:20px 20px 14px;border-radius:0;overflow:visible;background:var(--cal);color:var(--preto);box-shadow:var(--sombra);text-align:left;text-decoration:none;transition:none}
+.fila .tile:nth-child(n):before{content:"";position:absolute;top:6px;left:6px;right:6px;height:7px;background:var(--pregos)}
+.fila .tile:nth-child(n) .logo{grid-area:1/1/5/2}
+.fila .tile:nth-child(n) h3{grid-area:2/2;margin:0;font:400 30px/1 var(--pintada);color:var(--grena);text-wrap:balance}
+.fila .tile:nth-child(n) small,.fila .tile:nth-child(n) .pontos{grid-area:3/2;margin-top:7px}
+.fila .tile:nth-child(n) small{display:block;max-width:none;font-size:17px;line-height:1.28;color:#4b4143;text-wrap:balance}.fila .tile:nth-child(n) small.aberto{justify-self:start;padding:5px 11px 4px;background:var(--azul);color:#fff;font-weight:700}
+.fila .tile:nth-child(n) .novo{position:absolute;top:0;right:0;margin:0;padding:4px 9px 1px;background:var(--verm);color:#fff;font:400 17px/1.15 var(--pintada)}
+.fila .tile:nth-child(n).foi{background:var(--gema)}
+.fila .tile:nth-child(n) .pontos{display:flex;align-items:center;gap:8px;min-width:0;font:400 23px/1 var(--pintada)}.fila .tile:nth-child(n) .pontos .placa{height:40px;min-width:35px;font-size:27px}
+/* Ganhou ou perdeu: nos jogos que não têm conta de pontos. As cores são as do carimbo do fim. */
+.fila .tile:nth-child(n) .pontos .placa.ganhou{background:#1c8a45;color:#fff}.fila .tile:nth-child(n) .pontos .placa.perdeu{background:#d92c1f;color:#fff}
+@media(hover:hover){.fila .tile:nth-child(n):hover{transform:none;background:var(--gema-clara);box-shadow:var(--sombra)}.fila .tile:nth-child(n).foi:hover{background:#ffd457}}
+.fila .tile:nth-child(n):active{transform:translate(2px,3px);box-shadow:1px 1px 0 #0005}
+/* O último cartão do grupo estica até o fim da fileira, para nenhuma ficar aberta. */
+@media(min-width:1041px){.fila .tile:nth-child(3n+2):last-child{grid-column:span 2}.fila .tile:nth-child(3n+1):last-child{grid-column:span 3}}
+@media(max-width:1040px){.fila .tile:nth-child(odd):last-child{grid-column:span 2}}
+@media(max-width:1240px){.fila .tile:nth-child(n){--logo:88px;column-gap:16px;padding-inline:16px;min-height:128px}.fila .tile:nth-child(n) h3{font-size:27px}.fila .tile:nth-child(n) small{font-size:16px}}
+/* São seis grupos: antes de quebrar a linha, o índice aperta e depois passa para os nomes curtos. */
+@media(max-width:1480px){.indice button{padding-inline:6px;font-size:20px;gap:7px}}
+@media(max-width:1200px){.indice .longa{display:none}.indice .curta{display:inline}}
+@media(max-width:767px){.indice button{flex:1 1 33%}}
+@media(max-width:1040px){.fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ [data-tela=inicio] main,[data-tela=inicio] .nav,[data-tela=inicio] footer{width:auto;margin:0;padding-left:12px;padding-right:12px}
+ .topo-placar{gap:8px 14px;margin:0 0 12px}.topo-placar h1{flex:1;font-size:23px;white-space:nowrap}.topo-placar .progress{font-size:18px;gap:6px}.topo-placar .progress .placa{height:34px;min-width:28px;font-size:22px}.topo-placar .switch{order:3}.topo-placar .switch button,.topo-placar .switch button[aria-pressed=true]{padding-inline:12px;font-size:19px}.topo-placar .longa{display:none}.topo-placar .so-treino{order:4;flex-basis:100%;font-size:14px;line-height:1.25}
+ .indice{margin-bottom:22px;padding:3px 0}.indice button{flex:1 1 33%;min-height:44px;font-size:19px;padding-inline:4px;gap:7px}
+ .pela-metade{margin-bottom:22px}.pela-metade h2{font-size:21px}.pela-metade a{font-size:18px;min-height:46px;--logo:32px;padding-right:12px}
+ .setor{margin-bottom:28px}.setor-topo{gap:12px;margin-bottom:11px}.setor-topo h2{font-size:30px}.setor-topo span{font-size:20px}
+ /* No celular, dois por fileira, com o logo em cima. */
+ .fila{gap:12px}.fila .tile:nth-child(n){--logo:min(27vw,112px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;justify-items:center;align-items:start;row-gap:0;min-height:0;padding:20px 9px 12px;text-align:center}
+ .fila .tile:nth-child(n) .logo{grid-area:1/1}.fila .tile:nth-child(n) h3{grid-area:2/1;margin-top:9px;font-size:24px}.fila .tile:nth-child(n) small,.fila .tile:nth-child(n) .pontos{grid-area:3/1;margin-top:5px}.fila .tile:nth-child(n) small{font-size:15px;line-height:1.25;text-wrap:balance}.fila .tile:nth-child(n) small.aberto{justify-self:center}.fila .tile:nth-child(n) .novo{font-size:15px;padding:4px 7px 0}
+ .fila .tile:nth-child(n) .pontos{font-size:20px}.fila .tile:nth-child(n) .pontos .placa{height:34px;min-width:29px;font-size:23px}
+}
+@media(max-width:345px){.fila{gap:9px}.fila .tile:nth-child(n){padding-inline:6px}.fila .tile:nth-child(n) h3{font-size:21px}.fila .tile:nth-child(n) small{font-size:14px}.indice button{font-size:17px}}
+/* Cerca-Lourenço não parte no hífen. */
+@media(max-width:374px){.fila .tile:nth-child(n).t32{padding-inline:4px}.fila .tile:nth-child(n).t32 h3{font-size:22px}}@media(max-width:345px){.fila .tile:nth-child(n).t32 h3{font-size:21px}}
+/* Nome comprido e chamada de três linhas: o cartão desce o texto, para o selo Novo não encostar no nome. */
+@media(min-width:761px) and (max-width:1320px){.fila .tile:nth-child(n):is(.t40,.t43):has(.novo){padding-top:32px}}

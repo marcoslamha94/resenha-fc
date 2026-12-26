@@ -1,0 +1,4 @@
+/* Grupo A do modo clube: O Infiltrado dentro da Peneira, e rótulos de critério nos bingos. */
+.inf-flu .cena #palco{display:flex;flex:1;min-height:0;padding:0}
+.inf-flu .cena #palco>.round{flex:1;min-height:0;display:flex;margin:0;padding:0;border:0}
+.inf-flu.fim .cena #palco{display:block}

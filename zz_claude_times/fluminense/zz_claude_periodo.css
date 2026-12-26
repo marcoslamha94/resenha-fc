@@ -1,0 +1,7 @@
+.periodo{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0 0;padding:12px 14px;background:#fffdf4;border:2px solid #10243a;border-radius:12px;color:#10243a}
+.periodo b{font-size:1.05rem}.periodo label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.periodo select{font:inherit;min-height:44px;padding:4px 8px;border:2px solid #10243a;border-radius:8px;background:#fff;color:#10243a}
+.periodo button{font:inherit;font-weight:700;min-height:44px;padding:6px 14px;border:2px solid #10243a;border-radius:8px;background:#fff;color:#10243a;cursor:pointer}
+.periodo button.aplica{background:#0b7a4b;color:#fff}
+.periodo p{flex-basis:100%;margin:0;font-size:.92rem}.periodo p.erro{color:#a3172e;font-weight:700}
+.periodo select:focus-visible,.periodo button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}

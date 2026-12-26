@@ -1,0 +1,13 @@
+/* Modo clube, grupo B: ajustes de tela para critério no lugar de escudo. Carregado pelo zz_claude_novos.js. */
+.hoje-na-mesa.com-nome{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;align-items:center}
+.chip-crit{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;white-space:nowrap}
+.novos.jogo8 .vez-do-palpite .alvo{flex:0 1 auto;min-width:0}
+@media(min-width:761px){.novos.jogo8:not(.fim) .vez-do-palpite .alvo b{font-size:24px;line-height:1.1}.novos.jogo8:not(.fim) .vez-do-palpite .legenda{flex:1 1 220px;min-width:200px;line-height:1.2}}
+.quadro-q .so-escudo,.papel-do-caso .so-escudo,.tira .so-escudo{flex:none}
+
+/* Figuras em todos os cartões (pedido do Marcos, 25/12/2026) */
+.so-escudo:not(:has(img,svg)),.club-badge:not(:has(img,svg))>span:empty{display:none}
+.homem .retrato{--lado:min(38px,8.500cqh);margin-bottom:1px}
+.novos .parque .peso .retrato{display:inline-block;--lado:min(46px,calc(var(--peso,60px) - 14px))}.novos .parque .peso{grid-template-columns:auto minmax(0,1fr) auto}.novos .parque .peso.fim{grid-template-columns:auto minmax(0,1fr) auto auto}
+.gb-cab .club-badge:not(:has(img,svg)){display:none!important}.gb-cab .club-badge:not(:has(img,svg))+b{font-size:1.35em}
+@media(max-width:760px){.homem .retrato{--lado:min(28px,6.500cqh)}.novos .parque .peso .retrato{--lado:30px}}

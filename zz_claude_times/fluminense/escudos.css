@@ -1,0 +1,55 @@
+.club-badge{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;gap:8px;max-width:100%;line-height:1.25;font-weight:650;color:var(--ink);--crest:26px}
+.club-badge .badge-img{width:var(--crest);height:var(--crest);display:block;flex:none;object-fit:contain}
+.club-badge>span{min-width:0;overflow-wrap:anywhere}
+.row .club-badge,.row .club-badge>span{max-width:100%;color:var(--ink);font-size:inherit}
+.row .club-list{display:flex;justify-content:flex-end;align-items:center;gap:7px 13px;flex-wrap:wrap;max-width:54%;text-align:left}
+.row .club-list .club-badge{--crest:23px;gap:6px}
+.row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#db .row{min-height:72px}.row>div:first-child small{margin-top:3px}
+#results .club-badge{--crest:20px;gap:5px;font-size:14px}
+#modal .between h2{font-size:clamp(24px,4vw,31px);line-height:1.45;min-width:0}
+#modal .between h2 .club-badge,.champion .club-badge{--crest:34px;font-weight:700}
+.grid strong .club-badge,.board .club-badge,.clues .club-badge{flex-direction:column;gap:7px;text-align:center;--crest:40px;font-weight:750}
+.grid strong .club-badge{padding:5px 0;--crest:42px}
+.grid .slot small{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px}
+.grid .slot .club-badge{--crest:16px;gap:3px;color:#456358}
+.board .slot{min-height:118px;gap:5px;padding:10px 3px}
+.board .slot small{font-size:16px}
+.clues>div{min-height:128px;font-size:18px}
+.clues .club-badge{--crest:51px;font-size:16px}
+.pitch .slot{min-height:92px;gap:4px}
+.pitch .slot small{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;font-size:13px;font-weight:700}
+.pitch .slot .club-badge{--crest:30px;font-weight:700;gap:5px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px}
+.legend .club-badge,.past .club-badge{--crest:21px;gap:6px}
+.match .row .club-badge{--crest:32px;margin-top:4px}.match .row>div:last-child{flex-shrink:0}
+.champion{margin-top:15px}
+.club-select{border:1px solid #b5c7bb;border-radius:10px;background:#fff;padding:8px 12px;min-height:46px;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;flex:1 1 182px;min-width:0}
+.club-select:hover,.team-option:hover{background:var(--soft)}
+.club-select .club-badge,.team-option .club-badge{--crest:26px}
+.club-select>span{line-height:1.3}
+.team-options{margin-top:12px;overflow:auto;max-height:50dvh;overscroll-behavior:contain}
+.team-option{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:51px;border-bottom:1px solid var(--line);padding:9px 12px;gap:9px;text-align:left}
+.team-option[aria-pressed=true]{background:#e1f5e4;color:#076346}
+.team-option:focus-visible{outline-offset:-3px}
+.credits{margin:10px 0 21px}.credits summary{cursor:pointer;color:var(--grass);font-weight:700}
+.credits .row a{font-size:14px;flex-shrink:0}.credits small{line-height:1.4}
+@media(max-width:730px){
+ .grid .slot small{display:none}.grid strong .club-badge{--crest:33px;gap:4px;font-size:13px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .board .club-badge{--crest:34px;gap:5px}.board .slot small{font-size:14px}
+ .board .slot{min-height:105px}.pitch .slot small{display:block;font-size:12px;line-height:1.45}
+ .pitch .slot .club-badge{display:inline;line-height:1.45;--crest:28px}
+ .pitch .badge-img{margin:0 auto 3px}.pitch .slot{padding:5px 2px;min-height:89px}
+ .filters .club-select{flex:1 1 35%}.filters select{flex:1 1 28%}.filters input{flex-basis:100%}
+ .row .club-list{max-width:52%}.row .club-list .club-badge{font-size:14px}
+ .row>div:first-child .club-badge{--crest:24px;gap:5px}
+ .club-select{font-size:14px;padding:8px;gap:5px}
+ .team-options{max-height:48dvh}.club-select .club-badge{--crest:21px;gap:5px}
+ .match .row .club-badge{font-size:15px}.clues>div{min-height:110px}
+}
+@media(max-width:390px){
+ .grid strong .club-badge{font-size:12px;--crest:30px}.match .row>div:last-child{font-size:14px}
+ .match .row>div:last-child small{font-size:12px}.row .club-list .club-badge{font-size:13px;--crest:20px}
+ .filters .club-select{flex-basis:100%}.filters .club-select+.form{flex-basis:100%}
+}
