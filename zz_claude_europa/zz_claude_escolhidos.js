@@ -34,7 +34,7 @@ const iguais=(()=>{const c=new WeakMap();return p=>{let m=c.get(D);if(!m){c.set(
 const nomeP=i=>{const p=G(i),a=iguais(p)&&idade(p);return esc(p[1])+(a?' <small class="es-ano">('+a+')</small>':'')},soNome=i=>{const p=G(i),a=iguais(p)&&idade(p);return p[1]+(a?' ('+a+')':'')};
 const btFicha=i=>'<button class="es-nome" data-a="ficha" data-v="'+i+'">'+nomeP(i)+'</button>';
 // Durante a partida, só o rosto: a camisa entrega o clube. Depois da resposta, a foto aberta.
-const rosto=i=>foto(G(i)[0],'jogo','h'),busto=i=>foto(G(i)[0],'aberta','h');
+const fotoFora=id=>id<0&&window.DADOS_NOVOS?.['escolhidos-nomes']?.fotosFora?.[id]||0,nf=i=>fotoFora(G(i)[0])||G(i)[0],rosto=i=>foto(nf(i),'jogo','h'),busto=i=>foto(nf(i),'aberta','h');
 // Nas listas de seleção, a bandeira no lugar do escudo.
 const brasao=n=>'<span class="so-escudo" aria-hidden="true">'+(siglaPorNome.has(n)||!codigoEmblema('pais',n)?clubeComEscudo(siglaPorNome.get(n)||n,''):comEmblema('pais',n,''))+'</span>';
 const marcas=(...l)=>'<div class="es-marcas">'+l.map(([r,v,c])=>'<span>'+r+' '+placa(v,c||'')+'</span>').join('')+'</div>';
@@ -57,7 +57,7 @@ function acha(t){
 const TM='https://www.transfermarkt.com/-/transfers/spieler/',FONTE=f=>!f?'':typeof f==='number'?link(TM+f,'Transfermarkt'):link(f,f.includes('wikidata')?'Wikidata':f.includes('wikipedia')?'Wikipédia':'fonte');
 function ficha(i){
  const p=G(i),id=hoje(p[0]),lacuna=p[4]>'B'?'<p>Há passagem em dúvida nesta carreira: pode faltar clube.</p>':'';
- if(p[0]<0)return toast('O banco não tem a ficha dele.');
+ if(p[0]<0)return fotoFora(p[0])?openBox(esc(p[1]),fotoFicha(fotoFora(p[0]),p[1],'Aparece só nas listas de gols: o banco não tem a carreira dele.','h')):toast('O banco não tem a ficha dele.');
  if(isHB&&byId[id]){profile(id);return lacuna&&modal.querySelector('.ficha-topo')?.insertAdjacentHTML('afterend',lacuna)}
  openBox(esc(p[1]),fotoFicha(p[0],p[1],esc([POSICAO[p[3]]||'Posição não registrada',idade(p)].filter(Boolean).join(', ')),'h')+(p[6].length?'<p>Clubes com passagem confirmada na base:</p>'+p[6].slice().sort((x,y)=>x[1]-y[1]).map(([c,a,b])=>'<div class="row"><b>'+esc(D.clubes[c][0])+(D.clubes[c][1]?' <small>'+esc(D.clubes[c][1])+'</small>':'')+'</b><span>'+(!a?'':a===b?a:a+' a '+(b||'hoje'))+'</span></div>').join(''):'')+lacuna+(p[9]?'<p>Conferir: '+FONTE(p[9])+'.</p>':''))
 }
